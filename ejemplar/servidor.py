@@ -152,7 +152,7 @@ async def ejemplos(_: Request) -> JSONResponse:
 async def wellknown(_: Request) -> PlainTextResponse:
     token = os.environ.get("WELLKNOWN_VERIFY", "").strip()
     # solo se publica una línea de verificación: si alguien pega ahí otra cosa (una clave), no sale
-    if not re.fullmatch(r"wellknown-verify=wk-[A-Za-z0-9]+", token):
+    if not re.fullmatch(r"wellknown-verify=wk-[A-Za-z0-9_-]+", token):
         return PlainTextResponse("", status_code=404)
     return PlainTextResponse(token + "\n")
 
