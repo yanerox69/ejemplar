@@ -46,12 +46,19 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="ejemplar.medir")
     p.add_argument("--modelo", default="gemma3")
     p.add_argument("--fichas", help="ids separados por comas (por defecto, las 12)")
+    p.add_argument("--continuar", action="store_true",
+                   help="reutiliza la medición guardada y repite solo las fichas que dieron error")
     args = p.parse_args(argv)
     nombre, responder = agente.modelo(args.modelo)
+    salida = RESULTADOS / f"medicion-{nombre.replace(':', '-')}.json"
+    previas = {}
+    if args.continuar and salida.exists():
+        previas = {f["id"]: f for f in json.loads(salida.read_text(encoding="utf-8"))["fichas"]
+                   if "error" not in f["solo_modelo"] and "error" not in f["con_ejemplar"]}
     ids = args.fichas.split(",") if args.fichas else [f["id"] for f in ficha.cargar_banco()]
     filas = []
     for id_ficha in ids:
-        fila = medir_ficha(ficha.ficha_del_banco(id_ficha), responder)
+        fila = previas.get(id_ficha) or medir_ficha(ficha.ficha_del_banco(id_ficha), responder)
         filas.append(fila)
         s, c = fila["solo_modelo"], fila["con_ejemplar"]
         print(f"{id_ficha:13} solo: {_celda(s):16} con Ejemplar: {_celda(c)}", flush=True)
@@ -59,7 +66,6 @@ def main(argv: list[str] | None = None) -> int:
     con = sum(f["con_ejemplar"]["resuelta"] for f in filas)
     print(f"\n{nombre}: modelo solo {solo}/{len(filas)} · con Ejemplar {con}/{len(filas)}")
     RESULTADOS.mkdir(exist_ok=True)
-    salida = RESULTADOS / f"medicion-{nombre.replace(':', '-')}.json"
     salida.write_text(json.dumps({
         "modelo": nombre, "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "solo_modelo": solo, "con_ejemplar": con, "total": len(filas), "fichas": filas,

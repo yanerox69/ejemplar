@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from typing import Callable
 
 import httpx
@@ -26,6 +27,7 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generat
 SEGUNDOS_MODELO = 300  # gemma en CPU tarda ~45 s solo en cargar
 MAX_VUELTAS = 3
 MAX_LINEAS = 6
+ESPERAS_GEMINI = (15, 30, 60)  # segundos entre reintentos
 
 SISTEMA = (
     "Eres un programador de Python cuidadoso. Escribes una sola función que cumple "
@@ -53,12 +55,17 @@ def _gemini(nombre: str, mensajes: Mensajes) -> str:
     clave = os.environ.get("GEMINI_API_KEY")
     if not clave:
         raise RuntimeError("Falta GEMINI_API_KEY en el entorno (o usa --modelo gemma3, sin clave).")
-    r = httpx.post(GEMINI_URL.format(nombre), timeout=SEGUNDOS_MODELO,
-                   headers={"x-goog-api-key": clave}, json={
+    cuerpo = {
         "systemInstruction": {"parts": [{"text": SISTEMA}]},
         "generationConfig": {"temperature": 0},
         "contents": [{"role": "model" if m["role"] == "assistant" else "user",
-                      "parts": [{"text": m["content"]}]} for m in mensajes]})
+                      "parts": [{"text": m["content"]}]} for m in mensajes]}
+    for espera in (*ESPERAS_GEMINI, None):
+        r = httpx.post(GEMINI_URL.format(nombre), timeout=SEGUNDOS_MODELO,
+                       headers={"x-goog-api-key": clave}, json=cuerpo)
+        if r.status_code not in (429, 500, 503) or espera is None:
+            break
+        time.sleep(float(r.headers.get("retry-after", espera)))  # cuota por minuto o servidor saturado
     r.raise_for_status()
     partes = r.json()["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in partes)
