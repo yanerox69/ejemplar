@@ -50,6 +50,11 @@ De 1 a 9 sin descuento; de 10 a 49, 5 %; de 50 en adelante, 10 %. Redondeo comer
 { "mcpServers": { "ejemplar": { "url": "[URL MCP]/mcp" } } }
 ```
 
+**Local MCP over stdio** (after `pip install -e .`):
+```json
+{ "mcpServers": { "ejemplar": { "command": "python", "args": ["-m", "ejemplar", "servidor"] } } }
+```
+
 **Local and free** (no account, no key, works offline):
 ```bash
 pip install -e .

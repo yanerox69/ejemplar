@@ -1,0 +1,76 @@
+import json
+
+import pytest
+from starlette.testclient import TestClient
+
+from ejemplar import servidor
+from ejemplar.cli import main
+from ejemplar.ficha import FichaInvalida
+from tests.referencia import SOLUCIONES
+
+CABECERAS = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
+
+
+@pytest.fixture(scope="module")
+def cliente():
+    # el gestor de sesiones MCP solo arranca una vez por proceso: un cliente para todo el módulo
+    with TestClient(servidor.app) as c:
+        yield c
+
+
+def _rpc(cliente, metodo, params=None):
+    r = cliente.post("/mcp", headers=CABECERAS,
+                     json={"jsonrpc": "2.0", "id": 1, "method": metodo, "params": params or {}})
+    assert r.status_code == 200, r.text
+    return r.json()["result"]
+
+
+def test_salud_banco_y_wellknown(cliente, monkeypatch):
+    assert cliente.get("/salud").json()["ok"]
+    assert {"id": "iva", "titulo": "IVA del 16 %"} in cliente.get("/api/banco").json()
+    assert cliente.get("/.well-known/wellknown-verify.txt").status_code == 404
+    monkeypatch.setenv("WELLKNOWN_VERIFY", "wk-token")
+    assert cliente.get("/.well-known/wellknown-verify.txt").text.strip() == "wk-token"
+
+
+def test_mcp_por_http_lista_5_herramientas_y_las_llama(cliente):
+    _rpc(cliente, "initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
+                                 "clientInfo": {"name": "prueba", "version": "0"}})
+    nombres = {t["name"] for t in _rpc(cliente, "tools/list")["tools"]}
+    assert nombres == {"leer_ficha", "buscar_huecos", "probar_codigo", "explicar_fallo", "emitir_certificado"}
+    res = _rpc(cliente, "tools/call", {"name": "leer_ficha", "arguments": {"id_banco": "iva"}})
+    contrato = json.loads(res["content"][0]["text"])
+    assert contrato["funcion"] == "calcular_iva" and "ocultos" not in contrato
+
+
+def test_ciclo_completo_con_las_herramientas():
+    contrato = servidor.leer_ficha(id_banco="igtf")
+    assert servidor.buscar_huecos(contrato)
+    malo = "def calcular_igtf(monto, moneda):\n    return round(float(monto) * 0.03, 2)\n"
+    resultado = servidor.probar_codigo(contrato, malo)
+    explicado = servidor.explicar_fallo(resultado, malo)
+    assert any(c["explicacion"] for c in explicado["casos"])
+    cert = servidor.emitir_certificado(contrato, SOLUCIONES["igtf"], [{"pregunta": "¿VES?", "respuesta": "0"}])
+    assert cert["aprobado"] and "¿VES?" in cert["html"]
+
+
+def test_el_agente_no_puede_colar_casos_ocultos_ni_contratos_rotos():
+    contrato = {**servidor.leer_ficha(id_banco="iva"), "ocultos": [{"entrada": {"monto": "1"}, "salida": "x"}]}
+    assert servidor.probar_codigo(contrato, SOLUCIONES["iva"])["total"] == 4
+    with pytest.raises(FichaInvalida):
+        servidor.probar_codigo({"funcion": "x; import os", "parametros": [], "casos": []}, "")
+    with pytest.raises(FichaInvalida):
+        servidor.probar_codigo(contrato, "x" * (servidor.MAX_TEXTO + 1))
+
+
+def test_cli_probar_y_huecos(tmp_path, capsys):
+    codigo = tmp_path / "iva.py"
+    codigo.write_text(SOLUCIONES["iva"], encoding="utf-8")
+    cert = tmp_path / "cert.html"
+    assert main(["probar", "iva", str(codigo), "--ocultos", "--certificado", str(cert)]) == 0
+    assert "Resultado: 10/10" in capsys.readouterr().out and cert.exists()
+    ficha = tmp_path / "ficha.md"
+    ficha.write_text("Función: doble(x)\n\n| x | y |\n|---|---|\n| 2 | 4 |\n", encoding="utf-8")
+    assert main(["huecos", str(ficha)]) == 0
+    assert "es 0" in capsys.readouterr().out
+    assert main(["probar", "no-existe", str(codigo)]) == 2
