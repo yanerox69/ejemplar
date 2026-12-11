@@ -7,6 +7,7 @@ y /.well-known/wellknown-verify.txt.
 from __future__ import annotations
 
 import os
+import re
 import time
 
 import httpx
@@ -149,8 +150,11 @@ async def ejemplos(_: Request) -> JSONResponse:
 
 
 async def wellknown(_: Request) -> PlainTextResponse:
-    token = os.environ.get("WELLKNOWN_VERIFY", "")
-    return PlainTextResponse(token + "\n" if token else "", status_code=200 if token else 404)
+    token = os.environ.get("WELLKNOWN_VERIFY", "").strip()
+    # solo se publica una línea de verificación: si alguien pega ahí otra cosa (una clave), no sale
+    if not re.fullmatch(r"wellknown-verify=wk-[A-Za-z0-9]+", token):
+        return PlainTextResponse("", status_code=404)
+    return PlainTextResponse(token + "\n")
 
 
 def crear_app():

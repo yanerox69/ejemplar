@@ -29,8 +29,11 @@ def test_salud_banco_y_wellknown(cliente, monkeypatch):
     assert cliente.get("/salud").json()["ok"]
     assert {"id": "iva", "titulo": "IVA del 16 %"} in cliente.get("/api/banco").json()
     assert cliente.get("/.well-known/wellknown-verify.txt").status_code == 404
-    monkeypatch.setenv("WELLKNOWN_VERIFY", "wk-token")
-    assert cliente.get("/.well-known/wellknown-verify.txt").text.strip() == "wk-token"
+    monkeypatch.setenv("WELLKNOWN_VERIFY", "wellknown-verify=wk-abc123")
+    assert cliente.get("/.well-known/wellknown-verify.txt").text.strip() == "wellknown-verify=wk-abc123"
+    monkeypatch.setenv("WELLKNOWN_VERIFY", "wk_live_secreto")  # una clave pegada por error no se publica
+    r = cliente.get("/.well-known/wellknown-verify.txt")
+    assert r.status_code == 404 and "secreto" not in r.text
 
 
 def test_mcp_por_http_lista_5_herramientas_y_las_llama(cliente):
