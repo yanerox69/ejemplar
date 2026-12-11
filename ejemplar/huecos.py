@@ -43,18 +43,20 @@ def buscar_huecos(contrato: dict) -> list[dict]:
 
 def _numericos(p: str, valores: list, texto: str) -> list[dict]:
     nums = [n for n in map(_numero, valores) if n is not None]
+    enteros = all(isinstance(v, int) for v in valores if v is not None)
+    como = (lambda n: int(n)) if enteros else str  # la entrada propuesta con el tipo de los ejemplos
     huecos = []
     if Decimal(0) not in nums:
-        huecos.append(_hueco("cero", p, f"¿Qué debe dar cuando {p} es 0?", {p: "0"}))
+        huecos.append(_hueco("cero", p, f"¿Qué debe dar cuando {p} es 0?", {p: como(0)}))
     if not any(n < 0 for n in nums) and "negativ" not in texto.lower():
         huecos.append(_hueco("negativo", p, f"¿Qué debe pasar si {p} es negativo, por ejemplo -1? "
-                             "¿Error o un resultado?", {p: "-1"}))
+                             "¿Error o un resultado?", {p: como(-1)}))
     vistos = set(nums)
     # solo límites dentro del rango de los ejemplos: así no confunde sustraendos o umbrales de la salida
     for limite in _limites_del_texto(texto)[:MAX_LIMITES]:
         if limite not in vistos and nums and min(nums) <= limite <= max(nums):
             huecos.append(_hueco("limite", p, f"El texto menciona {limite}. ¿Qué debe dar exactamente "
-                                 f"con {p} = {limite}? Es un límite entre tramos.", {p: str(limite)}))
+                                 f"con {p} = {limite}? Es un límite entre tramos.", {p: como(limite)}))
     return huecos
 
 

@@ -36,29 +36,29 @@ SISTEMA = (
 )
 
 
-def modelo(nombre: str) -> tuple[str, Modelo]:
+def modelo(nombre: str, temperatura: float = 0) -> tuple[str, Modelo]:
     """'gemma3', 'gemini' o un nombre exacto de Ollama/Gemini → (nombre, función que responde)."""
     nombre = ALIAS.get(nombre, nombre)
     if nombre.startswith("gemini"):
-        return nombre, lambda m: _gemini(nombre, m)
-    return nombre, lambda m: _ollama(nombre, m)
+        return nombre, lambda m: _gemini(nombre, m, temperatura)
+    return nombre, lambda m: _ollama(nombre, m, temperatura)
 
 
-def _ollama(nombre: str, mensajes: Mensajes) -> str:
+def _ollama(nombre: str, mensajes: Mensajes, temperatura: float = 0) -> str:
     r = httpx.post(f"{OLLAMA_URL}/api/chat", timeout=SEGUNDOS_MODELO, json={
-        "model": nombre, "stream": False, "options": {"temperature": 0},
+        "model": nombre, "stream": False, "options": {"temperature": temperatura},
         "messages": [{"role": "system", "content": SISTEMA}, *mensajes]})
     r.raise_for_status()
     return r.json()["message"]["content"]
 
 
-def _gemini(nombre: str, mensajes: Mensajes) -> str:
+def _gemini(nombre: str, mensajes: Mensajes, temperatura: float = 0) -> str:
     clave = os.environ.get("GEMINI_API_KEY")
     if not clave:
         raise RuntimeError("Falta GEMINI_API_KEY en el entorno (o usa --modelo gemma3, sin clave).")
     cuerpo = {
         "systemInstruction": {"parts": [{"text": SISTEMA}]},
-        "generationConfig": {"temperature": 0},
+        "generationConfig": {"temperature": temperatura},
         "contents": [{"role": "model" if m["role"] == "assistant" else "user",
                       "parts": [{"text": m["content"]}]} for m in mensajes]}
     for espera in (*ESPERAS_GEMINI, None):

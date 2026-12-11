@@ -2,7 +2,7 @@ import pytest
 
 from ejemplar.aislado import probar, revisar
 from ejemplar.ficha import ERROR, FichaInvalida, cargar_banco, ficha_del_banco, leer_ficha
-from tests.referencia import SOLUCIONES
+from ejemplar.referencia import SOLUCIONES
 
 IDS = [f["id"] for f in cargar_banco()]
 

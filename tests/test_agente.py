@@ -1,6 +1,6 @@
-from ejemplar import agente, medir
+from ejemplar import agente, analista, medir
 from ejemplar.ficha import ficha_del_banco, publico
-from tests.referencia import SOLUCIONES
+from ejemplar.referencia import SOLUCIONES
 
 MALO = "def calcular_igtf(monto, moneda):\n    return round(float(monto) * 0.03, 2)\n"
 
@@ -43,16 +43,31 @@ def test_el_enunciado_no_filtra_casos_ocultos():
     assert '"16.5"' not in texto and "lanza un error" not in texto.split("Ejemplos")[0]
 
 
-def test_medir_puntua_con_ocultos():
+def test_medir_puntua_con_ocultos_los_tres_modos():
     contrato = ficha_del_banco("igtf")
-    fila = medir.medir_ficha(contrato, ModeloFalso(MALO, MALO, SOLUCIONES["igtf"]))
-    assert not fila["solo_modelo"]["resuelta"] and fila["solo_modelo"]["total"] == 9
-    assert fila["con_ejemplar"]["resuelta"] and fila["con_ejemplar"]["vueltas"] == 2
+    falso = ModeloFalso(MALO, MALO, SOLUCIONES["igtf"], SOLUCIONES["igtf"])
+    fila = medir.medir_ficha(contrato, falso)
+    solo, con, analista = (fila[m]["intentos"][0] for m in medir.MODOS)
+    assert not solo["resuelta"] and solo["total"] == 9
+    assert con["resuelta"] and con["vueltas"] == 2
+    # el analista respondió 2 preguntas y una coincide con un oculto: ese oculto no puntúa (9 - 1)
+    assert len(fila["respuestas_analista"]) == 2 and analista["resuelta"] and analista["total"] == 8
+    assert [fila[m]["resueltas"] for m in medir.MODOS] == [0, 1, 1]
+
+
+def test_el_analista_responde_con_la_regla_y_amplia_el_contrato():
+    contrato = publico(ficha_del_banco("descuento"))
+    respuestas = analista.responder_huecos(contrato, SOLUCIONES["descuento"])
+    por_entrada = {r["entrada"]["cantidad"]: r["salida"] for r in respuestas}
+    assert por_entrada[9] == "90.00" and por_entrada[49] == "465.50" and por_entrada[0] == {"error": True}
+    ampliado = analista.ampliar(contrato, respuestas)
+    assert len(ampliado["casos"]) == len(contrato["casos"]) + len(respuestas)
 
 
 def test_un_error_del_modelo_no_rompe_la_medicion():
     def roto(_):
         raise RuntimeError("sin cuota")
 
-    fila = medir.medir_ficha(ficha_del_banco("iva"), roto)
-    assert "sin cuota" in fila["con_ejemplar"]["error"]
+    fila = medir.medir_ficha(ficha_del_banco("iva"), roto, modos=("con_ejemplar",))
+    assert "sin cuota" in fila["con_ejemplar"]["intentos"][0]["error"]
+    assert fila["con_ejemplar"]["validos"] == 0

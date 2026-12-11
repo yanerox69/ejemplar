@@ -6,7 +6,7 @@ from starlette.testclient import TestClient
 from ejemplar import servidor
 from ejemplar.cli import main
 from ejemplar.ficha import FichaInvalida
-from tests.referencia import SOLUCIONES
+from ejemplar.referencia import SOLUCIONES
 
 CABECERAS = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
 

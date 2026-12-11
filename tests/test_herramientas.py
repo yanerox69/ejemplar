@@ -5,7 +5,7 @@ from ejemplar.certificado import emitir_certificado, huella
 from ejemplar.explicar import explicar_fallos
 from ejemplar.ficha import ficha_del_banco, leer_ficha
 from ejemplar.huecos import buscar_huecos
-from tests.referencia import SOLUCIONES
+from ejemplar.referencia import SOLUCIONES
 
 CON_ROUND = "def calcular_igtf(monto, moneda):\n    return round(float(monto) * 0.03, 2)\n"
 
@@ -17,7 +17,7 @@ def _tipos(contrato):
 def test_huecos_pide_limites_de_tramo_del_texto():
     huecos = buscar_huecos(ficha_del_banco("descuento"))
     limites = {h["entrada"]["cantidad"] for h in huecos if h["tipo"] == "limite"}
-    assert limites == {"9", "49"}  # 10 y 50 ya están en los ejemplos visibles; 1 se descarta
+    assert limites == {9, 49}  # enteros como en los ejemplos; 10 y 50 ya son visibles; 1 se descarta
 
 
 def test_huecos_no_confunde_porcentajes_con_limites():
