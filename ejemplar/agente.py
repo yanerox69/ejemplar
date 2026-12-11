@@ -21,7 +21,8 @@ from .ficha import ERROR
 Mensajes = list[dict]
 Modelo = Callable[[Mensajes], str]
 
-ALIAS = {"gemma3": "gemma3:4b", "gemma": "gemma3:4b", "gemini": "gemini-flash-latest"}
+# gemini-3.5-flash: la cuota gratuita diaria de gemini-flash-latest se agotó el 11 dic midiendo
+ALIAS = {"gemma3": "gemma3:4b", "gemma": "gemma3:4b", "gemini": "gemini-3.5-flash"}
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 SEGUNDOS_MODELO = 300  # gemma en CPU tarda ~45 s solo en cargar
