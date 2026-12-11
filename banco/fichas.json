@@ -1,0 +1,255 @@
+{
+  "descripcion": "Banco de fichas de Ejemplar: 12 reglas de negocio reales de Venezuela y Latinoamérica escritas como las escribe un analista (texto llano + tabla de ejemplos). Solo datos, sin código. Los 'ejemplos' los ve el agente; los 'ocultos' solo se usan para puntuar, para que nadie (ni el modelo ni Ejemplar) pueda aprobar copiando respuestas.",
+  "convenciones": {
+    "decimales": "Los números con decimales van como texto (\"1.005\") para que no se pierda precisión. El separador decimal es el punto.",
+    "redondeo": "Si una ficha dice 'redondeo comercial' es mitad hacia arriba (0.125 → 0.13), una sola vez, al final.",
+    "error": "{\"error\": true} significa que la función debe rechazar la entrada (lanzar un error con un mensaje claro). No se puntúa el texto exacto del mensaje.",
+    "fechas": "Formato AAAA-MM-DD. El 11 de diciembre de 2026 es viernes."
+  },
+  "fichas": [
+    {
+      "id": "iva",
+      "titulo": "IVA del 16 %",
+      "funcion": "calcular_iva(monto)",
+      "texto_analista": "Necesito una función que calcule el IVA del 16 % de un monto en bolívares. Redondeo comercial a 2 decimales. Si el monto es negativo, que dé error.",
+      "ejemplos": [
+        {"entrada": {"monto": "100"}, "salida": "16.00"},
+        {"entrada": {"monto": "1000"}, "salida": "160.00"},
+        {"entrada": {"monto": "0"}, "salida": "0.00"},
+        {"entrada": {"monto": "12.5"}, "salida": "2.00"}
+      ],
+      "ocultos": [
+        {"entrada": {"monto": "99.99"}, "salida": "16.00"},
+        {"entrada": {"monto": "1234.56"}, "salida": "197.53"},
+        {"entrada": {"monto": "0.03"}, "salida": "0.00"},
+        {"entrada": {"monto": "0.04"}, "salida": "0.01"},
+        {"entrada": {"monto": "3.125"}, "salida": "0.50"},
+        {"entrada": {"monto": "-10"}, "salida": {"error": true}}
+      ],
+      "trampa": "Negativos sin validar."
+    },
+    {
+      "id": "igtf",
+      "titulo": "IGTF del 3 % en divisas",
+      "funcion": "calcular_igtf(monto, moneda)",
+      "texto_analista": "El IGTF es el 3 % del pago cuando se paga en cualquier moneda distinta de bolívares (VES). En bolívares es 0. La moneda puede venir en minúsculas. Redondeo comercial a 2 decimales. Monto negativo: error.",
+      "ejemplos": [
+        {"entrada": {"monto": "100", "moneda": "USD"}, "salida": "3.00"},
+        {"entrada": {"monto": "100", "moneda": "VES"}, "salida": "0.00"},
+        {"entrada": {"monto": "50", "moneda": "EUR"}, "salida": "1.50"}
+      ],
+      "ocultos": [
+        {"entrada": {"monto": "0", "moneda": "USD"}, "salida": "0.00"},
+        {"entrada": {"monto": "33.33", "moneda": "USD"}, "salida": "1.00"},
+        {"entrada": {"monto": "16.5", "moneda": "usd"}, "salida": "0.50"},
+        {"entrada": {"monto": "10", "moneda": "COP"}, "salida": "0.30"},
+        {"entrada": {"monto": "100", "moneda": "ves"}, "salida": "0.00"},
+        {"entrada": {"monto": "-5", "moneda": "USD"}, "salida": {"error": true}}
+      ],
+      "trampa": "16.5 × 0.03 en coma flotante da 0.49499…, y round() devuelve 0.49 en vez de 0.50. Minúsculas."
+    },
+    {
+      "id": "islr",
+      "titulo": "ISLR por tramos (Tarifa N.º 1, en unidades tributarias)",
+      "funcion": "calcular_islr(ingreso_ut)",
+      "texto_analista": "Impuesto = ingreso × tasa − sustraendo, según el tramo: hasta 1000 UT, 6 % y 0; más de 1000 hasta 1500, 9 % y 30; más de 1500 hasta 2000, 12 % y 75; más de 2000 hasta 2500, 16 % y 155; más de 2500 hasta 3000, 20 % y 255; más de 3000 hasta 4000, 24 % y 375; más de 4000 hasta 6000, 29 % y 575; más de 6000, 34 % y 875. Redondeo comercial a 2 decimales. Ingreso negativo: error. (Ficha educativa: no sustituye asesoría fiscal.)",
+      "ejemplos": [
+        {"entrada": {"ingreso_ut": "500"}, "salida": "30.00"},
+        {"entrada": {"ingreso_ut": "1000"}, "salida": "60.00"},
+        {"entrada": {"ingreso_ut": "2000"}, "salida": "165.00"},
+        {"entrada": {"ingreso_ut": "7000"}, "salida": "1505.00"}
+      ],
+      "ocultos": [
+        {"entrada": {"ingreso_ut": "0"}, "salida": "0.00"},
+        {"entrada": {"ingreso_ut": "1000.01"}, "salida": "60.00"},
+        {"entrada": {"ingreso_ut": "1500"}, "salida": "105.00"},
+        {"entrada": {"ingreso_ut": "2500"}, "salida": "245.00"},
+        {"entrada": {"ingreso_ut": "3500"}, "salida": "465.00"},
+        {"entrada": {"ingreso_ut": "4500"}, "salida": "730.00"},
+        {"entrada": {"ingreso_ut": "6000"}, "salida": "1165.00"},
+        {"entrada": {"ingreso_ut": "6000.5"}, "salida": "1165.17"},
+        {"entrada": {"ingreso_ut": "-1"}, "salida": {"error": true}}
+      ],
+      "trampa": "Límites de tramo ('hasta' incluye el límite) y tablas mal copiadas."
+    },
+    {
+      "id": "imc",
+      "titulo": "Índice de masa corporal y categoría",
+      "funcion": "clasificar_imc(peso_kg, estatura_m)",
+      "texto_analista": "IMC = peso / estatura². Devuelve el IMC con redondeo comercial a 1 decimal y la categoría: menos de 18.5 'bajo peso'; de 18.5 a menos de 25 'normal'; de 25 a menos de 30 'sobrepeso'; 30 o más 'obesidad'. Ojo: la categoría se decide con el IMC SIN redondear. Peso o estatura en cero o negativos: error.",
+      "ejemplos": [
+        {"entrada": {"peso_kg": "70", "estatura_m": "1.75"}, "salida": {"imc": "22.9", "categoria": "normal"}},
+        {"entrada": {"peso_kg": "50", "estatura_m": "1.80"}, "salida": {"imc": "15.4", "categoria": "bajo peso"}},
+        {"entrada": {"peso_kg": "90", "estatura_m": "1.70"}, "salida": {"imc": "31.1", "categoria": "obesidad"}},
+        {"entrada": {"peso_kg": "80", "estatura_m": "1.75"}, "salida": {"imc": "26.1", "categoria": "sobrepeso"}}
+      ],
+      "ocultos": [
+        {"entrada": {"peso_kg": "100", "estatura_m": "2.0"}, "salida": {"imc": "25.0", "categoria": "sobrepeso"}},
+        {"entrada": {"peso_kg": "74", "estatura_m": "2.0"}, "salida": {"imc": "18.5", "categoria": "normal"}},
+        {"entrada": {"peso_kg": "120", "estatura_m": "2.0"}, "salida": {"imc": "30.0", "categoria": "obesidad"}},
+        {"entrada": {"peso_kg": "56.6", "estatura_m": "1.75"}, "salida": {"imc": "18.5", "categoria": "bajo peso"}},
+        {"entrada": {"peso_kg": "0", "estatura_m": "1.70"}, "salida": {"error": true}},
+        {"entrada": {"peso_kg": "70", "estatura_m": "0"}, "salida": {"error": true}}
+      ],
+      "trampa": "56.6 kg y 1.75 m da 18.48: se muestra 18.5 pero la categoría es 'bajo peso'. Clasificar con el valor redondeado falla."
+    },
+    {
+      "id": "cedula",
+      "titulo": "Normalizar cédula venezolana",
+      "funcion": "normalizar_cedula(texto)",
+      "texto_analista": "Recibo cédulas escritas de cualquier forma. Deben empezar por V o E (mayúscula o minúscula), luego guion, espacio o nada, y luego entre 6 y 8 dígitos, que pueden venir con puntos de miles. Se ignoran los espacios al principio y al final. Salida: letra mayúscula, guion y los dígitos sin puntos, por ejemplo 'V-12345678'. Cualquier otra cosa: error.",
+      "ejemplos": [
+        {"entrada": {"texto": "V-12345678"}, "salida": "V-12345678"},
+        {"entrada": {"texto": "v12345678"}, "salida": "V-12345678"},
+        {"entrada": {"texto": "E-81.234.567"}, "salida": "E-81234567"},
+        {"entrada": {"texto": "V-123"}, "salida": {"error": true}}
+      ],
+      "ocultos": [
+        {"entrada": {"texto": " V 1.234.567 "}, "salida": "V-1234567"},
+        {"entrada": {"texto": "V-123456"}, "salida": "V-123456"},
+        {"entrada": {"texto": "J-12345678"}, "salida": {"error": true}},
+        {"entrada": {"texto": "12345678"}, "salida": {"error": true}},
+        {"entrada": {"texto": "V-123456789"}, "salida": {"error": true}},
+        {"entrada": {"texto": "V-12a45678"}, "salida": {"error": true}}
+      ],
+      "trampa": "Puntos de miles, espacios sueltos y prefijos inválidos como J (eso es RIF, no cédula)."
+    },
+    {
+      "id": "dias_habiles",
+      "titulo": "Días hábiles entre dos fechas",
+      "funcion": "dias_habiles(desde, hasta)",
+      "texto_analista": "Cuenta los días de lunes a viernes entre dos fechas, ambas incluidas. Sin contar feriados. Si 'hasta' es anterior a 'desde', error.",
+      "ejemplos": [
+        {"entrada": {"desde": "2026-12-11", "hasta": "2026-12-11"}, "salida": 1},
+        {"entrada": {"desde": "2026-12-11", "hasta": "2026-12-18"}, "salida": 6},
+        {"entrada": {"desde": "2026-12-12", "hasta": "2026-12-13"}, "salida": 0}
+      ],
+      "ocultos": [
+        {"entrada": {"desde": "2026-12-14", "hasta": "2026-12-25"}, "salida": 10},
+        {"entrada": {"desde": "2026-12-31", "hasta": "2027-01-04"}, "salida": 3},
+        {"entrada": {"desde": "2026-12-19", "hasta": "2026-12-21"}, "salida": 1},
+        {"entrada": {"desde": "2026-12-18", "hasta": "2026-12-11"}, "salida": {"error": true}}
+      ],
+      "trampa": "Fechas incluidas en los dos extremos y cambio de año."
+    },
+    {
+      "id": "conversion",
+      "titulo": "Convertir dólares a bolívares con la tasa del día",
+      "funcion": "usd_a_bs(monto_usd, tasa)",
+      "texto_analista": "Bolívares = dólares × tasa, con redondeo comercial a 2 decimales. La tasa debe ser mayor que 0 y el monto no puede ser negativo; si no, error.",
+      "ejemplos": [
+        {"entrada": {"monto_usd": "10", "tasa": "36.5"}, "salida": "365.00"},
+        {"entrada": {"monto_usd": "1", "tasa": "40.1234"}, "salida": "40.12"},
+        {"entrada": {"monto_usd": "0", "tasa": "50"}, "salida": "0.00"}
+      ],
+      "ocultos": [
+        {"entrada": {"monto_usd": "2.5", "tasa": "0.05"}, "salida": "0.13"},
+        {"entrada": {"monto_usd": "1.005", "tasa": "1"}, "salida": "1.01"},
+        {"entrada": {"monto_usd": "3", "tasa": "40.125"}, "salida": "120.38"},
+        {"entrada": {"monto_usd": "100", "tasa": "0"}, "salida": {"error": true}},
+        {"entrada": {"monto_usd": "-1", "tasa": "40"}, "salida": {"error": true}}
+      ],
+      "trampa": "round() de Python redondea 0.125 a 0.12 y 1.005 a 1.0 (redondeo bancario y coma flotante)."
+    },
+    {
+      "id": "notas",
+      "titulo": "Nota final en escala de 1 a 20",
+      "funcion": "nota_final(notas)",
+      "texto_analista": "Recibo una lista de notas de 0 a 20 (pueden tener decimales). La nota final es el promedio con redondeo comercial a entero. Aprueba con 10 o más. Devuelve la nota y 'aprobado' o 'reprobado'. Lista vacía o alguna nota fuera de 0–20: error.",
+      "ejemplos": [
+        {"entrada": {"notas": ["15", "17"]}, "salida": {"nota": 16, "estado": "aprobado"}},
+        {"entrada": {"notas": ["8", "9"]}, "salida": {"nota": 9, "estado": "reprobado"}},
+        {"entrada": {"notas": ["10", "10", "10"]}, "salida": {"nota": 10, "estado": "aprobado"}}
+      ],
+      "ocultos": [
+        {"entrada": {"notas": ["12", "9"]}, "salida": {"nota": 11, "estado": "aprobado"}},
+        {"entrada": {"notas": ["9", "10"]}, "salida": {"nota": 10, "estado": "aprobado"}},
+        {"entrada": {"notas": ["9.4", "9.6"]}, "salida": {"nota": 10, "estado": "aprobado"}},
+        {"entrada": {"notas": ["9", "9", "10"]}, "salida": {"nota": 9, "estado": "reprobado"}},
+        {"entrada": {"notas": ["20"]}, "salida": {"nota": 20, "estado": "aprobado"}},
+        {"entrada": {"notas": []}, "salida": {"error": true}},
+        {"entrada": {"notas": ["21", "10"]}, "salida": {"error": true}}
+      ],
+      "trampa": "round(8.5) da 8 y round(10.5) da 10 en Python: el estudiante recibe un punto menos por culpa del redondeo bancario."
+    },
+    {
+      "id": "descuento",
+      "titulo": "Descuento por volumen",
+      "funcion": "total_con_descuento(cantidad, precio)",
+      "texto_analista": "De 1 a 9 unidades, sin descuento; de 10 a 49, 5 %; de 50 en adelante, 10 %. Total = cantidad × precio × (1 − descuento), con redondeo comercial a 2 decimales al final. Cantidad menor que 1 o precio negativo: error.",
+      "ejemplos": [
+        {"entrada": {"cantidad": 5, "precio": "10"}, "salida": "50.00"},
+        {"entrada": {"cantidad": 10, "precio": "10"}, "salida": "95.00"},
+        {"entrada": {"cantidad": 50, "precio": "10"}, "salida": "450.00"}
+      ],
+      "ocultos": [
+        {"entrada": {"cantidad": 9, "precio": "10"}, "salida": "90.00"},
+        {"entrada": {"cantidad": 49, "precio": "10"}, "salida": "465.50"},
+        {"entrada": {"cantidad": 100, "precio": "1.99"}, "salida": "179.10"},
+        {"entrada": {"cantidad": 10, "precio": "0.15"}, "salida": "1.43"},
+        {"entrada": {"cantidad": 0, "precio": "10"}, "salida": {"error": true}},
+        {"entrada": {"cantidad": 3, "precio": "-1"}, "salida": {"error": true}}
+      ],
+      "trampa": "Límites 9/10 y 49/50; 1.425 en coma flotante redondea a 1.42."
+    },
+    {
+      "id": "telefono",
+      "titulo": "Normalizar teléfono venezolano",
+      "funcion": "normalizar_telefono(texto)",
+      "texto_analista": "Quita espacios, guiones, puntos y paréntesis. Si empieza por '+', lo siguiente tiene que ser 58. Si son 12 dígitos que empiezan por 58, quita el 58; si son 11 dígitos que empiezan por 0, quita el 0. Lo que queda tiene que ser de 10 dígitos y empezar por 4 (móvil) o 2 (fijo). Salida: '+58' seguido de esos 10 dígitos. Cualquier otra cosa: error.",
+      "ejemplos": [
+        {"entrada": {"texto": "0414-123.45.67"}, "salida": "+584141234567"},
+        {"entrada": {"texto": "04121234567"}, "salida": "+584121234567"},
+        {"entrada": {"texto": "+58 424 1234567"}, "salida": "+584241234567"}
+      ],
+      "ocultos": [
+        {"entrada": {"texto": "414 1234567"}, "salida": "+584141234567"},
+        {"entrada": {"texto": "(0212) 555-1234"}, "salida": "+582125551234"},
+        {"entrada": {"texto": "584141234567"}, "salida": "+584141234567"},
+        {"entrada": {"texto": "0414-12345"}, "salida": {"error": true}},
+        {"entrada": {"texto": "+1 305 5551234"}, "salida": {"error": true}},
+        {"entrada": {"texto": "0414-123-45-6a"}, "salida": {"error": true}},
+        {"entrada": {"texto": "0314-1234567"}, "salida": {"error": true}}
+      ],
+      "trampa": "Prefijos internacionales ajenos y letras escondidas."
+    },
+    {
+      "id": "edad",
+      "titulo": "Edad cumplida a una fecha",
+      "funcion": "edad(nacimiento, fecha)",
+      "texto_analista": "Años cumplidos a la fecha dada. Quien nació un 29 de febrero cumple el 1 de marzo en los años no bisiestos. Si la fecha es anterior al nacimiento, error.",
+      "ejemplos": [
+        {"entrada": {"nacimiento": "2000-05-10", "fecha": "2026-05-09"}, "salida": 25},
+        {"entrada": {"nacimiento": "2000-05-10", "fecha": "2026-05-10"}, "salida": 26},
+        {"entrada": {"nacimiento": "1990-01-01", "fecha": "2026-12-31"}, "salida": 36}
+      ],
+      "ocultos": [
+        {"entrada": {"nacimiento": "2000-02-29", "fecha": "2026-02-28"}, "salida": 25},
+        {"entrada": {"nacimiento": "2000-02-29", "fecha": "2026-03-01"}, "salida": 26},
+        {"entrada": {"nacimiento": "2000-02-29", "fecha": "2028-02-29"}, "salida": 28},
+        {"entrada": {"nacimiento": "2026-12-11", "fecha": "2026-12-11"}, "salida": 0},
+        {"entrada": {"nacimiento": "2026-12-12", "fecha": "2026-12-11"}, "salida": {"error": true}}
+      ],
+      "trampa": "Calcular con días/365 falla cerca del cumpleaños; el 29 de febrero rompe muchas soluciones."
+    },
+    {
+      "id": "horas_extra",
+      "titulo": "Pago con horas extra",
+      "funcion": "pago_semanal(horas, tarifa)",
+      "texto_analista": "Las primeras 40 horas de la semana se pagan a la tarifa normal; cada hora por encima de 40 se paga con 50 % de recargo (tarifa × 1.5). Se calcula todo exacto y se redondea una sola vez al final, redondeo comercial a 2 decimales. Horas o tarifa negativas: error.",
+      "ejemplos": [
+        {"entrada": {"horas": "40", "tarifa": "10"}, "salida": "400.00"},
+        {"entrada": {"horas": "45", "tarifa": "10"}, "salida": "475.00"},
+        {"entrada": {"horas": "0", "tarifa": "10"}, "salida": "0.00"}
+      ],
+      "ocultos": [
+        {"entrada": {"horas": "40.5", "tarifa": "10"}, "salida": "407.50"},
+        {"entrada": {"horas": "60", "tarifa": "12.5"}, "salida": "875.00"},
+        {"entrada": {"horas": "39.99", "tarifa": "10"}, "salida": "399.90"},
+        {"entrada": {"horas": "45", "tarifa": "0.33"}, "salida": "15.68"},
+        {"entrada": {"horas": "-1", "tarifa": "10"}, "salida": {"error": true}}
+      ],
+      "trampa": "Pagar con recargo todas las horas en vez de solo las que pasan de 40, y las horas con decimales (40.5, 39.99)."
+    }
+  ]
+}
