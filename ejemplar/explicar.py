@@ -66,6 +66,8 @@ PISTAS_EXCEPCION = [
     ("can't multiply sequence", "Los números llegan como texto: conviértelos con Decimal(texto) antes de operar."),
     ("unsupported operand type(s) for", "Los números llegan como texto: conviértelos con Decimal(texto) antes de operar."),
     ("AttributeError", "Llamas a un método que ese tipo de dato no tiene: revisa de qué tipo es cada valor."),
+    ("ValueError", "Tu validación rechaza una entrada que los ejemplos dan por buena: "
+                   "relaja la condición que lanza este error."),
 ]
 
 

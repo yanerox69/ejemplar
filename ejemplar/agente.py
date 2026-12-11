@@ -16,7 +16,6 @@ import httpx
 from .aislado import MODULOS_PERMITIDOS, probar
 from .explicar import explicar_fallos
 from .ficha import ERROR
-from .huecos import buscar_huecos
 
 Mensajes = list[dict]
 Modelo = Callable[[Mensajes], str]
@@ -70,7 +69,7 @@ def extraer_codigo(respuesta: str) -> str:
     return max(bloques, key=len).strip() + "\n" if bloques else respuesta.strip() + "\n"
 
 
-def enunciado(contrato: dict, con_ejemplar: bool) -> str:
+def enunciado(contrato: dict) -> str:
     ejemplos = "\n".join(
         f"- {json.dumps(c['entrada'], ensure_ascii=False)} → "
         f"{'lanza un error (raise ValueError)' if c['salida'] == ERROR else json.dumps(c['salida'], ensure_ascii=False)}"
@@ -83,17 +82,15 @@ def enunciado(contrato: dict, con_ejemplar: bool) -> str:
         "Devuelve los valores con el mismo tipo y formato que en los ejemplos. "
         "Si la entrada no es válida, lanza ValueError y no lo captures dentro de la función."
     )
-    if con_ejemplar:
-        preguntas = "\n".join(f"- {h['pregunta']}" for h in buscar_huecos(contrato))
-        if preguntas:
-            texto += f"\n\nCasos que los ejemplos no cubren; decide con lo que dice el analista:\n{preguntas}"
+    # Las preguntas de buscar_huecos son para el analista: sin humano que responda,
+    # un modelo pequeño las toma como reglas (gemma rechazó "USD" por una pregunta sobre mayúsculas).
     return texto
 
 
 def construir(contrato: dict, responder: Modelo, con_ejemplar: bool = True,
               vueltas: int = MAX_VUELTAS) -> dict:
     """Pide el código al modelo; con Ejemplar lo prueba y le devuelve los fallos explicados."""
-    mensajes: Mensajes = [{"role": "user", "content": enunciado(contrato, con_ejemplar)}]
+    mensajes: Mensajes = [{"role": "user", "content": enunciado(contrato)}]
     llamadas, codigo, informe = [], "", None
     for vuelta in range(1, (vueltas if con_ejemplar else 1) + 1):
         respuesta = responder(mensajes)

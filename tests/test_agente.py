@@ -30,14 +30,16 @@ def test_con_ejemplar_corrige_en_la_segunda_vuelta():
     assert "Ejemplar probó tu código" in correccion and '"VES"' in correccion and "16.5" not in correccion
 
 
-def test_el_modelo_solo_tiene_una_vuelta_y_sin_pistas():
-    falso = ModeloFalso(MALO, SOLUCIONES["igtf"])
-    r = agente.construir(publico(ficha_del_banco("igtf")), falso, con_ejemplar=False)
-    assert r["vueltas"] == 1 and "no cubren" not in falso.recibido[0][0]["content"]
+def test_el_modelo_solo_tiene_una_vuelta_con_el_mismo_enunciado():
+    solo, con = ModeloFalso(MALO), ModeloFalso(SOLUCIONES["igtf"])
+    contrato = publico(ficha_del_banco("igtf"))
+    assert agente.construir(contrato, solo, con_ejemplar=False)["vueltas"] == 1
+    agente.construir(contrato, con)
+    assert solo.recibido[0] == con.recibido[0]  # comparación justa: mismo primer mensaje
 
 
 def test_el_enunciado_no_filtra_casos_ocultos():
-    texto = agente.enunciado(publico(ficha_del_banco("igtf")), con_ejemplar=True)
+    texto = agente.enunciado(publico(ficha_del_banco("igtf")))
     assert '"16.5"' not in texto and "lanza un error" not in texto.split("Ejemplos")[0]
 
 
