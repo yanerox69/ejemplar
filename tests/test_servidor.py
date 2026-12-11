@@ -63,6 +63,28 @@ def test_el_agente_no_puede_colar_casos_ocultos_ni_contratos_rotos():
         servidor.probar_codigo(contrato, "x" * (servidor.MAX_TEXTO + 1))
 
 
+def test_api_demo_compara_y_certifica(cliente, monkeypatch):
+    malo = "def calcular_igtf(monto, moneda):\n    return round(float(monto) * 0.03, 2)\n"
+    respuestas = [malo, malo, SOLUCIONES["igtf"]]
+    monkeypatch.setattr(servidor.agente, "modelo",
+                        lambda _: ("falso", lambda m: f"```python\n{respuestas.pop(0)}```"))
+    servidor._demos.clear()
+    r = cliente.post("/api/demo", json={"id_banco": "igtf"}).json()
+    assert r["funcion"] == "calcular_igtf(monto, moneda)" and r["modelo"] == "falso"
+    assert not r["solo_modelo"]["ocultos"]["resuelta"] and r["con_ejemplar"]["ocultos"]["resuelta"]
+    assert r["con_ejemplar"]["vueltas"] == 2 and "CUMPLE" in r["certificado_html"]
+
+
+def test_api_demo_valida_y_limita(cliente):
+    servidor._demos.clear()
+    assert cliente.post("/api/demo", content=b"no json").status_code == 400
+    assert cliente.post("/api/demo", json={"ficha": "x" * 3000}).status_code == 400
+    for _ in range(servidor.DEMOS_POR_HORA - 2):
+        cliente.post("/api/demo", json={"id_banco": "no-existe"})
+    assert cliente.post("/api/demo", json={"id_banco": "iva"}).status_code == 429
+    assert isinstance(cliente.get("/api/ejemplos").json(), list)
+
+
 def test_cli_probar_y_huecos(tmp_path, capsys):
     codigo = tmp_path / "iva.py"
     codigo.write_text(SOLUCIONES["iva"], encoding="utf-8")

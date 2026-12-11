@@ -1,20 +1,25 @@
 """Servidor MCP de Ejemplar: 5 herramientas, por stdio (local) o HTTP (Render).
 
-HTTP: /mcp (MCP streamable), /salud, /api/banco y /.well-known/wellknown-verify.txt.
+HTTP: /mcp (MCP streamable), /salud, /api/banco, /api/demo, /api/ejemplos
+y /.well-known/wellknown-verify.txt.
 """
 
 from __future__ import annotations
 
 import os
+import time
 
+import httpx
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse
 from starlette.routing import Route
 
-from . import aislado, certificado, explicar, ficha, huecos
+from . import agente, aislado, certificado, explicar, ficha, huecos
+from . import demo as demo_mod
 
 MAX_TEXTO = 20_000  # caracteres por ficha o código: protege el servidor público
 
@@ -96,6 +101,53 @@ async def banco(_: Request) -> JSONResponse:
     return JSONResponse([{"id": f["id"], "titulo": f["titulo"]} for f in ficha.cargar_banco()])
 
 
+MAX_FICHA_DEMO = 2_000  # la demo pública solo acepta fichas propias pequeñas
+DEMOS_POR_HORA = 10  # por IP: protege la cuota gratuita de Gemini
+_demos: dict[str, list[float]] = {}
+
+
+def _permitido(ip: str) -> bool:
+    ahora = time.time()
+    recientes = [t for t in _demos.get(ip, []) if ahora - t < 3600]
+    _demos[ip] = recientes + [ahora] if len(recientes) < DEMOS_POR_HORA else recientes
+    return len(recientes) < DEMOS_POR_HORA
+
+
+async def demo(request: Request) -> JSONResponse:
+    ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0]
+    if not _permitido(ip):
+        return JSONResponse({"error": f"Máximo {DEMOS_POR_HORA} demos por hora. Mira /api/ejemplos."},
+                            status_code=429)
+    try:
+        datos = await request.json()
+        if not isinstance(datos, dict):
+            raise ValueError
+    except ValueError:
+        return JSONResponse({"error": "Envía JSON: {\"id_banco\": \"iva\"} o {\"ficha\": \"…\"}."}, status_code=400)
+    try:
+        if datos.get("id_banco"):
+            contrato = ficha.ficha_del_banco(str(datos["id_banco"]))
+        else:
+            texto = str(datos.get("ficha", ""))
+            if len(texto) > MAX_FICHA_DEMO:
+                raise ficha.FichaInvalida(f"La ficha de la demo admite como mucho {MAX_FICHA_DEMO} caracteres.")
+            contrato = ficha.leer_ficha(texto, datos.get("funcion") or None)
+    except ficha.FichaInvalida as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
+    nombre, responder = agente.modelo(os.environ.get("DEMO_MODELO", "gemini"))
+    try:
+        r = await run_in_threadpool(demo_mod.respuesta_demo, contrato, responder, nombre)
+    except (httpx.HTTPError, RuntimeError, KeyError) as e:
+        print(f"demo: fallo del modelo: {type(e).__name__}: {e}", flush=True)  # log de Render
+        return JSONResponse({"error": "El modelo no respondió (¿cuota agotada?). Mira /api/ejemplos."},
+                            status_code=503)
+    return JSONResponse(r)
+
+
+async def ejemplos(_: Request) -> JSONResponse:
+    return JSONResponse(demo_mod.ejemplos_guardados())
+
+
 async def wellknown(_: Request) -> PlainTextResponse:
     token = os.environ.get("WELLKNOWN_VERIFY", "")
     return PlainTextResponse(token + "\n" if token else "", status_code=200 if token else 404)
@@ -106,6 +158,8 @@ def crear_app():
     app.router.routes.extend([
         Route("/salud", salud),
         Route("/api/banco", banco),
+        Route("/api/demo", demo, methods=["POST"]),
+        Route("/api/ejemplos", ejemplos),
         Route("/.well-known/wellknown-verify.txt", wellknown),
     ])
     app.add_middleware(CORSMiddleware, allow_origin_regex=r"https://[\w-]+\.nativelyai\.app",
