@@ -32,11 +32,16 @@ def explicar_caso(caso: dict, codigo: str = "") -> str:
     base = f"Para {entrada} esperabas {_txt(esperado)} y salió {_txt(obtenido)}."
     tipo = _tipo(caso, codigo)
     if tipo == "falta validar":
+        if re.search(r"\bexcept\b", codigo):
+            return (f"Para {entrada} esperabas un error y el código devolvió {_txt(obtenido)}. "
+                    "Tu try/except captura el error y lo convierte en un valor: quita el try/except "
+                    "y deja que el raise ValueError salga de la función.")
         return (f"Para {entrada} esperabas un error y el código devolvió {_txt(obtenido)}. "
                 "Falta validar la entrada (por ejemplo, negativos, ceros o formato) y lanzar un error.")
     if tipo == "error inesperado":
+        excepcion = caso.get("excepcion") or "sin detalle"
         return (f"Para {entrada} esperabas {_txt(esperado)} pero el código lanzó un error: "
-                f"{caso.get('excepcion') or 'sin detalle'}.")
+                f"{excepcion}.{_pista_excepcion(excepcion)}")
     if tipo == "redondeo":
         detalle = ("round() de Python redondea los .5 hacia el número par (redondeo bancario) "
                    "y float no guarda bien los decimales: 16.5 × 0.03 da 0.49499…")
@@ -50,6 +55,22 @@ def explicar_caso(caso: dict, codigo: str = "") -> str:
     if tipo == "tipo de dato":
         return f"{base} El valor parece correcto pero con otro tipo o formato: revisa si devuelves texto, número o lista."
     return base
+
+
+PISTAS_EXCEPCION = [
+    ("'decimal.Decimal' and 'float'", "No mezcles Decimal con float: escribe Decimal('0.16') en vez de 0.16."),
+    ("'float' and 'decimal.Decimal'", "No mezcles Decimal con float: escribe Decimal('0.16') en vez de 0.16."),
+    ("InvalidOperation", "Decimal no pudo leer el valor: comprueba que conviertes el texto con Decimal(str) "
+                         "y que no lo pasas ya formateado."),
+    ("NameError", "Usas un nombre que no existe: ¿falta un import (decimal, datetime, re…)?"),
+    ("can't multiply sequence", "Los números llegan como texto: conviértelos con Decimal(texto) antes de operar."),
+    ("unsupported operand type(s) for", "Los números llegan como texto: conviértelos con Decimal(texto) antes de operar."),
+    ("AttributeError", "Llamas a un método que ese tipo de dato no tiene: revisa de qué tipo es cada valor."),
+]
+
+
+def _pista_excepcion(excepcion: str) -> str:
+    return next((f" {pista}" for clave, pista in PISTAS_EXCEPCION if clave in excepcion), "")
 
 
 def _tipo(caso: dict, codigo: str) -> str:
