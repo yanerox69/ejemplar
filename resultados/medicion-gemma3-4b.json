@@ -1,0 +1,1168 @@
+{
+ "modelo": "gemma3:4b",
+ "fecha": "2026-12-11T21:18:23+00:00",
+ "temperatura": 0,
+ "repeticiones": 1,
+ "fichas_total": 12,
+ "resueltas": {
+  "solo_modelo": 1,
+  "con_ejemplar": 2,
+  "con_analista": 2
+ },
+ "intentos": 12,
+ "fichas": [
+  {
+   "id": "iva",
+   "titulo": "IVA del 16 %",
+   "respuestas_analista": [],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 1,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import decimal\nimport json\n\ndef calcular_iva(monto):\n    \"\"\"Calcula el IVA del 16% de un monto en bolívares, redondeando a 2 decimales.\n\n    Args:\n        monto (str): El monto en bolívares.\n\n    Returns:\n        str: El monto con IVA, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto es negativo.\n    \"\"\"\n    try:\n        monto_decimal = decimal.Decimal(monto)\n        if monto_decimal < 0:\n            raise ValueError(\"El monto no puede ser negativo.\")\n        iva = monto_decimal * 0.16\n        return str(iva.quantize(decimal.Decimal(\"0.00\")))\n    except ValueError as e:\n        raise ValueError(str(e))\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/4 casos"
+       }
+      ],
+      "segundos": 74.6
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 2,
+      "codigo": "import decimal\nimport json\n\ndef calcular_iva(monto):\n    \"\"\"Calcula el IVA del 16% de un monto en bolívares, redondeando a 2 decimales.\n\n    Args:\n        monto (str): El monto en bolívares.\n\n    Returns:\n        str: El monto con IVA, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto es negativo.\n    \"\"\"\n    try:\n        monto_decimal = decimal.Decimal(monto)\n        if monto_decimal < 0:\n            raise ValueError(\"El monto no puede ser negativo.\")\n        iva = monto_decimal * decimal.Decimal(\"0.16\")\n        return str(iva.quantize(decimal.Decimal(\"0.00\")))\n    except decimal.InvalidOperation:\n        raise ValueError(\"Monto inválido. Asegúrate de que sea un número válido.\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/4 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 132.3
+     }
+    ],
+    "resueltas": 1,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 2,
+      "codigo": "import decimal\nimport json\n\ndef calcular_iva(monto):\n    \"\"\"Calcula el IVA del 16% de un monto en bolívares, redondeando a 2 decimales.\n\n    Args:\n        monto (str): El monto en bolívares.\n\n    Returns:\n        str: El monto con IVA, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto es negativo.\n    \"\"\"\n    try:\n        monto_decimal = decimal.Decimal(monto)\n        if monto_decimal < 0:\n            raise ValueError(\"El monto no puede ser negativo.\")\n        iva = monto_decimal * decimal.Decimal(\"0.16\")\n        return str(iva.quantize(decimal.Decimal(\"0.00\")))\n    except decimal.InvalidOperation:\n        raise ValueError(\"Monto inválido. Asegúrate de que sea un número válido.\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/4 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 134.4
+     }
+    ],
+    "resueltas": 1,
+    "validos": 1
+   }
+  },
+  {
+   "id": "igtf",
+   "titulo": "IGTF del 3 % en divisas",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando monto es 0?",
+     "entrada": {
+      "monto": "0",
+      "moneda": "USD"
+     },
+     "salida": "0.00"
+    },
+    {
+     "pregunta": "¿Qué debe pasar si moneda viene vacío?",
+     "entrada": {
+      "monto": "100",
+      "moneda": ""
+     },
+     "salida": "3.00"
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 3,
+      "total": 9,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import datetime\nimport decimal\nimport json\nimport math\nimport re\nimport statistics\n\ndef calcular_igtf(monto, moneda):\n    \"\"\"\n    Calcula el IGTF (3%) sobre el pago en cualquier moneda distinta de bolívares (VES).\n    En bolívares es 0. Redondea a 2 decimales.\n    Monto negativo: error.\n    \"\"\"\n    try:\n        monto = decimal.Decimal(monto)\n        if monto < 0:\n            raise ValueError(\"El monto no puede ser negativo.\")\n        if moneda.upper() == \"VES\":\n            return \"0.00\"\n        elif moneda.upper() != \"VES\":\n            igtf = monto * 0.03\n            return \"{:.2f}\".format(igtf)\n    except ValueError:\n        raise ValueError(\"Entrada inválida. Asegúrate de que el monto sea un número y la moneda sea 'VES' o una moneda válida.\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "1/3 casos"
+       }
+      ],
+      "segundos": 72.7
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 2,
+      "total": 9,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import datetime\nimport decimal\nimport json\nimport math\nimport re\nimport statistics\n\ndef calcular_igtf(monto, moneda):\n    \"\"\"\n    Calcula el IGTF (3%) sobre el monto pagado en una moneda distinta a bolívares.\n\n    Args:\n        monto (str): El monto a pagar.\n        moneda (str): La moneda en la que se paga (en minúsculas).\n\n    Returns:\n        str: El IGTF calculado, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto es negativo.\n    \"\"\"\n    try:\n        monto = decimal.Decimal(monto)\n    except:\n        raise ValueError(\"Monto inválido\")\n    if monto < 0:\n        raise ValueError(\"El monto no puede ser negativo\")\n\n    if moneda == \"VES\":\n        return \"0.00\"\n    elif moneda in [\"USD\", \"EUR\"]:\n        igtf = decimal.Decimal(monto * 0.03)\n        return \"{:.2f}\".format(igtf)\n    else:\n        raise ValueError(\"Moneda no soportada\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "1/3 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "1/3 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "1/3 casos"
+       }
+      ],
+      "segundos": 256.6
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 3,
+      "total": 8,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import datetime\nimport decimal\nimport json\nimport math\nimport re\nimport statistics\n\ndef calcular_igtf(monto, moneda):\n    \"\"\"\n    Calcula el IGTF (3%) sobre el monto pagado en una moneda distinta a bolívares.\n\n    Args:\n        monto (str): El monto a pagar.\n        moneda (str): La moneda en la que se paga (ej. USD, VES, EUR).\n\n    Returns:\n        str: El IGTF calculado, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto es negativo o si la moneda está vacía.\n    \"\"\"\n    if not monto:\n        raise ValueError(\"El monto no puede estar vacío.\")\n    if not moneda:\n        return \"3.00\"\n\n    try:\n        monto = decimal.Decimal(monto)\n    except decimal.InvalidOperation:\n        raise ValueError(\"El monto debe ser un número válido.\")\n\n    if monto < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n\n    if moneda.upper() == \"VES\":\n        return \"0.00\"\n    elif moneda.upper() != \"VES\":\n        igtf = monto * 0.03\n        return \"{:.2f}\".format(igtf)\n    else:\n        return \"3.00\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "1/5 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "2/5 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "2/5 casos"
+       }
+      ],
+      "segundos": 311.2
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  },
+  {
+   "id": "islr",
+   "titulo": "ISLR por tramos (Tarifa N.º 1, en unidades tributarias)",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando ingreso_ut es 0?",
+     "entrada": {
+      "ingreso_ut": "0"
+     },
+     "salida": "0.00"
+    },
+    {
+     "pregunta": "El texto menciona 1500. ¿Qué debe dar exactamente con ingreso_ut = 1500? Es un límite entre tramos.",
+     "entrada": {
+      "ingreso_ut": "1500"
+     },
+     "salida": "105.00"
+    },
+    {
+     "pregunta": "El texto menciona 2500. ¿Qué debe dar exactamente con ingreso_ut = 2500? Es un límite entre tramos.",
+     "entrada": {
+      "ingreso_ut": "2500"
+     },
+     "salida": "245.00"
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 3,
+      "total": 13,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import decimal\nimport json\n\ndef calcular_islr(ingreso_ut):\n    \"\"\"\n    Calcula el impuesto según el tramo de ingresos.\n\n    Args:\n        ingreso_ut (str): Ingreso en unidades tributarias.\n\n    Returns:\n        str: Impuesto calculado con dos decimales.\n\n    Raises:\n        ValueError: Si el ingreso es negativo.\n    \"\"\"\n    try:\n        ingreso = decimal.Decimal(ingreso_ut)\n    except:\n        raise ValueError(\"Ingreso inválido\")\n\n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo\")\n\n    if ingreso <= 1000:\n        impuesto = decimal.Decimal(\"0.00\")\n    elif ingreso <= 1500:\n        impuesto = decimal.Decimal(\"30.00\")\n    elif ingreso <= 2000:\n        impuesto = decimal.Decimal(\"165.00\")\n    elif ingreso <= 2500:\n        impuesto = decimal.Decimal(\"155.00\")\n    elif ingreso <= 3000:\n        impuesto = decimal.Decimal(\"255.00\")\n    elif ingreso <= 4000:\n        impuesto = decimal.Decimal(\"375.00\")\n    elif ingreso <= 6000:\n        impuesto = decimal.Decimal(\"575.00\")\n    else:\n        impuesto = decimal.Decimal(\"875.00\")\n\n    return str(impuesto)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "1/4 casos"
+       }
+      ],
+      "segundos": 110.2
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 4,
+      "total": 13,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import decimal\nimport json\n\ndef calcular_islr(ingreso_ut):\n    \"\"\"\n    Calcula el impuesto sobre la renta según los tramos especificados.\n\n    Args:\n        ingreso_ut (str): Ingreso en unidades tributarias.\n\n    Returns:\n        str: Impuesto calculado, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el ingreso es negativo.\n    \"\"\"\n    try:\n        ingreso = decimal.Decimal(ingreso_ut)\n    except decimal.InvalidOperation:\n        raise ValueError(\"Ingreso inválido\")\n\n    if ingreso < 0:\n        raise ValueError(\"Ingreso no puede ser negativo\")\n\n    if ingreso <= 1000:\n        impuesto = (ingreso * decimal.Decimal(\"0.06\"))\n    elif ingreso <= 1500:\n        impuesto = (ingreso * decimal.Decimal(\"0.09\"))\n    elif ingreso <= 2000:\n        impuesto = (ingreso * decimal.Decimal(\"0.12\"))\n    elif ingreso <= 2500:\n        impuesto = (ingreso * decimal.Decimal(\"0.16\"))\n    elif ingreso <= 3000:\n        impuesto = (ingreso * decimal.Decimal(\"0.20\"))\n    elif ingreso <= 4000:\n        impuesto = (ingreso * decimal.Decimal(\"0.29\"))\n    elif ingreso <= 6000:\n        impuesto = (ingreso * decimal.Decimal(\"0.34\"))\n    else:\n        impuesto = (ingreso * decimal.Decimal(\"0.34\"))\n\n    return str(impuesto.quantize(decimal.Decimal(\"0.00\")))\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/4 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "2/4 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "2/4 casos"
+       }
+      ],
+      "segundos": 356.6
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 1,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import decimal\nimport json\n\ndef calcular_islr(ingreso_ut):\n    \"\"\"\n    Calcula el impuesto según el tramo de ingresos.\n\n    Args:\n        ingreso_ut (str): Ingreso en unidades tributarias.\n\n    Returns:\n        str: Impuesto calculado, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el ingreso es negativo.\n    \"\"\"\n    try:\n        ingreso = decimal.Decimal(ingreso_ut)\n    except ValueError:\n        raise ValueError(\"Ingreso inválido\")\n\n    if ingreso < 0:\n        raise ValueError(\"Ingreso no puede ser negativo\")\n\n    if ingreso <= 1000:\n        impuesto = decimal.Decimal(\"6.00\")\n    elif ingreso <= 1500:\n        impuesto = decimal.Decimal(\"9.00\")\n    elif ingreso <= 2000:\n        impuesto = decimal.Decimal(\"12.00\")\n    elif ingreso <= 2500:\n        impuesto = decimal.Decimal(\"16.00\")\n    elif ingreso <= 3000:\n        impuesto = decimal.Decimal(\"20.00\")\n    elif ingreso <= 4000:\n        impuesto = decimal.Decimal(\"24.00\")\n    elif ingreso <= 6000:\n        impuesto = decimal.Decimal(\"29.00\")\n    elif ingreso <= 7000:\n        impuesto = decimal.Decimal(\"34.00\")\n    else:\n        impuesto = decimal.Decimal(\"34.00\")\n\n    return str(impuesto.quantize(decimal.Decimal(\"0.00\")))\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/7 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "0/7 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "0/7 casos"
+       }
+      ],
+      "segundos": 401.3
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  },
+  {
+   "id": "imc",
+   "titulo": "Índice de masa corporal y categoría",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando peso_kg es 0?",
+     "entrada": {
+      "peso_kg": "0",
+      "estatura_m": "1.75"
+     },
+     "salida": {
+      "error": true
+     }
+    },
+    {
+     "pregunta": "¿Qué debe dar cuando estatura_m es 0?",
+     "entrada": {
+      "peso_kg": "70",
+      "estatura_m": "0"
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 9,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import math\nimport decimal\n\ndef clasificar_imc(peso_kg, estatura_m):\n    \"\"\"\n    Calcula el IMC y la categoría según los criterios especificados.\n\n    Args:\n        peso_kg (str): Peso en kilogramos.\n        estatura_m (str): Estatura en metros.\n\n    Returns:\n        dict: Un diccionario con las claves \"imc\" y \"categoria\".\n              El valor de \"imc\" se redondea a 1 decimal y se devuelve como string.\n              La categoría se determina sin redondear.\n\n    Raises:\n        ValueError: Si el peso o la estatura son cero o negativos.\n    \"\"\"\n    peso = decimal.Decimal(peso_kg)\n    estatura = decimal.Decimal(estatura_m)\n\n    if peso <= 0 or estatura <= 0:\n        raise ValueError(\"El peso y la estatura deben ser mayores que cero.\")\n\n    imc = (peso / (estatura ** 2)).quantize(decimal.Decimal(\"0.1\"))\n    imc_str = str(imc)\n\n    if imc < 18.5:\n        categoria = \"bajo peso\"\n    elif 18.5 <= imc < 25:\n        categoria = \"normal\"\n    elif 25 <= imc < 30:\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n\n    return {\"imc\": imc_str, \"categoria\": categoria}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 101.7
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 9,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import math\nimport decimal\n\ndef clasificar_imc(peso_kg, estatura_m):\n    \"\"\"\n    Calcula el IMC y la categoría según los criterios especificados.\n\n    Args:\n        peso_kg (str): Peso en kilogramos.\n        estatura_m (str): Estatura en metros.\n\n    Returns:\n        dict: Un diccionario con las claves \"imc\" y \"categoria\".\n              El valor de \"imc\" se redondea a 1 decimal y se devuelve como texto.\n              La categoría se determina sin redondear el IMC.\n\n    Raises:\n        ValueError: Si el peso o la estatura son cero o negativos.\n    \"\"\"\n    peso = decimal.Decimal(peso_kg)\n    estatura = decimal.Decimal(estatura_m)\n\n    if peso <= 0 or estatura <= 0:\n        raise ValueError(\"El peso y la estatura deben ser mayores que cero.\")\n\n    imc = (peso / (estatura ** 2)).quantize(decimal.Decimal(\"0.1\"))\n    imc_str = str(imc)\n\n    if float(imc_str) < 18.5:\n        categoria = \"bajo peso\"\n    elif float(imc_str) < 25:\n        categoria = \"normal\"\n    elif float(imc_str) < 30:\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n\n    return {\"imc\": imc_str, \"categoria\": categoria}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 78.4
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 9,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import math\nimport re\n\ndef clasificar_imc(peso_kg, estatura_m):\n    \"\"\"\n    Calcula el IMC y lo clasifica.\n\n    Args:\n        peso_kg (str): Peso en kilogramos.\n        estatura_m (str): Estatura en metros.\n\n    Returns:\n        dict: Un diccionario con el IMC (con 1 decimal) y la categoría.\n\n    Raises:\n        ValueError: Si el peso o la estatura son cero o negativos.\n    \"\"\"\n    try:\n        peso = float(peso_kg)\n        estatura = float(estatura_m)\n    except ValueError:\n        raise ValueError(\"Peso y estatura deben ser números.\")\n\n    if peso <= 0 or estatura <= 0:\n        raise ValueError(\"Peso y estatura deben ser mayores que cero.\")\n\n    imc = round(peso / (estatura ** 2), 1)\n    if imc < 18.5:\n        categoria = \"bajo peso\"\n    elif 18.5 <= imc < 25:\n        categoria = \"normal\"\n    elif 25 <= imc < 30:\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n\n    return {\"imc\": str(imc), \"categoria\": categoria}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "6/6 casos"
+       }
+      ],
+      "segundos": 97.2
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  },
+  {
+   "id": "cedula",
+   "titulo": "Normalizar cédula venezolana",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe pasar si texto viene vacío?",
+     "entrada": {
+      "texto": ""
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 6,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import re\nimport datetime\nimport decimal\nimport json\nimport math\nimport statistics\n\ndef normalizar_cedula(texto):\n    \"\"\"\n    Normaliza una cédula dada, convirtiéndola a un formato estándar.\n\n    Args:\n        texto (str): La cédula en formato de entrada.\n\n    Returns:\n        str: La cédula normalizada.\n\n    Raises:\n        ValueError: Si la cédula de entrada no es válida.\n    \"\"\"\n    texto = texto.strip()\n    if not (texto.startswith('V') or texto.startswith('E')):\n        raise ValueError(\"La cédula debe comenzar con 'V' o 'E'.\")\n\n    match = re.match(r\"^(V|E)-?(\\d{6,8})?\", texto)\n    if not match:\n        raise ValueError(\"Formato de cédula inválido.\")\n\n    cedula = match.group(1) + \"-\" + match.group(2)\n    if not cedula.startswith('V') and not cedula.startswith('E'):\n        cedula = cedula[0] + cedula[1]\n    return cedula\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "2/4 casos"
+       }
+      ],
+      "segundos": 80.8
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 6,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import re\nimport datetime\nimport decimal\nimport json\nimport math\nimport statistics\n\ndef normalizar_cedula(texto):\n    \"\"\"\n    Normaliza una cédula dada, que puede estar en diferentes formatos.\n\n    Args:\n        texto (str): La cédula en formato de texto.\n\n    Returns:\n        str: La cédula normalizada.\n\n    Raises:\n        ValueError: Si la cédula no es válida.\n    \"\"\"\n    texto = texto.strip()\n    if not (texto.startswith('V') or texto.startswith('E')):\n        raise ValueError(\"La cédula debe comenzar con 'V' o 'E'.\")\n\n    match = re.match(r\"^(V|E)-?(\\d{6,8})?\", texto)\n    if not match:\n        raise ValueError(\"Formato de cédula inválido.\")\n\n    cedula = match.group(1) + \"-\" + match.group(2).replace('.', '')\n    return cedula\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "2/4 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "2/4 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "2/4 casos"
+       }
+      ],
+      "segundos": 228.7
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 5,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import re\nimport datetime\nimport decimal\nimport json\nimport math\nimport statistics\n\ndef normalizar_cedula(texto):\n    \"\"\"\n    Normaliza una cédula dada, convirtiéndola a un formato estándar.\n\n    Args:\n        texto (str): La cédula en formato de texto.\n\n    Returns:\n        str: La cédula normalizada.\n\n    Raises:\n        ValueError: Si la cédula no es válida.\n    \"\"\"\n    texto = texto.strip()\n    if not texto:\n        raise ValueError(\"La cédula no puede estar vacía.\")\n\n    match = re.match(r\"^[VE][- ]?([0-9]+(\\.[0-9]+)?)$\", texto)\n    if not match:\n        raise ValueError(\"Formato de cédula inválido.\")\n\n    letra = match.group(1)[:1]\n    numero = match.group(2)\n\n    letra = letra.upper()\n\n    if letra not in ['V', 'E']:\n        raise ValueError(\"La letra inicial debe ser 'V' o 'E'.\")\n\n    if '.' in numero:\n        numero = numero.replace('.', '')\n\n    if len(numero) < 6 or len(numero) > 8:\n        raise ValueError(\"La cédula debe tener entre 6 y 8 dígitos.\")\n\n    return f\"{letra}-{numero}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "2/5 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "2/5 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "2/5 casos"
+       }
+      ],
+      "segundos": 324.8
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  },
+  {
+   "id": "dias_habiles",
+   "titulo": "Días hábiles entre dos fechas",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué pasa si desde es un 29 de febrero?",
+     "entrada": {
+      "desde": "2028-02-29",
+      "hasta": "2026-12-11"
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 1,
+      "total": 7,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import datetime\nimport json\nimport math\nimport re\nimport statistics\nfrom decimal import Decimal\n\ndef dias_habiles(desde, hasta):\n    \"\"\"\n    Cuenta los días de lunes a viernes entre dos fechas, ambas incluidas.\n    Sin contar feriados. Si 'hasta' es anterior a 'desde', error.\n    \"\"\"\n    try:\n        desde_date = datetime.datetime.strptime(desde, \"%Y-%m-%d\").date()\n        hasta_date = datetime.datetime.strptime(hasta, \"%Y-%m-%d\").date()\n    except ValueError:\n        raise ValueError(\"Formato de fecha inválido. Use YYYY-MM-DD.\")\n\n    if hasta_date < desde_date:\n        raise ValueError(\"La fecha 'hasta' debe ser posterior o igual a la fecha 'desde'.\")\n\n    count = 0\n    for i in range(desde_date, hasta_date + 1):\n        if i.weekday() < 5:  # 0-4 corresponden a lunes a viernes\n            count += 1\n\n    return count\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       }
+      ],
+      "segundos": 72.6
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 1,
+      "total": 7,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import datetime\nimport json\nimport math\nimport re\nimport statistics\nfrom decimal import Decimal\n\ndef dias_habiles(desde, hasta):\n    \"\"\"\n    Cuenta los días de lunes a viernes entre dos fechas, ambas incluidas.\n    Sin contar feriados. Si 'hasta' es anterior a 'desde', error.\n    \"\"\"\n    try:\n        desde_date = datetime.datetime.strptime(desde, \"%Y-%m-%d\").date()\n        hasta_date = datetime.datetime.strptime(hasta, \"%Y-%m-%d\").date()\n    except ValueError:\n        raise ValueError(\"Formato de fecha inválido. Use YYYY-MM-DD.\")\n\n    if hasta_date < desde_date:\n        raise ValueError(\"La fecha 'hasta' debe ser posterior o igual a la fecha 'desde'.\")\n\n    count = 0\n    for i in range(desde_date, hasta_date + 1):\n        if i.weekday() < 5:  # 0-4 corresponden a lunes a viernes\n            count += 1\n\n    return int(count)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       }
+      ],
+      "segundos": 235.4
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 1,
+      "total": 7,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import datetime\nimport json\nfrom decimal import Decimal\n\ndef dias_habiles(desde, hasta):\n    \"\"\"\n    Cuenta los días de lunes a viernes entre dos fechas, ambas incluidas.\n    Sin contar feriados.\n    Si 'hasta' es anterior a 'desde', error.\n    \"\"\"\n    try:\n        desde_date = datetime.datetime.strptime(desde, \"%Y-%m-%d\").date()\n        hasta_date = datetime.datetime.strptime(hasta, \"%Y-%m-%d\").date()\n    except ValueError:\n        raise ValueError(\"Formato de fecha inválido. Use YYYY-MM-DD.\")\n\n    if hasta_date < desde_date:\n        raise ValueError(\"La fecha 'hasta' debe ser posterior o igual a la fecha 'desde'.\")\n\n    count = 0\n    for i in range(desde_date, hasta_date + 1):\n        if i.weekday() == 1 or i.weekday() == 2 or i.weekday() == 3 or i.weekday() == 4:\n            count += 1\n\n    return int(count)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "1/4 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "1/4 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "1/4 casos"
+       }
+      ],
+      "segundos": 270.6
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  },
+  {
+   "id": "conversion",
+   "titulo": "Convertir dólares a bolívares con la tasa del día",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando tasa es 0?",
+     "entrada": {
+      "monto_usd": "10",
+      "tasa": "0"
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 6,
+      "total": 8,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import decimal\n\ndef usd_a_bs(monto_usd, tasa):\n    \"\"\"\n    Convierte un monto en USD a Bs, redondeando a 2 decimales.\n\n    Args:\n        monto_usd (str): El monto en USD como cadena.\n        tasa (str): La tasa de cambio como cadena.\n\n    Returns:\n        str: El monto en Bs como cadena, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto_usd es negativo o la tasa es menor o igual a 0.\n    \"\"\"\n    try:\n        monto_usd = decimal.Decimal(monto_usd)\n        tasa = decimal.Decimal(tasa)\n    except ValueError:\n        raise ValueError(\"Los argumentos monto_usd y tasa deben ser números.\")\n\n    if monto_usd < 0:\n        raise ValueError(\"El monto_usd no puede ser negativo.\")\n    if tasa <= 0:\n        raise ValueError(\"La tasa debe ser mayor que 0.\")\n\n    bolivares = monto_usd * tasa\n    return \"{:.2f}\".format(bolivares)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 76.9
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 6,
+      "total": 8,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import decimal\n\ndef usd_a_bs(monto_usd, tasa):\n    \"\"\"\n    Convierte un monto en dólares a bolívares, redondeando a 2 decimales.\n\n    Args:\n        monto_usd (str): El monto en dólares como cadena.\n        tasa (str): La tasa de cambio como cadena.\n\n    Returns:\n        str: El monto en bolívares como cadena, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto_usd es negativo o la tasa es menor o igual a 0.\n    \"\"\"\n    try:\n        monto_usd = decimal.Decimal(monto_usd)\n        tasa = decimal.Decimal(tasa)\n        if monto_usd < 0:\n            raise ValueError(\"El monto USD no puede ser negativo.\")\n        if tasa <= 0:\n            raise ValueError(\"La tasa debe ser mayor que 0.\")\n        bolivares = monto_usd * tasa\n        return \"{:.2f}\".format(bolivares)\n    except ValueError as e:\n        raise ValueError(str(e))\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 57.9
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 6,
+      "total": 8,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import decimal\nimport json\n\ndef usd_a_bs(monto_usd, tasa):\n    \"\"\"\n    Convierte un monto en USD a Bs, redondeando a 2 decimales.\n\n    Args:\n        monto_usd (str): El monto en USD como string.\n        tasa (str): La tasa de cambio como string.\n\n    Returns:\n        str: El monto en Bs como string, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto_usd es negativo o la tasa es menor o igual a 0.\n    \"\"\"\n    try:\n        monto_usd = decimal.Decimal(monto_usd)\n        tasa = decimal.Decimal(tasa)\n    except:\n        raise ValueError(\"Entrada inválida: Los montos y tasas deben ser números.\")\n\n    if monto_usd < 0:\n        raise ValueError(\"El monto USD no puede ser negativo.\")\n    if tasa <= 0:\n        raise ValueError(\"La tasa debe ser mayor que 0.\")\n\n    bolivares = monto_usd * tasa\n    return \"{:.2f}\".format(bolivares.quantize(decimal.Decimal(\"0.00\")))\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 81.2
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  },
+  {
+   "id": "notas",
+   "titulo": "Nota final en escala de 1 a 20",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe pasar si la lista notas está vacía?",
+     "entrada": {
+      "notas": []
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import json\nfrom decimal import Decimal\nimport math\nimport re\nfrom statistics import mean\n\ndef nota_final(notas):\n    \"\"\"\n    Calcula la nota final de una lista de notas y determina si el estudiante ha aprobado o reprobado.\n\n    Args:\n        notas (list): Una lista de notas de 0 a 20 (pueden tener decimales).\n\n    Returns:\n        dict: Un diccionario con la nota y el estado (\"aprobado\" o \"reprobado\").\n              Devuelve un diccionario con la clave \"error\" si la entrada no es válida.\n    \"\"\"\n    if not notas:\n        raise ValueError(\"La lista de notas no puede estar vacía.\")\n\n    try:\n        notas = [Decimal(n) for n in notas]\n    except (ValueError, TypeError):\n        raise ValueError(\"Las notas deben ser números válidos (0-20).\")\n\n    if any(n < 0 or n > 20 for n in notas):\n        raise ValueError(\"Las notas deben estar entre 0 y 20.\")\n\n    nota = int(round(mean(notas)))\n    if nota >= 10:\n        return {\"nota\": nota, \"estado\": \"aprobado\"}\n    else:\n        return {\"nota\": nota, \"estado\": \"reprobado\"}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "2/3 casos"
+       }
+      ],
+      "segundos": 86.6
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 6,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import datetime\nimport decimal\nimport json\nimport math\nimport re\nimport statistics\n\ndef nota_final(notas):\n    \"\"\"\n    Calcula la nota final de una lista de notas y determina si el estudiante ha aprobado o reprobado.\n\n    Args:\n        notas (list): Una lista de notas de 0 a 20 (pueden tener decimales).\n\n    Returns:\n        dict: Un diccionario con la nota y el estado (\"aprobado\" o \"reprobado\").\n              Devuelve un diccionario con la clave \"error\" si la entrada no es válida.\n    \"\"\"\n    if not notas:\n        raise ValueError(\"La lista de notas no puede estar vacía.\")\n\n    try:\n        notas = [decimal.Decimal(n) for n in notas]\n    except (ValueError, decimal.InvalidAngle):\n        raise ValueError(\"Las notas deben ser números válidos entre 0 y 20.\")\n\n    if any(n < 0 or n > 20 for n in notas):\n        raise ValueError(\"Las notas deben estar entre 0 y 20.\")\n\n    nota_final = sum(notas) / len(notas)\n    nota_final = int(math.floor(nota_final))\n\n    if nota_final >= 10:\n        return {\"nota\": nota_final, \"estado\": \"aprobado\"}\n    else:\n        return {\"nota\": nota_final, \"estado\": \"reprobado\"}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "2/3 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "1/3 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "2/3 casos"
+       }
+      ],
+      "segundos": 295.1
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 4,
+      "total": 9,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import datetime\nimport decimal\nimport json\nimport math\nimport re\nimport statistics\n\ndef nota_final(notas):\n    \"\"\"\n    Calcula la nota final de una lista de notas y determina si el estudiante ha aprobado o reprobado.\n\n    Args:\n        notas (list): Una lista de notas de 0 a 20 (pueden tener decimales).\n\n    Returns:\n        dict: Un diccionario con la nota y el estado (\"aprobado\" o \"reprobado\").\n\n    Raises:\n        ValueError: Si la lista de notas está vacía o si alguna nota está fuera del rango de 0-20.\n    \"\"\"\n    if not notas:\n        raise ValueError(\"La lista de notas no puede estar vacía.\")\n\n    try:\n        notas_decimales = [decimal.Decimal(n) for n in notas]\n    except ValueError:\n        raise ValueError(\"Todas las notas deben ser números.\")\n\n    if any(n < 0 or n > 20 for n in notas_decimales):\n        raise ValueError(\"Todas las notas deben estar entre 0 y 20.\")\n\n    nota_final = round(statistics.mean(notas_decimales).quantize(decimal.Decimal('0.01')), 2)\n    if nota_final >= 10:\n        estado = \"aprobado\"\n    else:\n        estado = \"reprobado\"\n\n    return {\"nota\": nota_final, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       }
+      ],
+      "segundos": 297.8
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  },
+  {
+   "id": "descuento",
+   "titulo": "Descuento por volumen",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando cantidad es 0?",
+     "entrada": {
+      "cantidad": 0,
+      "precio": "10"
+     },
+     "salida": {
+      "error": true
+     }
+    },
+    {
+     "pregunta": "El texto menciona 9. ¿Qué debe dar exactamente con cantidad = 9? Es un límite entre tramos.",
+     "entrada": {
+      "cantidad": 9,
+      "precio": "10"
+     },
+     "salida": "90.00"
+    },
+    {
+     "pregunta": "El texto menciona 49. ¿Qué debe dar exactamente con cantidad = 49? Es un límite entre tramos.",
+     "entrada": {
+      "cantidad": 49,
+      "precio": "10"
+     },
+     "salida": "465.50"
+    },
+    {
+     "pregunta": "¿Qué debe dar cuando precio es 0?",
+     "entrada": {
+      "cantidad": 5,
+      "precio": "0"
+     },
+     "salida": "0.00"
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 2,
+      "total": 9,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import decimal\nimport math\nimport re\n\ndef total_con_descuento(cantidad, precio):\n    \"\"\"\n    Calcula el total de una compra con descuento según la cantidad.\n\n    Args:\n        cantidad (str): La cantidad de unidades compradas.\n        precio (str): El precio unitario de las unidades.\n\n    Returns:\n        str: El total de la compra con descuento, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si la cantidad o el precio no son válidos.\n    \"\"\"\n    try:\n        cantidad = int(cantidad)\n        precio = decimal.Decimal(precio)\n    except ValueError:\n        raise ValueError(\"La cantidad y el precio deben ser números.\")\n\n    if cantidad < 1 or precio < 0:\n        raise ValueError(\"La cantidad debe ser mayor o igual a 1 y el precio debe ser mayor o igual a 0.\")\n\n    if 1 <= cantidad <= 9:\n        descuento = 0.0\n    elif 10 <= cantidad <= 49:\n        descuento = 0.05\n    else:\n        descuento = 0.10\n\n    total = decimal.Decimal(cantidad) * precio * (1 - descuento)\n    return \"{:.2f}\".format(total)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       }
+      ],
+      "segundos": 85.0
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 2,
+      "total": 9,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import decimal\nimport math\nimport re\n\ndef total_con_descuento(cantidad, precio):\n    \"\"\"\n    Calcula el total de una compra con descuento según la cantidad.\n\n    Args:\n        cantidad (str): La cantidad de unidades compradas.\n        precio (str): El precio unitario de las unidades.\n\n    Returns:\n        str: El total de la compra con descuento, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si la cantidad o el precio no son válidos.\n    \"\"\"\n    try:\n        cantidad = int(cantidad)\n        precio = decimal.Decimal(precio)\n    except ValueError:\n        raise ValueError(\"La cantidad y el precio deben ser números.\")\n\n    if cantidad < 1 or precio < 0:\n        raise ValueError(\"La cantidad debe ser mayor o igual a 1 y el precio debe ser mayor o igual a 0.\")\n\n    if 1 <= cantidad <= 9:\n        descuento = 0.0\n    elif 10 <= cantidad <= 49:\n        descuento = 0.05\n    else:\n        descuento = 0.10\n\n    total = cantidad * precio * (1 - descuento)\n    return \"{:.2f}\".format(total)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       }
+      ],
+      "segundos": 271.2
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 1,
+      "total": 6,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import decimal\n\ndef total_con_descuento(cantidad, precio):\n    \"\"\"\n    Calcula el total de una compra con descuento según la cantidad y el precio.\n\n    Args:\n        cantidad (int): La cantidad de unidades compradas.\n        precio (str): El precio unitario de las unidades, como texto.\n\n    Returns:\n        str: El total de la compra con descuento, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si la cantidad es menor que 1 o el precio es negativo.\n    \"\"\"\n    try:\n        cantidad = int(cantidad)\n        precio = decimal.Decimal(precio)\n    except ValueError:\n        raise ValueError\n\n    if cantidad < 1 or precio < 0:\n        raise ValueError\n\n    if 1 <= cantidad <= 9:\n        descuento = 0.0\n    elif 10 <= cantidad <= 49:\n        descuento = 0.05\n    else:\n        descuento = 0.10\n\n    total = cantidad * precio * (1 - descuento)\n    return \"{:.2f}\".format(total)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "1/7 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "1/7 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "1/7 casos"
+       }
+      ],
+      "segundos": 301.8
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  },
+  {
+   "id": "telefono",
+   "titulo": "Normalizar teléfono venezolano",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe pasar si texto viene vacío?",
+     "entrada": {
+      "texto": ""
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 4,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import re\nimport json\nimport decimal\nimport math\nimport statistics\n\ndef normalizar_telefono(texto):\n    \"\"\"\n    Quita espacios, guiones, puntos y paréntesis.\n    Si empieza por '+', lo siguiente tiene que ser 58.\n    Si son 12 dígitos que empiezan por 58, quita el 58;\n    si son 11 dígitos que empiezan por 0, quita el 0.\n    Lo que queda tiene que ser de 10 dígitos y empezar por 4 (móvil) o 2 (fijo).\n    Salida: '+58' seguido de esos 10 dígitos.\n    Cualquier otra cosa: error.\n    \"\"\"\n    texto = texto.replace(\" \", \"\").replace(\"-\", \"\").replace(\".\", \"\").replace(\"(\", \"\").replace(\")\", \"\")\n    if texto.startswith(\"+\"):\n        texto = texto[1:]\n        if len(texto) == 12 and texto.isdigit() and texto.startswith(\"58\"):\n            texto = texto[2:]\n        elif len(texto) == 11 and texto.isdigit() and texto.startswith(\"0\"):\n            texto = texto[1:]\n    if not re.match(r\"^[42][0-9]{9}$\", texto):\n        raise ValueError(\"Formato de teléfono no válido\")\n    return \"+58\" + texto[:-2]\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       }
+      ],
+      "segundos": 103.4
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 5,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import re\nimport json\nimport decimal\nimport math\nimport statistics\n\ndef normalizar_telefono(texto):\n    \"\"\"\n    Quita espacios, guiones, puntos y paréntesis.\n    Si empieza por '+', lo siguiente tiene que ser 58.\n    Si son 12 dígitos que empiezan por 58, quita el 58;\n    si son 11 dígitos que empiezan por 0, quita el 0.\n    Lo que queda tiene que ser de 10 dígitos y empezar por 4 (móvil) o 2 (fijo).\n    Salida: '+58' seguido de esos 10 dígitos.\n    Cualquier otra cosa: error.\n    \"\"\"\n    texto = texto.replace(\" \", \"\").replace(\"-\", \"\").replace(\".\", \"\").replace(\"(\", \"\").replace(\")\", \"\")\n    if texto.startswith(\"+\"):\n        texto = texto[1:]\n        if len(texto) == 58:\n            texto = texto[1:]\n        elif len(texto) == 11 and texto.startswith(\"0\"):\n            texto = texto[1:]\n        if len(texto) != 10:\n            raise ValueError(\"El número de dígitos no es válido\")\n        if not texto.startswith(\"4\") and not texto.startswith(\"2\"):\n            raise ValueError(\"El número de teléfono debe empezar por 4 o 2\")\n        return \"+58\" + texto\n    else:\n        if len(texto) != 10:\n            raise ValueError(\"El número de dígitos no es válido\")\n        if not texto.startswith(\"4\") and not texto.startswith(\"2\"):\n            raise ValueError(\"El número de teléfono debe empezar por 4 o 2\")\n        return \"+58\" + texto\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       }
+      ],
+      "segundos": 408.5
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 5,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import re\nimport json\nimport math\nimport statistics\n\ndef normalizar_telefono(texto):\n    \"\"\"\n    Quita espacios, guiones, puntos y paréntesis.\n    Si empieza por '+', lo siguiente tiene que ser 58.\n    Si son 12 dígitos que empiezan por 58, quita el 58;\n    si son 11 dígitos que empiezan por 0, quita el 0.\n    Lo que queda tiene que ser de 10 dígitos y empezar por 4 (móvil) o 2 (fijo).\n    Salida: '+58' seguido de esos 10 dígitos.\n    Cualquier otra cosa: error.\n    \"\"\"\n    if not texto:\n        raise ValueError\n\n    texto = texto.replace(\" \", \"\").replace(\"-\", \"\").replace(\".\", \"\").replace(\"(\", \"\").replace(\")\", \"\")\n\n    if texto.startswith(\"+\"):\n        texto = texto[1:]\n        if len(texto) == 58:\n            texto = texto[1:]\n        elif len(texto) == 11 and texto.startswith(\"0\"):\n            texto = texto[1:]\n        if len(texto) != 10:\n            raise ValueError\n        if not texto.startswith(\"4\") and not texto.startswith(\"2\"):\n            raise ValueError\n    else:\n        match = re.match(r\"^(\\d{1,2})(\\d{1,2})(\\d{1,2})(\\d{1,2})(\\d{1,2})(\\d{1,2})(\\d{1,2})(\\d{1,2})(\\d{1,2})(\\d{1,2})$\", texto)\n        if not match:\n            raise ValueError\n\n        prefijo = texto[:2]\n        numero = texto[2:]\n\n        if prefijo == \"4\":\n            numero = numero[2:]\n        elif prefijo == \"2\":\n            numero = numero[2:]\n\n        if not (numero.startswith(\"4\") or numero.startswith(\"2\")):\n            raise ValueError\n\n        if len(numero) != 10:\n            raise ValueError\n\n        return \"+58\" + numero\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "1/4 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "1/4 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "1/4 casos"
+       }
+      ],
+      "segundos": 373.8
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  },
+  {
+   "id": "edad",
+   "titulo": "Edad cumplida a una fecha",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué pasa si nacimiento es un 29 de febrero?",
+     "entrada": {
+      "nacimiento": "2028-02-29",
+      "fecha": "2026-05-09"
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import datetime\nimport json\nimport math\nimport re\nimport statistics\nfrom decimal import Decimal\n\ndef edad(nacimiento, fecha):\n    \"\"\"\n    Años cumplidos a la fecha dada.\n    Quien nació un 29 de febrero cumple el 1 de marzo en los años no bisiestos.\n    Si la fecha es anterior al nacimiento, error.\n    \"\"\"\n    nacimiento_date = datetime.datetime.strptime(nacimiento, \"%Y-%m-%d\").date()\n    fecha_date = datetime.datetime.strptime(fecha, \"%Y-%m-%d\").date()\n\n    if fecha_date < nacimiento_date:\n        raise ValueError(\"La fecha es anterior al nacimiento.\")\n\n    edad_anios = fecha_date.year - nacimiento_date.year\n    if (fecha_date.month, fecha_date.day) < (nacimiento_date.month, nacimiento_date.day):\n        edad_anios -= 1\n\n    return int(edad_anios)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 72.5
+     }
+    ],
+    "resueltas": 1,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import datetime\nimport json\nimport math\nimport re\nimport statistics\nfrom decimal import Decimal\n\ndef edad(nacimiento, fecha):\n    \"\"\"\n    Calcula los años cumplidos a la fecha dada.\n    Quien nació un 29 de febrero cumple el 1 de marzo en los años no bisiestos.\n    Si la fecha es anterior al nacimiento, error.\n    \"\"\"\n    nacimiento_date = datetime.datetime.strptime(nacimiento, \"%Y-%m-%d\").date()\n    fecha_date = datetime.datetime.strptime(fecha, \"%Y-%m-%d\").date()\n\n    if fecha_date < nacimiento_date:\n        raise ValueError(\"La fecha es anterior al nacimiento.\")\n\n    edad_años = fecha_date.year - nacimiento_date.year\n    if (fecha_date.month, fecha_date.day) < (nacimiento_date.month, nacimiento_date.day):\n        edad_años -= 1\n\n    return int(edad_años)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 51.5
+     }
+    ],
+    "resueltas": 1,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import datetime\nimport json\nimport math\nimport re\nimport statistics\nfrom decimal import Decimal\n\ndef edad(nacimiento, fecha):\n    \"\"\"\n    Calcula los años cumplidos a la fecha dada.\n    Quien nació un 29 de febrero cumple el 1 de marzo en los años no bisiestos.\n    Si la fecha es anterior al nacimiento, error.\n    \"\"\"\n    try:\n        nacimiento_date = datetime.datetime.strptime(nacimiento, \"%Y-%m-%d\").date()\n        fecha_date = datetime.datetime.strptime(fecha, \"%Y-%m-%d\").date()\n    except ValueError:\n        raise ValueError(\"Formato de fecha inválido. Use YYYY-MM-DD.\")\n\n    if fecha_date < nacimiento_date:\n        raise ValueError(\"La fecha es anterior al nacimiento.\")\n\n    edad = fecha_date.year - nacimiento_date.year\n    if (fecha_date.month, fecha_date.day) < (nacimiento_date.month, nacimiento_date.day):\n        edad -= 1\n\n    return int(edad)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 79.1
+     }
+    ],
+    "resueltas": 1,
+    "validos": 1
+   }
+  },
+  {
+   "id": "horas_extra",
+   "titulo": "Pago con horas extra",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando tarifa es 0?",
+     "entrada": {
+      "horas": "40",
+      "tarifa": "0"
+     },
+     "salida": "0.00"
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 1,
+      "total": 8,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import datetime\nimport decimal\nimport json\nimport math\nimport re\nimport statistics\n\ndef pago_semanal(horas, tarifa):\n    \"\"\"\n    Calcula el pago semanal basado en las horas trabajadas y la tarifa.\n\n    Las primeras 40 horas se pagan a la tarifa normal; cada hora por encima de 40 se paga con un recargo del 50%.\n    Se calcula todo exacto y se redondea una sola vez al final, redondeo comercial a 2 decimales.\n    Horas o tarifa negativas: error.\n    \"\"\"\n    try:\n        horas = float(horas)\n        tarifa = float(tarifa)\n    except ValueError:\n        raise ValueError(\"Las horas y la tarifa deben ser números.\")\n\n    if horas < 0 or tarifa < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n\n    if horas <= 40:\n        pago = decimal.Decimal(horas) * tarifa\n    else:\n        pago = decimal.Decimal(40) * tarifa * 1.5 + (horas - 40) * tarifa * 1.5\n    return f\"{pago:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       }
+      ],
+      "segundos": 78.9
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 1,
+      "total": 8,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import datetime\nimport decimal\nimport json\nimport math\nimport re\nimport statistics\n\ndef pago_semanal(horas, tarifa):\n    \"\"\"\n    Calcula el pago semanal basado en las horas trabajadas y la tarifa.\n\n    Las primeras 40 horas se pagan a la tarifa normal; cada hora por encima de 40 se paga con un recargo del 50%.\n    Se calcula todo exacto y se redondea una sola vez al final, redondeo comercial a 2 decimales.\n    Horas o tarifa negativas: error.\n    \"\"\"\n    try:\n        horas = float(horas)\n        tarifa = float(tarifa)\n    except ValueError:\n        raise ValueError(\"Las horas y la tarifa deben ser números.\")\n\n    if horas < 0 or tarifa < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n\n    if horas <= 40:\n        pago = decimal.Decimal(horas) * tarifa\n    else:\n        pago = decimal.Decimal(40) * tarifa * 1.5 + (horas - 40) * tarifa * 1.5\n    return \"{:.2f}\".format(round(pago, 2))\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "0/3 casos"
+       }
+      ],
+      "segundos": 255.2
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 4,
+      "total": 8,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import datetime\nimport decimal\nimport json\nimport math\nimport re\nimport statistics\n\ndef pago_semanal(horas, tarifa):\n    \"\"\"\n    Calcula el pago semanal basado en las horas trabajadas y la tarifa.\n\n    Las primeras 40 horas se pagan a la tarifa normal; cada hora por encima de 40 se paga con un recargo del 50%.\n    Se calcula todo exacto y se redondea una sola vez al final, redondeo comercial a 2 decimales.\n    Horas o tarifa negativas: error.\n    \"\"\"\n    try:\n        horas = float(horas)\n        tarifa = float(tarifa)\n    except ValueError:\n        raise ValueError(\"Las horas y la tarifa deben ser números.\")\n\n    if horas < 0 or tarifa < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n\n    if horas <= 40:\n        pago = decimal.Decimal(horas) * decimal.Decimal(tarifa)\n    else:\n        pago = decimal.Decimal(40) * decimal.Decimal(tarifa) * 1.5 + (horas - 40) * decimal.Decimal(tarifa) * 1.5\n    \n    return round(pago, 2)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       }
+      ],
+      "segundos": 284.0
+     }
+    ],
+    "resueltas": 0,
+    "validos": 1
+   }
+  }
+ ]
+}

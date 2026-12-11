@@ -1,0 +1,2103 @@
+{
+ "modelo": "gemini-flash-lite-latest",
+ "fecha": "2026-12-11T21:28:37+00:00",
+ "temperatura": 0.7,
+ "repeticiones": 3,
+ "fichas_total": 12,
+ "resueltas": {
+  "solo_modelo": 35,
+  "con_ejemplar": 34,
+  "con_analista": 34
+ },
+ "intentos": 36,
+ "fichas": [
+  {
+   "id": "iva",
+   "titulo": "IVA del 16 %",
+   "respuestas_analista": [],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_iva(monto):\n    valor = Decimal(str(monto))\n    if valor < 0:\n        raise ValueError(\"El monto no puede ser negativo\")\n    \n    iva = valor * Decimal('0.16')\n    iva_redondeado = iva.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    \n    return f\"{iva_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n    monto_dec = Decimal(str(monto))\n    if monto_dec < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n\n    iva = monto_dec * Decimal(\"0.16\")\n    iva_redondeado = iva.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{iva_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n    monto_dec = Decimal(str(monto))\n    if monto_dec < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n\n    iva = monto_dec * Decimal(\"0.16\")\n    iva_redondeado = iva.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{iva_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.8
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_iva(monto):\n    valor = Decimal(str(monto))\n    if valor < 0:\n        raise ValueError(\"El monto no puede ser negativo\")\n    iva = valor * Decimal(\"0.16\")\n    iva_redondeado = iva.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{iva_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n    monto_dec = Decimal(str(monto))\n\n    if monto_dec < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n\n    iva = monto_dec * Decimal(\"0.16\")\n    iva_redondeado = iva.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n    return f\"{iva_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_iva(monto):\n    monto_dec = Decimal(str(monto))\n    if monto_dec < 0:\n        raise ValueError(\"El monto no puede ser negativo\")\n    \n    iva = monto_dec * Decimal(\"0.16\")\n    iva_redondeado = iva.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{iva_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.7
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n    monto_dec = Decimal(str(monto))\n    if monto_dec < 0:\n        raise ValueError(\"El monto no puede ser negativo\")\n    iva = monto_dec * Decimal(\"0.16\")\n    iva_redondeado = iva.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return str(iva_redondeado)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.8
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_iva(monto):\n    monto_dec = Decimal(str(monto))\n    if monto_dec < 0:\n        raise ValueError(\"El monto no puede ser negativo\")\n    \n    iva = monto_dec * Decimal(\"0.16\")\n    iva_redondeado = iva.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{iva_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.7
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n    monto_dec = Decimal(str(monto))\n    if monto_dec < 0:\n        raise ValueError(\"El monto no puede ser negativo\")\n    iva = monto_dec * Decimal(\"0.16\")\n    iva_redondeado = iva.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{iva_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.7
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  },
+  {
+   "id": "igtf",
+   "titulo": "IGTF del 3 % en divisas",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando monto es 0?",
+     "entrada": {
+      "monto": "0",
+      "moneda": "USD"
+     },
+     "salida": "0.00"
+    },
+    {
+     "pregunta": "¿Qué debe pasar si moneda viene vacío?",
+     "entrada": {
+      "monto": "100",
+      "moneda": ""
+     },
+     "salida": "3.00"
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_igtf(monto, moneda):\n    d_monto = Decimal(str(monto))\n\n    if d_monto < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n\n    if not isinstance(moneda, str):\n        raise ValueError(\"Moneda inválida.\")\n\n    moneda_upper = moneda.upper()\n\n    if moneda_upper == \"VES\":\n        igtf = Decimal(\"0\")\n    else:\n        igtf = d_monto * Decimal(\"0.03\")\n\n    igtf_redondeado = igtf.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return str(igtf_redondeado)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.3
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_igtf(monto, moneda):\n    d_monto = Decimal(str(monto))\n    if d_monto < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n\n    if not isinstance(moneda, str):\n        raise ValueError(\"La moneda debe ser una cadena.\")\n\n    moneda_limpia = moneda.strip().upper()\n\n    if moneda_limpia == \"VES\":\n        igtf = Decimal(\"0\")\n    else:\n        igtf = d_monto * Decimal(\"0.03\")\n\n    igtf_redondeado = igtf.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{igtf_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.3
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_igtf(monto, moneda):\n    dec_monto = Decimal(str(monto))\n    if dec_monto < 0:\n        raise ValueError(\"El monto no puede ser negativo\")\n    \n    if moneda.upper() == \"VES\":\n        igtf = Decimal(\"0\")\n    else:\n        igtf = dec_monto * Decimal(\"0.03\")\n        \n    igtf_redondeado = igtf.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return str(igtf_redondeado)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.0
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_igtf(monto, moneda):\n    d_monto = Decimal(str(monto))\n    if d_monto < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n\n    if not isinstance(moneda, str):\n        raise ValueError(\"La moneda debe ser una cadena.\")\n\n    moneda_limpia = moneda.strip().upper()\n\n    if moneda_limpia == \"VES\":\n        igtf = Decimal(\"0\")\n    else:\n        igtf = d_monto * Decimal(\"0.03\")\n\n    igtf_redondeado = igtf.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{igtf_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.8
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_igtf(monto, moneda):\n    d_monto = Decimal(str(monto))\n\n    if d_monto < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n\n    if not isinstance(moneda, str):\n        raise ValueError(\"La moneda debe ser una cadena de texto.\")\n\n    moneda_upper = moneda.upper()\n\n    if moneda_upper == \"VES\":\n        igtf = Decimal(\"0\")\n    else:\n        igtf = d_monto * Decimal(\"0.03\")\n\n    igtf_redondeado = igtf.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n    return f\"{igtf_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.2
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_igtf(monto, moneda):\n    m = Decimal(str(monto))\n    if m < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n    \n    if moneda.upper() == \"VES\":\n        igtf = Decimal(\"0\")\n    else:\n        igtf = m * Decimal(\"0.03\")\n        \n    igtf_redondeado = igtf.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{igtf_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.9
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_igtf(monto, moneda):\n    dec_monto = Decimal(str(monto))\n    if dec_monto < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n    \n    moneda_str = str(moneda).strip().upper()\n    \n    if moneda_str == \"VES\":\n        igtf = Decimal(\"0.00\")\n    else:\n        igtf = dec_monto * Decimal(\"0.03\")\n        \n    igtf_redondeado = igtf.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{igtf_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "5/5 casos"
+       }
+      ],
+      "segundos": 1.9
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_igtf(monto, moneda):\n    monto_dec = Decimal(str(monto))\n    if monto_dec < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n\n    moneda_str = str(moneda).strip().upper()\n\n    if moneda_str == \"VES\":\n        igtf = Decimal(\"0\")\n    else:\n        igtf = monto_dec * Decimal(\"0.03\")\n\n    resultado = igtf.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{resultado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "5/5 casos"
+       }
+      ],
+      "segundos": 17.3
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_igtf(monto, moneda):\n    monto_dec = Decimal(str(monto))\n    if monto_dec < 0:\n        raise ValueError(\"El monto no puede ser negativo.\")\n    \n    moneda_str = str(moneda).strip().upper()\n    \n    if moneda_str == \"VES\":\n        igtf = Decimal(\"0\")\n    else:\n        igtf = monto_dec * Decimal(\"0.03\")\n        \n    igtf_redondeado = igtf.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{igtf_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "5/5 casos"
+       }
+      ],
+      "segundos": 1.6
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  },
+  {
+   "id": "islr",
+   "titulo": "ISLR por tramos (Tarifa N.º 1, en unidades tributarias)",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando ingreso_ut es 0?",
+     "entrada": {
+      "ingreso_ut": "0"
+     },
+     "salida": "0.00"
+    },
+    {
+     "pregunta": "El texto menciona 1500. ¿Qué debe dar exactamente con ingreso_ut = 1500? Es un límite entre tramos.",
+     "entrada": {
+      "ingreso_ut": "1500"
+     },
+     "salida": "105.00"
+    },
+    {
+     "pregunta": "El texto menciona 2500. ¿Qué debe dar exactamente con ingreso_ut = 2500? Es un límite entre tramos.",
+     "entrada": {
+      "ingreso_ut": "2500"
+     },
+     "salida": "245.00"
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 13,
+      "total": 13,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_islr(ingreso_ut):\n    ingreso = Decimal(str(ingreso_ut))\n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo.\")\n    \n    if ingreso <= 1000:\n        tasa = Decimal(\"0.06\")\n        sustraendo = Decimal(\"0\")\n    elif ingreso <= 1500:\n        tasa = Decimal(\"0.09\")\n        sustraendo = Decimal(\"30\")\n    elif ingreso <= 2000:\n        tasa = Decimal(\"0.12\")\n        sustraendo = Decimal(\"75\")\n    elif ingreso <= 2500:\n        tasa = Decimal(\"0.16\")\n        sustraendo = Decimal(\"155\")\n    elif ingreso <= 3000:\n        tasa = Decimal(\"0.20\")\n        sustraendo = Decimal(\"255\")\n    elif ingreso <= 4000:\n        tasa = Decimal(\"0.24\")\n        sustraendo = Decimal(\"375\")\n    elif ingreso <= 6000:\n        tasa = Decimal(\"0.29\")\n        sustraendo = Decimal(\"575\")\n    else:\n        tasa = Decimal(\"0.34\")\n        sustraendo = Decimal(\"875\")\n        \n    impuesto = ingreso * tasa - sustraendo\n    impuesto_redondeado = impuesto.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{impuesto_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 13,
+      "total": 13,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_islr(ingreso_ut):\n    ingreso = Decimal(str(ingreso_ut))\n    \n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo.\")\n    \n    if ingreso <= 1000:\n        tasa = Decimal('0.06')\n        sustraendo = Decimal('0')\n    elif ingreso <= 1500:\n        tasa = Decimal('0.09')\n        sustraendo = Decimal('30')\n    elif ingreso <= 2000:\n        tasa = Decimal('0.12')\n        sustraendo = Decimal('75')\n    elif ingreso <= 2500:\n        tasa = Decimal('0.16')\n        sustraendo = Decimal('155')\n    elif ingreso <= 3000:\n        tasa = Decimal('0.20')\n        sustraendo = Decimal('255')\n    elif ingreso <= 4000:\n        tasa = Decimal('0.24')\n        sustraendo = Decimal('375')\n    elif ingreso <= 6000:\n        tasa = Decimal('0.29')\n        sustraendo = Decimal('575')\n    else:\n        tasa = Decimal('0.34')\n        sustraendo = Decimal('875')\n        \n    impuesto = ingreso * tasa - sustraendo\n    impuesto_redondeado = impuesto.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    \n    return f\"{impuesto_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.8
+     },
+     {
+      "aprobados": 13,
+      "total": 13,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_islr(ingreso_ut):\n    ingreso = Decimal(str(ingreso_ut))\n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo.\")\n\n    if ingreso <= 1000:\n        tasa = Decimal(\"0.06\")\n        sustraendo = Decimal(\"0\")\n    elif ingreso <= 1500:\n        tasa = Decimal(\"0.09\")\n        sustraendo = Decimal(\"30\")\n    elif ingreso <= 2000:\n        tasa = Decimal(\"0.12\")\n        sustraendo = Decimal(\"75\")\n    elif ingreso <= 2500:\n        tasa = Decimal(\"0.16\")\n        sustraendo = Decimal(\"155\")\n    elif ingreso <= 3000:\n        tasa = Decimal(\"0.20\")\n        sustraendo = Decimal(\"255\")\n    elif ingreso <= 4000:\n        tasa = Decimal(\"0.24\")\n        sustraendo = Decimal(\"375\")\n    elif ingreso <= 6000:\n        tasa = Decimal(\"0.29\")\n        sustraendo = Decimal(\"575\")\n    else:\n        tasa = Decimal(\"0.34\")\n        sustraendo = Decimal(\"875\")\n\n    impuesto = ingreso * tasa - sustraendo\n    impuesto_redondeado = impuesto.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{impuesto_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.9
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 13,
+      "total": 13,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_islr(ingreso_ut):\n    ingreso = Decimal(str(ingreso_ut))\n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo.\")\n\n    if ingreso <= 1000:\n        tasa = Decimal(\"0.06\")\n        sustraendo = Decimal(\"0\")\n    elif ingreso <= 1500:\n        tasa = Decimal(\"0.09\")\n        sustraendo = Decimal(\"30\")\n    elif ingreso <= 2000:\n        tasa = Decimal(\"0.12\")\n        sustraendo = Decimal(\"75\")\n    elif ingreso <= 2500:\n        tasa = Decimal(\"0.16\")\n        sustraendo = Decimal(\"155\")\n    elif ingreso <= 3000:\n        tasa = Decimal(\"0.20\")\n        sustraendo = Decimal(\"255\")\n    elif ingreso <= 4000:\n        tasa = Decimal(\"0.24\")\n        sustraendo = Decimal(\"375\")\n    elif ingreso <= 6000:\n        tasa = Decimal(\"0.29\")\n        sustraendo = Decimal(\"575\")\n    else:\n        tasa = Decimal(\"0.34\")\n        sustraendo = Decimal(\"875\")\n\n    impuesto = ingreso * tasa - sustraendo\n    impuesto_redondeado = impuesto.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{impuesto_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 13,
+      "total": 13,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_islr(ingreso_ut):\n    ingreso = Decimal(str(ingreso_ut))\n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo.\")\n    \n    if ingreso <= 1000:\n        tasa = Decimal(\"0.06\")\n        sustraendo = Decimal(\"0\")\n    elif ingreso <= 1500:\n        tasa = Decimal(\"0.09\")\n        sustraendo = Decimal(\"30\")\n    elif ingreso <= 2000:\n        tasa = Decimal(\"0.12\")\n        sustraendo = Decimal(\"75\")\n    elif ingreso <= 2500:\n        tasa = Decimal(\"0.16\")\n        sustraendo = Decimal(\"155\")\n    elif ingreso <= 3000:\n        tasa = Decimal(\"0.20\")\n        sustraendo = Decimal(\"255\")\n    elif ingreso <= 4000:\n        tasa = Decimal(\"0.24\")\n        sustraendo = Decimal(\"375\")\n    elif ingreso <= 6000:\n        tasa = Decimal(\"0.29\")\n        sustraendo = Decimal(\"575\")\n    else:\n        tasa = Decimal(\"0.34\")\n        sustraendo = Decimal(\"875\")\n        \n    impuesto = ingreso * tasa - sustraendo\n    impuesto_redondeado = impuesto.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{impuesto_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.2
+     },
+     {
+      "aprobados": 13,
+      "total": 13,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_islr(ingreso_ut):\n    ingreso = Decimal(str(ingreso_ut))\n    \n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo.\")\n        \n    if ingreso <= 1000:\n        tasa = Decimal(\"0.06\")\n        sustraendo = Decimal(\"0\")\n    elif ingreso <= 1500:\n        tasa = Decimal(\"0.09\")\n        sustraendo = Decimal(\"30\")\n    elif ingreso <= 2000:\n        tasa = Decimal(\"0.12\")\n        sustraendo = Decimal(\"75\")\n    elif ingreso <= 2500:\n        tasa = Decimal(\"0.16\")\n        sustraendo = Decimal(\"155\")\n    elif ingreso <= 3000:\n        tasa = Decimal(\"0.20\")\n        sustraendo = Decimal(\"255\")\n    elif ingreso <= 4000:\n        tasa = Decimal(\"0.24\")\n        sustraendo = Decimal(\"375\")\n    elif ingreso <= 6000:\n        tasa = Decimal(\"0.29\")\n        sustraendo = Decimal(\"575\")\n    else:\n        tasa = Decimal(\"0.34\")\n        sustraendo = Decimal(\"875\")\n        \n    impuesto = ingreso * tasa - sustraendo\n    impuesto_redondeado = impuesto.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{impuesto_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.4
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_islr(ingreso_ut):\n    ingreso = Decimal(str(ingreso_ut))\n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo.\")\n\n    if ingreso <= 1000:\n        tasa = Decimal(\"0.06\")\n        sustraendo = Decimal(\"0\")\n    elif ingreso <= 1500:\n        tasa = Decimal(\"0.09\")\n        sustraendo = Decimal(\"30\")\n    elif ingreso <= 2000:\n        tasa = Decimal(\"0.12\")\n        sustraendo = Decimal(\"75\")\n    elif ingreso <= 2500:\n        tasa = Decimal(\"0.16\")\n        sustraendo = Decimal(\"155\")\n    elif ingreso <= 3000:\n        tasa = Decimal(\"0.20\")\n        sustraendo = Decimal(\"255\")\n    elif ingreso <= 4000:\n        tasa = Decimal(\"0.24\")\n        sustraendo = Decimal(\"375\")\n    elif ingreso <= 6000:\n        tasa = Decimal(\"0.29\")\n        sustraendo = Decimal(\"575\")\n    else:\n        tasa = Decimal(\"0.34\")\n        sustraendo = Decimal(\"875\")\n\n    impuesto = ingreso * tasa - sustraendo\n    impuesto_redondeado = impuesto.quantize(\n        Decimal(\"0.01\"), rounding=ROUND_HALF_UP\n    )\n    return f\"{impuesto_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "7/7 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_islr(ingreso_ut):\n    ingreso = Decimal(str(ingreso_ut))\n\n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo.\")\n\n    if ingreso <= 1000:\n        tasa = Decimal(\"0.06\")\n        sustraendo = Decimal(\"0\")\n    elif ingreso <= 1500:\n        tasa = Decimal(\"0.09\")\n        sustraendo = Decimal(\"30\")\n    elif ingreso <= 2000:\n        tasa = Decimal(\"0.12\")\n        sustraendo = Decimal(\"75\")\n    elif ingreso <= 2500:\n        tasa = Decimal(\"0.16\")\n        sustraendo = Decimal(\"155\")\n    elif ingreso <= 3000:\n        tasa = Decimal(\"0.20\")\n        sustraendo = Decimal(\"255\")\n    elif ingreso <= 4000:\n        tasa = Decimal(\"0.24\")\n        sustraendo = Decimal(\"375\")\n    elif ingreso <= 6000:\n        tasa = Decimal(\"0.29\")\n        sustraendo = Decimal(\"575\")\n    else:\n        tasa = Decimal(\"0.34\")\n        sustraendo = Decimal(\"875\")\n\n    impuesto = ingreso * tasa - sustraendo\n    impuesto_redondeado = impuesto.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n    return f\"{impuesto_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "7/7 casos"
+       }
+      ],
+      "segundos": 1.9
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef calcular_islr(ingreso_ut):\n    ingreso = Decimal(str(ingreso_ut))\n    if ingreso < 0:\n        raise ValueError(\"El ingreso no puede ser negativo.\")\n    \n    if ingreso <= 1000:\n        tasa = Decimal('0.06')\n        sustraendo = Decimal('0')\n    elif ingreso <= 1500:\n        tasa = Decimal('0.09')\n        sustraendo = Decimal('30')\n    elif ingreso <= 2000:\n        tasa = Decimal('0.12')\n        sustraendo = Decimal('75')\n    elif ingreso <= 2500:\n        tasa = Decimal('0.16')\n        sustraendo = Decimal('155')\n    elif ingreso <= 3000:\n        tasa = Decimal('0.20')\n        sustraendo = Decimal('255')\n    elif ingreso <= 4000:\n        tasa = Decimal('0.24')\n        sustraendo = Decimal('375')\n    elif ingreso <= 6000:\n        tasa = Decimal('0.29')\n        sustraendo = Decimal('575')\n    else:\n        tasa = Decimal('0.34')\n        sustraendo = Decimal('875')\n        \n    impuesto = ingreso * tasa - sustraendo\n    impuesto_redondeado = impuesto.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    \n    return f\"{impuesto_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "7/7 casos"
+       }
+      ],
+      "segundos": 2.4
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  },
+  {
+   "id": "imc",
+   "titulo": "Índice de masa corporal y categoría",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando peso_kg es 0?",
+     "entrada": {
+      "peso_kg": "0",
+      "estatura_m": "1.75"
+     },
+     "salida": {
+      "error": true
+     }
+    },
+    {
+     "pregunta": "¿Qué debe dar cuando estatura_m es 0?",
+     "entrada": {
+      "peso_kg": "70",
+      "estatura_m": "0"
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef clasificar_imc(peso_kg, estatura_m):\n    peso = Decimal(str(peso_kg))\n    estatura = Decimal(str(estatura_m))\n\n    if peso <= 0 or estatura <= 0:\n        raise ValueError(\"Peso y estatura deben ser mayores a cero.\")\n\n    imc_exacto = peso / (estatura ** 2)\n\n    if imc_exacto < Decimal(\"18.5\"):\n        categoria = \"bajo peso\"\n    elif imc_exacto < Decimal(\"25\"):\n        categoria = \"normal\"\n    elif imc_exacto < Decimal(\"30\"):\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n\n    imc_redondeado = imc_exacto.quantize(Decimal(\"0.1\"), rounding=ROUND_HALF_UP)\n\n    return {\"imc\": str(imc_redondeado), \"categoria\": categoria}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef clasificar_imc(peso_kg, estatura_m):\n    peso = Decimal(str(peso_kg))\n    estatura = Decimal(str(estatura_m))\n    \n    if peso <= 0 or estatura <= 0:\n        raise ValueError(\"Peso y estatura deben ser mayores a cero.\")\n        \n    imc_exacto = peso / (estatura ** 2)\n    \n    if imc_exacto < Decimal('18.5'):\n        categoria = \"bajo peso\"\n    elif imc_exacto < Decimal('25'):\n        categoria = \"normal\"\n    elif imc_exacto < Decimal('30'):\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n        \n    imc_redondeado = imc_exacto.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)\n    \n    return {\"imc\": str(imc_redondeado), \"categoria\": categoria}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.2
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef clasificar_imc(peso_kg, estatura_m):\n    peso = Decimal(str(peso_kg))\n    estatura = Decimal(str(estatura_m))\n    \n    if peso <= 0 or estatura <= 0:\n        raise ValueError(\"El peso y la estatura deben ser mayores que cero.\")\n        \n    imc_exacto = peso / (estatura ** 2)\n    \n    if imc_exacto < Decimal('18.5'):\n        categoria = \"bajo peso\"\n    elif imc_exacto < Decimal('25'):\n        categoria = \"normal\"\n    elif imc_exacto < Decimal('30'):\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n        \n    imc_redondeado = imc_exacto.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)\n    \n    return {\n        \"imc\": str(imc_redondeado),\n        \"categoria\": categoria\n    }\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.9
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef clasificar_imc(peso_kg, estatura_m):\n    p = Decimal(str(peso_kg))\n    e = Decimal(str(estatura_m))\n    \n    if p <= 0 or e <= 0:\n        raise ValueError(\"Peso y estatura deben ser mayores a cero\")\n        \n    imc_exacto = p / (e * e)\n    \n    if imc_exacto < Decimal('18.5'):\n        categoria = \"bajo peso\"\n    elif imc_exacto < Decimal('25'):\n        categoria = \"normal\"\n    elif imc_exacto < Decimal('30'):\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n        \n    imc_redondeado = imc_exacto.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)\n    \n    return {\n        \"imc\": str(imc_redondeado),\n        \"categoria\": categoria\n    }\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.9
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef clasificar_imc(peso_kg, estatura_m):\n    p = Decimal(str(peso_kg))\n    e = Decimal(str(estatura_m))\n    \n    if p <= 0 or e <= 0:\n        raise ValueError(\"Peso y estatura deben ser mayores a cero.\")\n        \n    imc_exacto = p / (e * e)\n    \n    if imc_exacto < Decimal('18.5'):\n        categoria = 'bajo peso'\n    elif imc_exacto < Decimal('25'):\n        categoria = 'normal'\n    elif imc_exacto < Decimal('30'):\n        categoria = 'sobrepeso'\n    else:\n        categoria = 'obesidad'\n        \n    imc_redondeado = imc_exacto.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)\n    \n    return {\n        \"imc\": format(imc_redondeado, '.1f'),\n        \"categoria\": categoria\n    }\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 48.1
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef clasificar_imc(peso_kg, estatura_m):\n    p = Decimal(str(peso_kg))\n    e = Decimal(str(estatura_m))\n    \n    if p <= 0 or e <= 0:\n        raise ValueError(\"Peso y estatura deben ser mayores a cero.\")\n        \n    imc_exacto = p / (e * e)\n    \n    if imc_exacto < Decimal('18.5'):\n        categoria = 'bajo peso'\n    elif imc_exacto < Decimal('25'):\n        categoria = 'normal'\n    elif imc_exacto < Decimal('30'):\n        categoria = 'sobrepeso'\n    else:\n        categoria = 'obesidad'\n        \n    imc_redondeado = imc_exacto.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)\n    \n    return {\n        \"imc\": str(imc_redondeado),\n        \"categoria\": categoria\n    }\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.7
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef clasificar_imc(peso_kg, estatura_m):\n    peso = Decimal(str(peso_kg))\n    estatura = Decimal(str(estatura_m))\n\n    if peso <= 0 or estatura <= 0:\n        raise ValueError(\"Peso y estatura deben ser mayores a cero.\")\n\n    imc_exacto = peso / (estatura**2)\n\n    if imc_exacto < 18.5:\n        categoria = \"bajo peso\"\n    elif imc_exacto < 25:\n        categoria = \"normal\"\n    elif imc_exacto < 30:\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n\n    imc_redondeado = imc_exacto.quantize(Decimal(\"0.1\"), rounding=ROUND_HALF_UP)\n\n    return {\"imc\": str(imc_redondeado), \"categoria\": categoria}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "6/6 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef clasificar_imc(peso_kg, estatura_m):\n    try:\n        peso = Decimal(str(peso_kg))\n        estatura = Decimal(str(estatura_m))\n    except Exception:\n        raise ValueError(\"Entrada no válida\")\n    \n    if peso <= 0 or estatura <= 0:\n        raise ValueError(\"El peso y la estatura deben ser mayores a cero\")\n    \n    imc_exacto = peso / (estatura * estatura)\n    \n    if imc_exacto < Decimal('18.5'):\n        categoria = \"bajo peso\"\n    elif imc_exacto < Decimal('25'):\n        categoria = \"normal\"\n    elif imc_exacto < Decimal('30'):\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n        \n    imc_redondeado = imc_exacto.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)\n    \n    return {\"imc\": str(imc_redondeado), \"categoria\": categoria}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "6/6 casos"
+       }
+      ],
+      "segundos": 2.2
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef clasificar_imc(peso_kg, estatura_m):\n    peso = Decimal(str(peso_kg))\n    estatura = Decimal(str(estatura_m))\n\n    if peso <= 0 or estatura <= 0:\n        raise ValueError(\"El peso y la estatura deben ser mayores que cero.\")\n\n    imc_exacto = peso / (estatura**2)\n\n    if imc_exacto < 18.5:\n        categoria = \"bajo peso\"\n    elif imc_exacto < 25:\n        categoria = \"normal\"\n    elif imc_exacto < 30:\n        categoria = \"sobrepeso\"\n    else:\n        categoria = \"obesidad\"\n\n    imc_redondeado = imc_exacto.quantize(Decimal(\"0.1\"), rounding=ROUND_HALF_UP)\n\n    return {\"imc\": str(imc_redondeado), \"categoria\": categoria}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "6/6 casos"
+       }
+      ],
+      "segundos": 2.7
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  },
+  {
+   "id": "cedula",
+   "titulo": "Normalizar cédula venezolana",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe pasar si texto viene vacío?",
+     "entrada": {
+      "texto": ""
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_cedula(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"Entrada inválida\")\n    \n    texto = texto.strip()\n    \n    # Expresión regular para validar y extraer las partes:\n    # ^([vV]|[eE]) -> Letra V o E (grupo 1)\n    # [-\\s]? -> Opcional guion o espacio\n    # ([\\d.]{6,12}) -> Dígitos y puntos (grupo 2), longitud suficiente para cubrir con puntos\n    patron = re.compile(r\"^([vV]|[eE])\\s*-?\\s*([\\d.]{6,12})$\")\n    match = patron.match(texto)\n    \n    if not match:\n        raise ValueError(\"Formato de cédula inválido\")\n    \n    letra = match.group(1).upper()\n    cuerpo = match.group(2).replace(\".\", \"\")\n    \n    if not (6 <= len(cuerpo) <= 8 and cuerpo.isdigit()):\n        raise ValueError(\"Longitud de cédula inválida\")\n        \n    return f\"{letra}-{cuerpo}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.9
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_cedula(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"Entrada inválida\")\n    \n    texto_limpio = texto.strip()\n    \n    # Expresión regular para validar y capturar la letra y los dígitos\n    # ^[vVbBeE] : Letra V o E (mayúscula o minúscula)\n    # [-\\s]?   : Opcionalmente un guion o un espacio\n    # ([\\d.]{6,}) : Al menos 6 caracteres que sean dígitos o puntos\n    patron = r'^([vVeE])([-\\s]?)([\\d.]{6,})$'\n    \n    match = re.match(patron, texto_limpio)\n    if not match:\n        raise ValueError(\"Formato de cédula inválido\")\n        \n    letra = match.group(1).upper()\n    cuerpo = match.group(3)\n    \n    # Quitar los puntos\n    digitos = cuerpo.replace('.', '')\n    \n    # Verificar que sean solo dígitos y que la longitud esté entre 6 y 8\n    if not digitos.isdigit() or not (6 <= len(digitos) <= 8):\n        raise ValueError(\"Longitud o dígitos inválidos\")\n        \n    return f\"{letra}-{digitos}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.1
+     },
+     {
+      "aprobados": 9,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_cedula(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"Entrada inválida\")\n    \n    texto_limpio = texto.strip()\n    \n    # Patrón:\n    # ^([Vv]) -> Grupo 1: V o E (case-insensitive)\n    # [-\\s]? -> Opcional: guion o espacio\n    # ([\\d.]{6,12}) -> Grupo 2: dígitos y puntos (longitud aproximada para capturar con puntos)\n    # $ -> Fin de cadena\n    patron = re.compile(r\"^([Vv])[-\\s]?([\\d.]{6,12})$\")\n    match = patron.match(texto_limpio)\n    \n    if not match:\n        raise ValueError(\"Formato de cédula inválido\")\n    \n    letra = match.group(1).upper()\n    cuerpo_con_puntos = match.group(2)\n    \n    # Remover los puntos de los miles\n    digitos = cuerpo_con_puntos.replace(\".\", \"\")\n    \n    # Validar que solo sean dígitos y que la longitud esté entre 6 y 8\n    if not digitos.isdigit() or not (6 <= len(digitos) <= 8):\n        raise ValueError(\"Cantidad de dígitos inválida\")\n    \n    return f\"{letra}-{digitos}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       }
+      ],
+      "segundos": 2.2
+     }
+    ],
+    "resueltas": 2,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_cedula(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"La entrada debe ser una cadena de texto.\")\n    \n    # Ignorar espacios al principio y al final\n    texto_limpio = texto.strip()\n    \n    # Patrón para validar y extraer las partes:\n    # ^([vV|eE])       -> Grupo 1: Letra V o E (mayúscula o minúscula)\n    # [\\s-]?           -> Separador opcional (guion, espacio o nada)\n    # ([\\d.]{6,12})    -> Grupo 2: Dígitos y puntos que abarquen la longitud esperada\n    patron = r\"^([vV|eE])[\\s-]?(.*)$\"\n    match = re.match(patron, texto_limpio)\n    \n    if not match:\n        raise ValueError(\"Formato de cédula inválido.\")\n        \n    letra = match.group(1).upper()\n    resto = match.group(2)\n    \n    # Remover todos los puntos de la parte numérica\n    digitos = resto.replace(\".\", \"\")\n    \n    # Verificar que sean exclusivamente entre 6 y 8 dígitos\n    if not re.fullmatch(r\"\\d{6,8}\", digitos):\n        raise ValueError(\"La cantidad de dígitos debe estar entre 6 y 8.\")\n        \n    return f\"{letra}-{digitos}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.2
+     },
+     {
+      "aprobados": 9,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import re\n\ndef normalizar_cedula(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"Entrada no válida\")\n    \n    texto = texto.strip()\n    \n    # Permitir opcionalmente un guion o espacio, seguido de dígitos y posibles puntos\n    match = re.match(r\"^([Vv])([-\\s]?)([\\d\\.]+)$\", texto)\n    \n    if not match:\n        raise ValueError(\"Formato de cédula inválido\")\n        \n    letra = match.group(1).upper()\n    cuerpo = match.group(3).replace(\".\", \"\")\n    \n    if not (6 <= len(cuerpo) <= 8) and len(cuerpo.replace(\".\", \"\")) >= 0:\n        # Validar longitud de dígitos limpios\n        pass\n        \n    if not (6 <= len(cuerpo) <= 8) or not cuerpo.isdigit():\n        raise ValueError(\"Cantidad de dígitos inválida\")\n        \n    return f\"{letra}-{cuerpo}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "3/4 casos"
+       }
+      ],
+      "segundos": 5.4
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_cedula(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"La entrada debe ser un texto\")\n    \n    # Ignorar espacios al principio y al final\n    texto = texto.strip()\n    \n    # Expresión regular para validar y capturar las partes:\n    # ^([vV|eE])               -> Grupo 1: Letra V o E (mayúscula o minúscula)\n    # [\\s\\-]?                  -> Separador opcional (espacio, guion o nada)\n    # ((?:\\d[\\.]?){6,8})       -> Grupo 2: Entre 6 y 8 dígitos que pueden tener puntos intermedios\n    # $                        -> Fin de la cadena\n    patron = r\"^([vVeE])[\\s\\-]?((?:\\d[\\.]?){6,8})$\"\n    \n    match = re.match(patron, texto)\n    if not match:\n        raise ValueError(\"Cédula inválida\")\n    \n    letra = match.group(1).upper()\n    cuerpo_con_puntos = match.group(2)\n    \n    # Remover los puntos de los dígitos\n    digitos = cuerpo_con_puntos.replace(\".\", \"\")\n    \n    # Validar estrictamente que la cantidad de dígitos sea entre 6 y 8 (por seguridad adicional)\n    if not (6 <= len(digitos) <= 8):\n        raise ValueError(\"Cantidad de dígitos inválida\")\n    \n    return f\"{letra}-{digitos}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.1
+     }
+    ],
+    "resueltas": 2,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 2,
+      "codigo": "import re\n\ndef normalizar_cedula(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"Entrada no válida\")\n    \n    texto_limpio = texto.strip()\n    \n    patron = re.compile(r\"^([vVeE])[\\s\\-]?([\\d\\.]{6,15})$\")\n    match = patron.match(texto_limpio)\n    \n    if not match:\n        raise ValueError(\"Formato de cédula inválido\")\n        \n    letra = match.group(1).upper()\n    cuerpo = match.group(2).replace('.', '')\n    \n    if not (6 <= len(cuerpo) <= 8 and cuerpo.isdigit()):\n        raise ValueError(\"Longitud de cédula inválida\")\n        \n    return f\"{letra}-{cuerpo}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "0/5 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "5/5 casos"
+       }
+      ],
+      "segundos": 3.4
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_cedula(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"La entrada debe ser un texto\")\n    \n    # Ignorar espacios al principio y al final\n    texto = texto.strip()\n    \n    # Expresión regular para validar y extraer las partes:\n    # 1. ^[vVbE] -> Letra V o E (mayúscula o minúscula) al inicio\n    # 2. [\\s-]? -> Opcionalmente un espacio o un guion\n    # 3. (.*)$ -> El resto de la cadena que contiene los dígitos (posiblemente con puntos)\n    patron = re.compile(r\"^([vVeE])[\\s-]?(.+)$\")\n    match = patron.match(texto)\n    \n    if not match:\n        raise ValueError(\"Formato de cédula inválido\")\n    \n    letra = match.group(1).upper()\n    resto = match.group(2)\n    \n    # Eliminar todos los puntos del resto\n    digitos = resto.replace(\".\", \"\")\n    \n    # Verificar que sean estrictamente entre 6 y 8 dígitos numéricos\n    if not re.fullmatch(r\"\\d{6,8}\", digitos):\n        raise ValueError(\"Cantidad de dígitos inválida\")\n    \n    return f\"{letra}-{digitos}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "5/5 casos"
+       }
+      ],
+      "segundos": 2.2
+     },
+     {
+      "aprobados": 9,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 3,
+      "codigo": "import re\n\ndef normalizar_cedula(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"La entrada debe ser una cadena de texto.\")\n    \n    texto_limpio = texto.strip()\n    \n    # Patrón actualizado para permitir opcionalmente un guion, un espacio, o nada\n    # y asegurar que acepte puntos en el cuerpo.\n    patron = r\"^([Vv])(?:-| )?([0-9\\.]+)$\"\n    \n    match = re.match(patron, texto_limpio)\n    if not match:\n        raise ValueError(\"Formato de cédula inválido.\")\n    \n    letra = match.group(1).upper()\n    cuerpo = match.group(2)\n    \n    solo_digitos = cuerpo.replace(\".\", \"\")\n    \n    if not solo_digitos.isdigit() or not (6 <= len(solo_digitos) <= 8):\n        raise ValueError(\"La cantidad de dígitos debe estar entre 6 y 8.\")\n    \n    return f\"{letra}-{solo_digitos}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/5 casos"
+       },
+       {
+        "vuelta": 2,
+        "herramienta": "probar_codigo",
+        "resumen": "4/5 casos"
+       },
+       {
+        "vuelta": 3,
+        "herramienta": "probar_codigo",
+        "resumen": "4/5 casos"
+       }
+      ],
+      "segundos": 21.4
+     }
+    ],
+    "resueltas": 2,
+    "validos": 3
+   }
+  },
+  {
+   "id": "dias_habiles",
+   "titulo": "Días hábiles entre dos fechas",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué pasa si desde es un 29 de febrero?",
+     "entrada": {
+      "desde": "2028-02-29",
+      "hasta": "2026-12-11"
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 7,
+      "total": 7,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, timedelta\n\ndef dias_habiles(desde, hasta):\n    d1 = datetime.strptime(desde, \"%Y-%m-%d\")\n    d2 = datetime.strptime(hasta, \"%Y-%m-%d\")\n    \n    if d2 < d1:\n        raise ValueError(\"La fecha 'hasta' no puede ser anterior a 'desde'.\")\n    \n    contador = 0\n    actual = d1\n    while actual <= d2:\n        if actual.weekday() < 5:  # Lunes a Viernes (0 a 4)\n            contador += 1\n        actual += timedelta(days=1)\n        \n    return contador\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 7,
+      "total": 7,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, timedelta\n\ndef dias_habiles(desde, hasta):\n    d1 = datetime.strptime(desde, \"%Y-%m-%d\")\n    d2 = datetime.strptime(hasta, \"%Y-%m-%d\")\n    \n    if d2 < d1:\n        raise ValueError(\"La fecha 'hasta' no puede ser anterior a 'desde'.\")\n    \n    dias = 0\n    actual = d1\n    while actual <= d2:\n        if actual.weekday() < 5:  # Lunes a Viernes (0-4)\n            dias += 1\n        actual += timedelta(days=1)\n        \n    return dias\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.7
+     },
+     {
+      "aprobados": 7,
+      "total": 7,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, timedelta\n\ndef dias_habiles(desde, hasta):\n    d1 = datetime.strptime(desde, \"%Y-%m-%d\")\n    d2 = datetime.strptime(hasta, \"%Y-%m-%d\")\n    \n    if d2 < d1:\n        raise ValueError(\"La fecha 'hasta' no puede ser anterior a 'desde'.\")\n    \n    dias = 0\n    actual = d1\n    while actual <= d2:\n        if actual.weekday() < 5:  # Lunes a viernes (0 a 4)\n            dias += 1\n        actual += timedelta(days=1)\n        \n    return dias\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.5
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 7,
+      "total": 7,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, timedelta\n\ndef dias_habiles(desde, hasta):\n    d1 = datetime.strptime(desde, \"%Y-%m-%d\")\n    d2 = datetime.strptime(hasta, \"%Y-%m-%d\")\n    \n    if d2 < d1:\n        raise ValueError(\"La fecha 'hasta' es anterior a 'desde'\")\n        \n    contador = 0\n    actual = d1\n    while actual <= d2:\n        if actual.weekday() < 5:  # Lunes a viernes (0 a 4)\n            contador += 1\n        actual += timedelta(days=1)\n        \n    return contador\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 7,
+      "total": 7,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, timedelta\n\ndef dias_habiles(desde, hasta):\n    d1 = datetime.strptime(desde, \"%Y-%m-%d\")\n    d2 = datetime.strptime(hasta, \"%Y-%m-%d\")\n    \n    if d2 < d1:\n        raise ValueError(\"La fecha 'hasta' es anterior a 'desde'\")\n        \n    contador = 0\n    actual = d1\n    while actual <= d2:\n        if actual.weekday() < 5:  # 0 a 4 son lunes a viernes\n            contador += 1\n        actual += timedelta(days=1)\n        \n    return contador\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.7
+     },
+     {
+      "aprobados": 7,
+      "total": 7,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, timedelta\n\ndef dias_habiles(desde, hasta):\n    d_inicio = datetime.strptime(desde, \"%Y-%m-%d\")\n    d_fin = datetime.strptime(hasta, \"%Y-%m-%d\")\n    \n    if d_fin < d_inicio:\n        raise ValueError(\"La fecha 'hasta' es anterior a 'desde'\")\n        \n    contador = 0\n    actual = d_inicio\n    while actual <= d_fin:\n        if actual.weekday() < 5:  # 0 a 4 son lunes a viernes\n            contador += 1\n        actual += timedelta(days=1)\n        \n    return contador\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.8
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 7,
+      "total": 7,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, timedelta\n\ndef dias_habiles(desde, hasta):\n    d_desde = datetime.strptime(desde, \"%Y-%m-%d\")\n    d_hasta = datetime.strptime(hasta, \"%Y-%m-%d\")\n    \n    if d_hasta < d_desde:\n        raise ValueError(\"La fecha 'hasta' es anterior a 'desde'\")\n        \n    dias = 0\n    actual = d_desde\n    while actual <= d_hasta:\n        if actual.weekday() < 5:  # Lunes a Viernes (0 a 4)\n            dias += 1\n        actual += timedelta(days=1)\n        \n    return dias\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 7,
+      "total": 7,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, timedelta\n\ndef dias_habiles(desde, hasta):\n    d_desde = datetime.strptime(desde, \"%Y-%m-%d\")\n    d_hasta = datetime.strptime(hasta, \"%Y-%m-%d\")\n    \n    if d_hasta < d_desde:\n        raise ValueError(\"La fecha 'hasta' es anterior a 'desde'\")\n        \n    contador = 0\n    actual = d_desde\n    un_dia = timedelta(days=1)\n    \n    while actual <= d_hasta:\n        if actual.weekday() < 5:  # 0 a 4 son lunes a viernes\n            contador += 1\n        actual += un_dia\n        \n    return contador\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.1
+     },
+     {
+      "aprobados": 7,
+      "total": 7,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, timedelta\n\ndef dias_habiles(desde, hasta):\n    try:\n        f_desde = datetime.strptime(desde, \"%Y-%m-%d\")\n        f_hasta = datetime.strptime(hasta, \"%Y-%m-%d\")\n    except (ValueError, TypeError):\n        raise ValueError(\"Formato de fecha inválido\")\n        \n    if f_hasta < f_desde:\n        raise ValueError(\"La fecha 'hasta' es anterior a 'desde'\")\n        \n    dias = 0\n    actual = f_desde\n    while actual <= f_hasta:\n        if actual.weekday() < 5:  # 0 al 4 son Lunes a Viernes\n            dias += 1\n        actual += timedelta(days=1)\n        \n    return dias\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  },
+  {
+   "id": "conversion",
+   "titulo": "Convertir dólares a bolívares con la tasa del día",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando tasa es 0?",
+     "entrada": {
+      "monto_usd": "10",
+      "tasa": "0"
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef usd_a_bs(monto_usd, tasa):\n    try:\n        monto = Decimal(monto_usd)\n        tasa_val = Decimal(tasa)\n    except Exception:\n        raise ValueError(\"Entrada no válida\")\n\n    if monto < 0 or tasa_val <= 0:\n        raise ValueError(\"Monto no puede ser negativo y tasa debe ser mayor a 0\")\n\n    resultado = monto * tasa_val\n    resultado_redondeado = resultado.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return str(resultado_redondeado)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.5
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef usd_a_bs(monto_usd, tasa):\n    try:\n        monto = Decimal(monto_usd)\n        tasa_val = Decimal(tasa)\n    except Exception:\n        raise ValueError(\"Entrada no válida\")\n\n    if monto < 0 or tasa_val <= 0:\n        raise ValueError(\"El monto no puede ser negativo y la tasa debe ser mayor que 0\")\n\n    resultado = monto * tasa_val\n    redondeado = resultado.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef usd_a_bs(monto_usd, tasa):\n    try:\n        monto = Decimal(str(monto_usd))\n        tasa_val = Decimal(str(tasa))\n    except Exception:\n        raise ValueError(\"Entrada no válida\")\n\n    if monto < 0 or tasa_val <= 0:\n        raise ValueError(\"El monto no puede ser negativo y la tasa debe ser mayor que 0\")\n\n    resultado = monto * tasa_val\n    resultado_redondeado = resultado.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n    return f\"{resultado_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.7
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef usd_a_bs(monto_usd, tasa):\n    try:\n        monto = Decimal(str(monto_usd))\n        tasa_val = Decimal(str(tasa))\n    except Exception:\n        raise ValueError(\"Entrada no válida\")\n\n    if monto < 0 or tasa_val <= 0:\n        raise ValueError(\"El monto no puede ser negativo y la tasa debe ser mayor a 0\")\n\n    resultado = monto * tasa_val\n    resultado_redondeado = resultado.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{resultado_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.8
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef usd_a_bs(monto_usd, tasa):\n    try:\n        d_monto = Decimal(str(monto_usd))\n        d_tasa = Decimal(str(tasa))\n    except Exception:\n        raise ValueError(\"Entrada no válida\")\n\n    if d_monto < 0 or d_tasa <= 0:\n        raise ValueError(\"El monto no puede ser negativo y la tasa debe ser mayor a 0\")\n\n    resultado = d_monto * d_tasa\n    resultado_redondeado = resultado.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{resultado_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.8
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef usd_a_bs(monto_usd, tasa):\n    try:\n        monto = Decimal(str(monto_usd))\n        tasa_val = Decimal(str(tasa))\n    except Exception:\n        raise ValueError(\"Entrada no válida\")\n    \n    if monto < 0 or tasa_val <= 0:\n        raise ValueError(\"Monto no puede ser negativo y tasa debe ser mayor que 0\")\n    \n    resultado = monto * tasa_val\n    resultado_redondeado = resultado.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    \n    return f\"{resultado_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.6
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef usd_a_bs(monto_usd, tasa):\n    try:\n        monto_dec = Decimal(str(monto_usd))\n        tasa_dec = Decimal(str(tasa))\n    except Exception:\n        raise ValueError(\"Entrada no válida\")\n    \n    if monto_dec < 0 or tasa_dec <= 0:\n        raise ValueError(\"El monto no puede ser negativo y la tasa debe ser mayor que 0\")\n    \n    resultado = monto_dec * tasa_dec\n    resultado_redondeado = resultado.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    \n    return str(resultado_redondeado)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 47.9
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef usd_a_bs(monto_usd, tasa):\n    monto = Decimal(str(monto_usd))\n    t = Decimal(str(tasa))\n    \n    if monto < 0 or t <= 0:\n        raise ValueError(\"El monto no puede ser negativo y la tasa debe ser mayor que 0.\")\n        \n    resultado = monto * t\n    resultado_redondeado = resultado.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    \n    return f\"{resultado_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef usd_a_bs(monto_usd, tasa):\n    try:\n        monto = Decimal(str(monto_usd))\n        tasa_val = Decimal(str(tasa))\n    except Exception:\n        raise ValueError(\"Entrada no válida\")\n\n    if monto < 0 or tasa_val <= 0:\n        raise ValueError(\"El monto no puede ser negativo y la tasa debe ser mayor que 0\")\n\n    resultado = monto * tasa_val\n    resultado_redondeado = resultado.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    \n    return f\"{resultado_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.9
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  },
+  {
+   "id": "notas",
+   "titulo": "Nota final en escala de 1 a 20",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe pasar si la lista notas está vacía?",
+     "entrada": {
+      "notas": []
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import statistics\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndef nota_final(notas):\n    if not isinstance(notas, list) or len(notas) == 0:\n        raise ValueError(\"La lista de notas no puede estar vacía.\")\n    \n    valores = []\n    for n in notas:\n        try:\n            val = float(n)\n        except (ValueError, TypeError):\n            raise ValueError(f\"Nota inválida: {n}\")\n        \n        if not (0 <= val <= 20):\n            raise ValueError(f\"Nota fuera del rango 0-20: {val}\")\n        valores.append(val)\n    \n    promedio = statistics.mean(valores)\n    \n    # Redondeo comercial (ROUND_HALF_UP) a entero\n    d = Decimal(str(promedio))\n    nota_redondeada = int(d.quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n    \n    estado = \"aprobado\" if nota_redondeada >= 10 else \"reprobado\"\n    \n    return {\"nota\": nota_redondeada, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef nota_final(notas):\n    if not isinstance(notas, list) or len(notas) == 0:\n        raise ValueError(\"La lista de notas no puede estar vacía.\")\n    \n    convertidas = []\n    for n in notas:\n        try:\n            # Validamos que se pueda convertir a Decimal\n            val = Decimal(str(n))\n        except Exception:\n            raise ValueError(\"Nota inválida.\")\n        \n        if not (Decimal('0') <= val <= Decimal('20')):\n            raise ValueError(\"Nota fuera del rango 0-20.\")\n        convertidas.append(val)\n    \n    promedio = sum(convertidas) / len(convertidas)\n    \n    # Redondeo comercial (ROUND_HALF_UP) a entero\n    nota_redondeada = int(promedio.quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n    \n    estado = \"aprobado\" if nota_redondeada >= 10 else \"reprobado\"\n    \n    return {\"nota\": nota_redondeada, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 5.4
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef nota_final(notas):\n    if not isinstance(notas, list) or len(notas) == 0:\n        raise ValueError(\"La lista de notas está vacía o no es una lista.\")\n    \n    valores = []\n    for n in notas:\n        try:\n            val = Decimal(str(n))\n        except Exception:\n            raise ValueError(f\"Nota inválida: {n}\")\n        \n        if not (Decimal('0') <= val <= Decimal('20')):\n            raise ValueError(f\"Nota fuera del rango 0-20: {val}\")\n        valores.append(val)\n    \n    promedio = sum(valores) / len(valores)\n    # Redondeo comercial (ROUND_HALF_UP) a entero\n    nota_redondeada = int(promedio.quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n    \n    estado = \"aprobado\" if nota_redondeada >= 10 else \"reprobado\"\n    \n    return {\"nota\": nota_redondeada, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.3
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef nota_final(notas):\n    if not isinstance(notas, list) or len(notas) == 0:\n        raise ValueError(\"La lista de notas no puede estar vacía.\")\n    \n    valores = []\n    for n in notas:\n        try:\n            val = Decimal(str(n))\n        except Exception:\n            raise ValueError(\"Nota inválida.\")\n        \n        if not (Decimal('0') <= val <= Decimal('20')):\n            raise ValueError(\"Las notas deben estar entre 0 y 20.\")\n        valores.append(val)\n    \n    promedio = sum(valores) / len(valores)\n    # Redondeo comercial a entero\n    nota_redondeada = int(promedio.quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n    \n    estado = \"aprobado\" if nota_redondeada >= 10 else \"reprobado\"\n    \n    return {\"nota\": nota_redondeada, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.8
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef nota_final(notas):\n    if not isinstance(notas, list) or len(notas) == 0:\n        raise ValueError(\"La lista de notas está vacía o no es una lista.\")\n    \n    valores_numericos = []\n    for nota in notas:\n        try:\n            val = float(nota)\n        except (ValueError, TypeError):\n            raise ValueError(\"Nota inválida.\")\n        \n        if not (0.0 <= val <= 20.0):\n            raise ValueError(\"Nota fuera del rango 0-20.\")\n        \n        valores_numericos.append(val)\n    \n    promedio = sum(valores_numericos) / len(valores_numericos)\n    \n    # Redondeo comercial (ROUND_HALF_UP) a entero\n    dec = Decimal(str(promedio))\n    nota_redondeada = int(dec.quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n    \n    estado = \"aprobado\" if nota_redondeada >= 10 else \"reprobado\"\n    \n    return {\"nota\": nota_redondeada, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import statistics\nfrom decimal import Decimal, ROUND_HALF_UP\n\ndef nota_final(notas):\n    if not isinstance(notas, list) or len(notas) == 0:\n        raise ValueError(\"La lista de notas no puede estar vacía.\")\n    \n    notas_convertidas = []\n    for n in notas:\n        try:\n            val = float(n)\n        except (ValueError, TypeError):\n            raise ValueError(\"Nota inválida.\")\n        \n        if not (0 <= val <= 20):\n            raise ValueError(\"La nota debe estar entre 0 y 20.\")\n        notas_convertidas.append(val)\n    \n    promedio = statistics.mean(notas_convertidas)\n    \n    # Redondeo comercial (ROUND_HALF_UP) a entero\n    d_promedio = Decimal(str(promedio))\n    nota_redondeada = int(d_promedio.quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n    \n    estado = \"aprobado\" if nota_redondeada >= 10 else \"reprobado\"\n    \n    return {\"nota\": nota_redondeada, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.0
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef nota_final(notas):\n    if not isinstance(notas, list) or len(notas) == 0:\n        raise ValueError(\"La lista de notas no puede estar vacía.\")\n    \n    notas_decimales = []\n    for n in notas:\n        try:\n            val = Decimal(str(n))\n        except Exception:\n            raise ValueError(f\"Nota inválida: {n}\")\n        \n        if not (Decimal('0') <= val <= Decimal('20')):\n            raise ValueError(f\"Nota fuera del rango 0-20: {val}\")\n        \n        notas_decimales.append(val)\n    \n    promedio = sum(notas_decimales) / len(notas_decimales)\n    nota_redondeada = int(promedio.quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n    \n    estado = \"aprobado\" if nota_redondeada >= 10 else \"reprobado\"\n    \n    return {\"nota\": nota_redondeada, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef nota_final(notas):\n    if not isinstance(notas, list) or len(notas) == 0:\n        raise ValueError(\"La lista de notas está vacía o no es una lista válida.\")\n    \n    notas_decimales = []\n    for n in notas:\n        try:\n            val = Decimal(str(n))\n        except Exception:\n            raise ValueError(f\"Nota inválida: {n}\")\n        \n        if val < 0 or val > 20:\n            raise ValueError(f\"Nota fuera del rango 0-20: {val}\")\n        notas_decimales.append(val)\n        \n    suma = sum(notas_decimales)\n    promedio = suma / len(notas_decimales)\n    \n    # Redondeo comercial (ROUND_HALF_UP) a entero\n    nota_redondeada = int(promedio.quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n    \n    estado = \"aprobado\" if nota_redondeada >= 10 else \"reprobado\"\n    \n    return {\"nota\": nota_redondeada, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.7
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef nota_final(notas):\n    if not isinstance(notas, list) or len(notas) == 0:\n        raise ValueError(\"La lista de notas está vacía o no es una lista válida.\")\n    \n    decimales_notas = []\n    for n in notas:\n        try:\n            val = Decimal(str(n))\n        except Exception:\n            raise ValueError(f\"Nota inválida: {n}\")\n        \n        if not (Decimal('0') <= val <= Decimal('20')):\n            raise ValueError(f\"Nota fuera del rango 0-20: {val}\")\n        decimales_notas.append(val)\n        \n    suma = sum(decimales_notas)\n    promedio = suma / len(decimales_notas)\n    \n    nota_redondeada = int(promedio.quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n    \n    estado = \"aprobado\" if nota_redondeada >= 10 else \"reprobado\"\n    \n    return {\"nota\": nota_redondeada, \"estado\": estado}\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.4
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  },
+  {
+   "id": "descuento",
+   "titulo": "Descuento por volumen",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando cantidad es 0?",
+     "entrada": {
+      "cantidad": 0,
+      "precio": "10"
+     },
+     "salida": {
+      "error": true
+     }
+    },
+    {
+     "pregunta": "El texto menciona 9. ¿Qué debe dar exactamente con cantidad = 9? Es un límite entre tramos.",
+     "entrada": {
+      "cantidad": 9,
+      "precio": "10"
+     },
+     "salida": "90.00"
+    },
+    {
+     "pregunta": "El texto menciona 49. ¿Qué debe dar exactamente con cantidad = 49? Es un límite entre tramos.",
+     "entrada": {
+      "cantidad": 49,
+      "precio": "10"
+     },
+     "salida": "465.50"
+    },
+    {
+     "pregunta": "¿Qué debe dar cuando precio es 0?",
+     "entrada": {
+      "cantidad": 5,
+      "precio": "0"
+     },
+     "salida": "0.00"
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef total_con_descuento(cantidad, precio):\n    if not isinstance(cantidad, int) or cantidad < 1:\n        raise ValueError(\"Cantidad inválida\")\n    \n    try:\n        p = Decimal(str(precio))\n    except Exception:\n        raise ValueError(\"Precio inválido\")\n        \n    if p < 0:\n        raise ValueError(\"Precio negativo\")\n        \n    if cantidad <= 9:\n        descuento = Decimal(\"0\")\n    elif cantidad <= 49:\n        descuento = Decimal(\"0.05\")\n    else:\n        descuento = Decimal(\"0.10\")\n        \n    total = Decimal(cantidad) * p * (Decimal(\"1\") - descuento)\n    total_redondeado = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return str(total_redondeado)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.2
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef total_con_descuento(cantidad, precio):\n    if cantidad < 1 or Decimal(str(precio)) < 0:\n        raise ValueError(\"Entrada no válida\")\n\n    cant = Decimal(cantidad)\n    prec = Decimal(str(precio))\n\n    if cant <= 9:\n        descuento = Decimal(\"0\")\n    elif cant <= 49:\n        descuento = Decimal(\"0.05\")\n    else:\n        descuento = Decimal(\"0.10\")\n\n    total = cant * prec * (Decimal(\"1\") - descuento)\n    total_redondeado = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n    return f\"{total_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef total_con_descuento(cantidad, precio):\n    if cantidad < 1:\n        raise ValueError(\"Cantidad menor que 1\")\n\n    p = Decimal(str(precio))\n    if p < 0:\n        raise ValueError(\"Precio negativo\")\n\n    if cantidad >= 50:\n        descuento = Decimal(\"0.10\")\n    elif cantidad >= 10:\n        descuento = Decimal(\"0.05\")\n    else:\n        descuento = Decimal(\"0.0\")\n\n    total = Decimal(cantidad) * p * (Decimal(\"1.0\") - descuento)\n    total_redondeado = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n    return f\"{total_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.7
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef total_con_descuento(cantidad, precio):\n    if cantidad < 1:\n        raise ValueError(\"Cantidad menor que 1\")\n\n    p = Decimal(str(precio))\n    if p < 0:\n        raise ValueError(\"Precio negativo\")\n\n    if cantidad >= 50:\n        descuento = Decimal(\"0.10\")\n    elif cantidad >= 10:\n        descuento = Decimal(\"0.05\")\n    else:\n        descuento = Decimal(\"0.00\")\n\n    total = Decimal(cantidad) * p * (Decimal(\"1\") - descuento)\n    total_redondeado = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n    return f\"{total_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 17.3
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef total_con_descuento(cantidad, precio):\n    # Validar cantidad y precio\n    if not isinstance(cantidad, int) or cantidad < 1:\n        raise ValueError(\"Cantidad inválida\")\n\n    try:\n        precio_dec = Decimal(str(precio))\n    except Exception:\n        raise ValueError(\"Precio inválido\")\n\n    if precio_dec < 0:\n        raise ValueError(\"Precio negativo\")\n\n    # Determinar el descuento\n    if cantidad >= 50:\n        descuento = Decimal(\"0.10\")\n    elif cantidad >= 10:\n        descuento = Decimal(\"0.05\")\n    else:\n        descuento = Decimal(\"0.00\")\n\n    # Calcular el total\n    total = Decimal(cantidad) * precio_dec * (Decimal(\"1\") - descuento)\n\n    # Redondeo comercial a 2 decimales (ROUND_HALF_UP)\n    total_redondeado = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n    return str(total_redondeado)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.7
+     },
+     {
+      "aprobados": 9,
+      "total": 9,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef total_con_descuento(cantidad, precio):\n    if cantidad < 1:\n        raise ValueError(\"La cantidad debe ser al menor 1\")\n\n    p = Decimal(str(precio))\n    if p < 0:\n        raise ValueError(\"El precio no puede ser negativo\")\n\n    c = Decimal(str(cantidad))\n\n    if cantidad >= 50:\n        descuento = Decimal(\"0.10\")\n    elif cantidad >= 10:\n        descuento = Decimal(\"0.05\")\n    else:\n        descuento = Decimal(\"0.00\")\n\n    total = c * p * (Decimal(\"1\") - descuento)\n    total_redondeado = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n\n    return f\"{total_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.8
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 6,
+      "total": 6,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef total_con_descuento(cantidad, precio):\n    if cantidad < 1:\n        raise ValueError(\"La cantidad debe ser al menos 1\")\n    \n    precio_dec = Decimal(str(precio))\n    if precio_dec < 0:\n        raise ValueError(\"El precio no puede ser negativo\")\n        \n    if cantidad >= 50:\n        descuento = Decimal(\"0.10\")\n    elif cantidad >= 10:\n        descuento = Decimal(\"0.05\")\n    else:\n        descuento = Decimal(\"0.00\")\n        \n    total = Decimal(cantidad) * precio_dec * (Decimal(\"1\") - descuento)\n    total_redondeado = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return str(total_redondeado)\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "7/7 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 6,
+      "total": 6,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef total_con_descuento(cantidad, precio):\n    if cantidad < 1:\n        raise ValueError(\"La cantidad debe ser al menos 1\")\n    \n    precio_dec = Decimal(str(precio))\n    if precio_dec < 0:\n        raise ValueError(\"El precio no puede ser negativo\")\n        \n    if cantidad >= 50:\n        descuento = Decimal(\"0.10\")\n    elif cantidad >= 10:\n        descuento = Decimal(\"0.05\")\n    else:\n        descuento = Decimal(\"0.00\")\n        \n    subtotal = Decimal(cantidad) * precio_dec\n    total = subtotal * (Decimal(\"1\") - descuento)\n    \n    total_redondeado = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    \n    return f\"{total_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "7/7 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 6,
+      "total": 6,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef total_con_descuento(cantidad, precio):\n    if cantidad < 1:\n        raise ValueError(\"La cantidad debe ser al menos 1\")\n    \n    dec_precio = Decimal(str(precio))\n    if dec_precio < 0:\n        raise ValueError(\"El precio no puede ser negativo\")\n        \n    if cantidad >= 50:\n        descuento = Decimal('0.10')\n    elif cantidad >= 10:\n        descuento = Decimal('0.05')\n    else:\n        descuento = Decimal('0.00')\n        \n    subtotal = Decimal(str(cantidad)) * dec_precio\n    total = subtotal * (Decimal('1') - descuento)\n    \n    total_redondeado = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    \n    return f\"{total_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "7/7 casos"
+       }
+      ],
+      "segundos": 1.8
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  },
+  {
+   "id": "telefono",
+   "titulo": "Normalizar teléfono venezolano",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe pasar si texto viene vacío?",
+     "entrada": {
+      "texto": ""
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_telefono(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"El texto debe ser una cadena\")\n    \n    # Quitar espacios, guiones, puntos y paréntesis\n    limpio = re.sub(r'[\\s\\-\\.\\(\\)]', '', texto)\n    \n    # Si empieza con '+', lo siguiente tiene que ser 58\n    if limpio.startswith('+'):\n        if not limpio.startswith('+58'):\n            raise ValueError(\"Prefijo internacional inválido\")\n        limpio = limpio[1:] # Quitar el '+'\n        \n    # Si son 12 dígitos que empiezan por 58, quita el 58\n    if len(limpio) == 12 and limpio.startswith('58'):\n        limpio = limpio[2:]\n    # Si son 11 dígitos que empiezan por 0, quita el 0\n    elif len(limpio) == 11 and limpio.startswith('0'):\n        limpio = limpio[1:]\n        \n    # Lo que queda tiene que ser de 10 dígitos y empezar por 4 o 2\n    if len(limpio) == 10 and limpio.isdigit() and (limpio.startswith('4') or limpio.startswith('2')):\n        return '+58' + limpio\n        \n    raise ValueError(\"Número de teléfono inválido\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.9
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_telefono(texto):\n    # Quitar espacios, guiones, puntos y paréntesis\n    limpio = re.sub(r'[\\s\\-\\.\\(\\)]', '', str(texto))\n    \n    # Si empieza por '+', lo siguiente tiene que ser 58\n    if limpio.startswith('+'):\n        if not limpio.startswith('+58'):\n            raise ValueError(\"Número no válido\")\n        limpio = limpio[1:] # Quitamos el '+' para que queden los dígitos empezando por 58\n        \n    # Si son 12 dígitos que empiezan por 58, quita el 58\n    if len(limpio) == 12 and limpio.startswith('58'):\n        limpio = limpio[2:]\n    # Si son 11 dígitos que empiezan por 0, quita el 0\n    elif len(limpio) == 11 and limpio.startswith('0'):\n        limpio = limpio[1:]\n        \n    # Lo que queda tiene que ser de 10 dígitos y empezar por 4 (móvil) o 2 (fijo)\n    if len(limpio) == 10 and limpio[0] in ('4', '2') and limpio.isdigit():\n        return \"+58\" + limpio\n    \n    raise ValueError(\"Número no válido\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_telefono(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"El texto debe ser una cadena\")\n    \n    # Quitar espacios, guiones, puntos y paréntesis\n    limpio = re.sub(r'[\\s\\-\\.\\(\\)]', '', texto)\n    \n    # Si empieza con '+', lo siguiente tiene que ser 58\n    if limpio.startswith('+'):\n        if not limpio.startswith('+58'):\n            raise ValueError(\"Prefijo internacional inválido\")\n        limpio = limpio[1:] # Quitar el '+'\n        \n    # Si son 12 dígitos y empiezan por 58, quitar el 58\n    if len(limpio) == 12 and limpio.startswith('58'):\n        limpio = limpio[2:]\n    # Si son 11 dígitos y empiezan por 0, quitar el 0\n    elif len(limpio) == 11 and limpio.startswith('0'):\n        limpio = limpio[1:]\n        \n    # Lo que queda tiene que ser de 10 dígitos y empezar por 4 o 2\n    if len(limpio) == 10 and limpio.isdigit() and limpio[0] in ('4', '2'):\n        return f\"+58{limpio}\"\n    \n    raise ValueError(\"Número de teléfono inválido\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.9
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_telefono(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"El texto debe ser una cadena\")\n    \n    # Quitar espacios, guiones, puntos y paréntesis\n    limpio = re.sub(r'[\\s\\-\\.\\(\\)]', '', texto)\n    \n    # Manejar el prefijo '+'\n    if limpio.startswith('+'):\n        limpio = limpio[1:]\n        if not limpio.startswith('58'):\n            raise ValueError(\"Prefijo internacional inválido, debe ser +58\")\n    \n    # Si son 12 dígitos que empiezan por 58, quitar el 58\n    if len(limpio) == 12 and limpio.startswith('58'):\n        limpio = limpio[2:]\n    # Si son 11 dígitos que empiezan por 0, quitar el 0\n    elif len(limpio) == 11 and limpio.startswith('0'):\n        limpio = limpio[1:]\n        \n    # Lo que queda tiene que ser de 10 dígitos y empezar por 4 o 2\n    if len(limpio) == 10 and limpio[0] in ('4', '2') and limpio.isdigit():\n        return \"+58\" + limpio\n    \n    raise ValueError(\"Número de teléfono inválido\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.9
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_telefono(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"El texto debe ser una cadena\")\n    \n    # Quitar espacios, guiones, puntos y paréntesis\n    limpio = re.sub(r'[\\s\\-\\.\\(\\)]', '', texto)\n    \n    # Si empieza con '+', lo siguiente tiene que ser '58'\n    if limpio.startswith('+'):\n        if not limpio.startswith('+58'):\n            raise ValueError(\"Prefijo internacional no válido\")\n        limpio = limpio[1:] # Quitar el '+'\n        \n    # Si son 12 dígitos que empiezan por 58, quita el 58\n    if len(limpio) == 12 and limpio.startswith('58'):\n        limpio = limpio[2:]\n    # Si son 11 dígitos que empiezan por 0, quita el 0\n    elif len(limpio) == 11 and limpio.startswith('0'):\n        limpio = limpio[1:]\n        \n    # Lo que queda tiene que ser de 10 dígitos y empezar por 4 o 2\n    if len(limpio) == 10 and limpio.isdigit() and (limpio.startswith('4') or limpio.startswith('2')):\n        return '+58' + limpio\n        \n    raise ValueError(\"Número de teléfono no válido\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 4.8
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_telefono(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"El texto debe ser una cadena\")\n    \n    # Quitar espacios, guiones, puntos y paréntesis\n    limpio = re.sub(r'[\\s\\-\\.\\(\\)]', '', texto)\n    \n    # Verificar si empieza con '+'\n    if limpio.startswith('+'):\n        siguiente = limpio[1:]\n        if siguiente.startswith('58'):\n            digitos = siguiente[2:]\n        else:\n            raise ValueError(\"Prefijo internacional inválido, debe ser +58\")\n    elif limpio.startswith('58') and len(limpio) == 12:\n        digitos = limpio[2:]\n    elif limpio.startswith('0') and len(limpio) == 11:\n        digitos = limpio[1:]\n    else:\n        digitos = limpio\n        \n    # Validar que queden exactamente 10 dígitos y empiecen por 4 o 2\n    if len(digitos) == 10 and digitos.isdigit() and digitos[0] in ('4', '2'):\n        return f\"+58{digitos}\"\n    else:\n        raise ValueError(\"Número de teléfono inválido\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.9
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_telefono(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"El texto debe ser una cadena\")\n    \n    # Quitar espacios, guiones, puntos y paréntesis\n    limpio = re.sub(r'[\\s\\-\\.\\(\\)]', '', texto)\n    \n    if not limpio:\n        raise ValueError(\"Texto vacío\")\n    \n    # Manejar el signo '+'\n    if limpio.startswith('+'):\n        limpio = limpio[1:]\n        if not limpio.startswith('58'):\n            raise ValueError(\"Debe empezar por 58 después del '+'\")\n    \n    # Si empieza por 58 y tiene 12 dígitos, quitar el 58\n    if limpio.startswith('58') and len(limpio) == 12:\n        limpio = limpio[2:]\n    # Si empieza por 0 y tiene 11 dígitos, quitar el 0\n    elif limpio.startswith('0') and len(limpio) == 11:\n        limpio = limpio[1:]\n        \n    # Lo que queda debe ser de 10 dígitos y empezar por 4 o 2\n    if len(limpio) == 10 and limpio.isdigit() and (limpio.startswith('4') or limpio.startswith('2')):\n        return '+58' + limpio\n    \n    raise ValueError(\"Número de teléfono inválido\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     },
+     {
+      "aprobados": 9,
+      "total": 10,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_telefono(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"El texto debe ser una cadena\")\n    \n    # Quitar espacios, guiones, puntos y paréntesis\n    limpio = re.sub(r'[\\s\\-\\.\\(\\)]', '', texto)\n    \n    if not limpio:\n        raise ValueError(\"Texto vacío\")\n        \n    # Si empieza por '+'\n    if limpio.startswith('+'):\n        resto = limpio[1:]\n        if not resto.startswith('58'):\n            raise ValueError(\"Debe empezar por 58 después del '+'\")\n        digitos = resto\n    else:\n        digitos = limpio\n\n    # Si son 12 dígitos que empiezan por 58, quita el 58\n    if len(digitos) == 12 and digitos.startswith('58'):\n        cuerpo = digitos[2:]\n    # Si son 11 dígitos que empiezan por 0, quita el 0\n    elif len(digitos) == 11 and digitos.startswith('0'):\n        cuerpo = digitos[1:]\n    else:\n        raise ValueError(\"Longitud o prefijo inválido\")\n        \n    # Lo que queda tiene que ser de 10 dígitos y empezar por 4 o 2\n    if len(cuerpo) == 10 and cuerpo.isdigit() and (cuerpo.startswith('4') or cuerpo.startswith('2')):\n        return '+58' + cuerpo\n    else:\n        raise ValueError(\"El número final debe tener 10 dígitos y empezar por 4 o 2\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.1
+     },
+     {
+      "aprobados": 10,
+      "total": 10,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "import re\n\ndef normalizar_telefono(texto):\n    if not isinstance(texto, str):\n        raise ValueError(\"El texto debe ser una cadena\")\n    \n    # Quitar espacios, guiones, puntos y paréntesis\n    limpio = re.sub(r'[\\s\\-\\.\\(\\)]', '', texto)\n    \n    if not limpio:\n        raise ValueError(\"Texto vacío\")\n    \n    # Manejar el prefijo '+'\n    if limpio.startswith('+'):\n        limpio = limpio[1:]\n        if not limpio.startswith('58'):\n            raise ValueError(\"Prefijo internacional inválido\")\n    \n    # Si empieza por 58 y tiene 12 dígitos, quitar el 58\n    if limpio.startswith('58') and len(limpio) == 12:\n        limpio = limpio[2:]\n    # Si empieza por 0 y tiene 11 dígitos, quitar el 0\n    elif limpio.startswith('0') and len(limpio) == 11:\n        limpio = limpio[1:]\n        \n    # Lo que queda debe ser de 10 dígitos y empezar por 4 o 2\n    if len(limpio) == 10 and limpio.isdigit() and (limpio.startswith('4') or limpio.startswith('2')):\n        return '+58' + limpio\n    \n    raise ValueError(\"Número de teléfono inválido\")\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.8
+     }
+    ],
+    "resueltas": 2,
+    "validos": 3
+   }
+  },
+  {
+   "id": "edad",
+   "titulo": "Edad cumplida a una fecha",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué pasa si nacimiento es un 29 de febrero?",
+     "entrada": {
+      "nacimiento": "2028-02-29",
+      "fecha": "2026-05-09"
+     },
+     "salida": {
+      "error": true
+     }
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, date\n\ndef edad(nacimiento, fecha):\n    def ajustar_bisiesto(d):\n        # Si nació el 29 de febrero y no es bisiesto, su cumpleaños legal es el 1 de marzo\n        if d.month == 2 and d.day == 29:\n            # Comprobar si el año es bisiesto\n            es_bisiesto = (d.year % 4 == 0 and d.year % 100 != 0) or (d.year % 400 == 0)\n            if not es_bisiesto:\n                return date(d.year, 3, 1)\n        return d\n\n    try:\n        f_nac = datetime.strptime(nacimiento, \"%Y-%m-%d\").date()\n        f_fec = datetime.strptime(fecha, \"%Y-%m-%d\").date()\n    except ValueError:\n        raise ValueError(\"Formato de fecha inválido\")\n\n    if f_fec < f_nac:\n        raise ValueError(\"La fecha es anterior al nacimiento\")\n\n    # Ajustar fecha de nacimiento si fue 29 de febrero en año no bisiesto\n    f_nac_ajustada = ajustar_bisiesto(f_nac)\n\n    # Calcular años cumplidos provisionales\n    anios = f_fec.year - f_nac.year\n\n    # Verificar si ya cumplió años en el año de la fecha actual\n    # Construimos la fecha de cumpleaños en el año actual\n    try:\n        cumple_este_ano = date(f_fec.year, f_nac_ajustada.month, f_nac_ajustada.day)\n    except ValueError:\n        # Por si acaso cae en 29 de febrero de un año no bisiesto (aunque ajustamos antes, \n        # si el año actual es bisiesto y nació el 29 feb, cumple el 29 feb).\n        if f_nac.month == 2 and f_nac.day == 29:\n            es_bisiesto_actual = (f_fec.year % 4 == 0 and f_fec.year % 100 != 0) or (f_fec.year % 400 == 0)\n            if es_bisiesto_actual:\n                cumple_este_ano = date(f_fec.year, 2, 29)\n            else:\n                cumple_este_ano = date(f_fec.year, 3, 1)\n        else:\n            raise\n\n    if f_fec < cumple_este_ano:\n        anios -= 1\n\n    return anios\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.6
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, date\n\ndef edad(nacimiento, fecha):\n    def ajustar_bisiesto(d):\n        if d.month == 2 and d.day == 29:\n            # Si no es bisiesto, se considera el 1 de marzo\n            if not (d.year % 4 == 0 and (d.year % 100 != 0 or d.year % 400 == 0)):\n                return date(d.year, 3, 1)\n        return d\n\n    nac = datetime.strptime(nacimiento, \"%Y-%m-%d\").date()\n    fec = datetime.strptime(fecha, \"%Y-%m-%d\").date()\n\n    if fec < nac:\n        raise ValueError(\"La fecha es anterior al nacimiento\")\n\n    nac_adj = ajustar_bisiesto(date(nac.year, nac.month, nac.day))\n    \n    # Crear una fecha equivalente en el año de la fecha dada, ajustando si es necesario\n    try:\n        aniversario = date(fec.year, nac.month, nac.day)\n    except ValueError:\n        # Por si acaso el nacimiento fue 29 de feb y el año actual no es bisiesto\n        aniversario = date(fec.year, 3, 1)\n        \n    aniversario = ajustar_bisiesto(aniversario)\n\n    anios = fec.year - nac.year\n    if fec < aniversario:\n        anios -= 1\n\n    return anios\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 17.6
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, date\n\ndef edad(nacimiento, fecha):\n    def parse_date(d_str):\n        parts = d_str.split('-')\n        if len(parts) != 3:\n            raise ValueError(\"Formato de fecha inválido\")\n        y, m, d = int(parts[0]), int(parts[1]), int(parts[2])\n        return date(y, m, d)\n\n    nac = parse_date(nacimiento)\n    fec = parse_date(fecha)\n\n    if fec < nac:\n        raise ValueError(\"La fecha es anterior al nacimiento\")\n\n    # Ajuste para el 29 de febrero en años no bisiestos\n    nac_m, nac_d = nac.month, nac.day\n    fec_y = fec.year\n\n    if nac_m == 2 and nac_d == 29:\n        # Verificar si el año de la fecha es bisiesto\n        is_leapt = (fec_y % 4 == 0 and fec_y % 100 != 0) or (fec_y % 400 == 0)\n        if not is_leapt:\n            nac_m, nac_d = 3, 1\n\n    # Calcular la fecha del cumpleaños en el año de 'fecha'\n    try:\n        cumple_este_ano = date(fec_y, nac_m, nac_d)\n    except ValueError:\n        # Por si acaso cae en 29 de feb de un año no bisiesto (aunque ya lo manejamos arriba)\n        cumple_este_ano = date(fec_y, 3, 1)\n\n    anos = fec_y - nac.year\n    if fec < cumple_este_ano:\n        anos -= 1\n\n    return anos\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.1
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime, date\n\ndef edad(nacimiento, fecha):\n    def parse_date(d_str):\n        parts = d_str.split('-')\n        if len(parts) != 3:\n            raise ValueError(\"Invalid date format\")\n        y, m, d = int(parts[0]), int(parts[1]), int(parts[2])\n        return date(y, m, d)\n\n    nac = parse_date(nacimiento)\n    fec = parse_date(fecha)\n\n    if fec < nac:\n        raise ValueError(\"La fecha es anterior al nacimiento\")\n\n    # Ajuste para el 29 de febrero en años no bisiestos\n    nac_month = nac.month\n    nac_day = nac.day\n    if nac_month == 2 and nac_day == 29:\n        if not (fec.year % 4 == 0 and (fec.year % 100 != 0 or fec.year % 400 == 0)):\n            nac_month = 3\n            nac_day = 1\n\n    # Calcular la edad base\n    anios = fec.year - nac.year\n\n    # Verificar si ya cumplió años en el año actual de la fecha dada\n    try:\n        cumple_este_ano = date(fec.year, nac_month, nac_day)\n    except ValueError:\n        # Por si acaso cae en 29 de feb en un año no bisiesto (aunque ya lo manejamos arriba)\n        cumple_este_ano = date(fec.year, 3, 1)\n\n    if fec < cumple_este_ano:\n        anios -= 1\n\n    return anios\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.1
+     },
+     {
+      "aprobados": 6,
+      "total": 8,
+      "resuelta": false,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime\n\ndef edad(nacimiento, fecha):\n    try:\n        f_nac = datetime.strptime(nacimiento, \"%Y-%m-%d\")\n        f_act = datetime.strptime(fecha, \"%Y-%m-%d\")\n    except ValueError:\n        raise ValueError(\"Formato de fecha inválido\")\n\n    # Ajustar cumpleaños el 29 de febrero en años no bisiestos\n    if f_nac.month == 2 and f_nac.day == 29:\n        if not (f_act.year % 4 == 0 and (f_act.year % 100 != 0 or f_act.year % 400 == 0)):\n            try:\n                f_nac = f_nac.replace(year=f_act.year, month=3, day=1)\n            except ValueError:\n                pass\n\n    if f_act < datetime.strptime(nacimiento, \"%Y-%m-%d\"):\n        raise ValueError(\"La fecha es anterior al nacimiento\")\n\n    anos = f_act.year - f_nac.year\n    \n    # Verificar si aún no ha cumplido años este año\n    try:\n        cumple_este_ano = f_nac.replace(year=f_act.year)\n    except ValueError:\n        # Caso especial por si acaso (ej. 29 feb en ano no bisiesto pero ya manejado arriba)\n        cumple_este_ano = f_nac.replace(year=f_act.year, month=3, day=1)\n\n    if f_act < cumple_este_ano:\n        anos -= 1\n\n    return anos\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.1
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime\n\ndef edad(nacimiento, fecha):\n    try:\n        f_nac = datetime.strptime(nacimiento, \"%Y-%m-%d\")\n        f_act = datetime.strptime(fecha, \"%Y-%m-%d\")\n    except ValueError:\n        raise ValueError(\"Formato de fecha inválido\")\n\n    # Ajuste para años no bisiestos si nació el 29 de febrero\n    if f_nac.month == 2 and f_nac.day == 29:\n        # Si el año actual no es bisiesto, el cumpleaños es el 1 de marzo\n        es_bisiesto = (f_act.year % 4 == 0 and f_act.year % 100 != 0) or (f_act.year % 400 == 0)\n        if not es_bisiesto:\n            f_nac_este_anio = datetime(f_act.year, 3, 1)\n        else:\n            f_nac_este_anio = datetime(f_act.year, 2, 29)\n    else:\n        try:\n            f_nac_este_anio = datetime(f_act.year, f_nac.month, f_nac.day)\n        except ValueError:\n            # Por si acaso hay alguna fecha inválida rara\n            raise ValueError(\"Fecha de nacimiento inválida\")\n\n    anios = f_act.year - f_nac.year\n\n    if f_act < f_nac:\n        raise ValueError(\"La fecha es anterior al nacimiento\")\n\n    if f_act < f_nac_este_anio:\n        anios -= 1\n\n    return anios\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 2.3
+     }
+    ],
+    "resueltas": 2,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime\n\ndef edad(nacimiento, fecha):\n    try:\n        f_nac = datetime.strptime(nacimiento, \"%Y-%m-%d\")\n        f_act = datetime.strptime(fecha, \"%Y-%m-%d\")\n    except ValueError:\n        raise ValueError(\"Formato de fecha inválido\")\n    \n    if f_act < f_nac:\n        raise ValueError(\"La fecha es anterior al nacimiento\")\n    \n    # Ajuste para años no bisiestos si nació el 29 de febrero\n    if f_nac.month == 2 and f_nac.day == 29:\n        # Si el año actual no es bisiesto, el cumpleaños oficial es el 1 de marzo\n        es_bisiesto = (f_act.year % 4 == 0 and f_act.year % 100 != 0) or (f_act.year % 400 == 0)\n        if not es_bisiesto:\n            cumple_este_ano = datetime(f_act.year, 3, 1)\n        else:\n            cumple_este_ano = datetime(f_act.year, 2, 29)\n    else:\n        # Para evitar problemas con el 29 de febrero en años no bisiestos al construir el datetime\n        try:\n            cumple_este_ano = datetime(f_act.year, f_nac.month, f_nac.day)\n        except ValueError:\n            cumple_este_ano = datetime(f_act.year, 3, 1)\n\n    anos = f_act.year - f_nac.year\n    if f_act < cumple_este_ano:\n        anos -= 1\n        \n    return anos\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.6
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime\n\ndef edad(nacimiento, fecha):\n    try:\n        f_nac = datetime.strptime(nacimiento, \"%Y-%m-%d\")\n    except ValueError:\n        raise ValueError(\"Fecha de nacimiento inválida\")\n\n    try:\n        f_act = datetime.strptime(fecha, \"%Y-%m-%d\")\n    except ValueError:\n        raise ValueError(\"Fecha actual inválida\")\n\n    # Ajuste para nacidos el 29 de febrero en años no bisiestos\n    # Regla: Quien nació un 29 de febrero cumple el 1 de marzo en los años no bisiestos.\n    # Esto significa que para efectos de cálculo en años no bisiestos, su \"cumpleaños\" efectivo es el 1 de marzo.\n    \n    # Verificamos si la fecha dada es anterior a la de nacimiento\n    if f_act < f_nac:\n        raise ValueError(\"La fecha es anterior al nacimiento\")\n\n    anios = f_act.year - f_nac.year\n\n    # Determinar la fecha de cumpleaños en el año actual\n    # Si nació el 29 de febrero y el año actual no es bisiesto, el cumpleaños es el 1 de marzo.\n    es_bisiesto_nac = (f_nac.month == 2 and f_nac.day == 29)\n    \n    # Comprobamos si el año actual es bisiesto\n    es_bisiesto_act = (f_act.year % 4 == 0 and (f_act.year % 100 != 0 or f_act.year % 400 == 0))\n\n    if es_bisiesto_nac and not es_bisiesto_act:\n        cumple_mes = 3\n        cumple_dia = 1\n    else:\n        cumple_mes = f_nac.month\n        cumple_dia = f_nac.day\n\n    try:\n        f_cumple_este_anio = datetime(f_act.year, cumple_mes, cumple_dia)\n    except ValueError:\n        # Por si acaso ocurre algún problema con fechas inválidas\n        f_cumple_este_anio = datetime(f_act.year, 3, 1)\n\n    if f_act < f_cumple_este_anio:\n        anios -= 1\n\n    return anios\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.9
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from datetime import datetime\n\ndef edad(nacimiento, fecha):\n    try:\n        f_nac = datetime.strptime(nacimiento, \"%Y-%m-%d\")\n        f_act = datetime.strptime(fecha, \"%Y-%m-%d\")\n    except ValueError:\n        raise ValueError(\"Formato de fecha inválido\")\n    \n    if f_act < f_nac:\n        raise ValueError(\"La fecha es anterior al nacimiento\")\n    \n    # Ajuste para el 29 de febrero en años no bisiestos\n    if f_nac.month == 2 and f_nac.day == 29:\n        # Verificar si el año de la fecha actual es bisiesto\n        es_bisiesto = (f_act.year % 4 == 0 and f_act.year % 100 != 0) or (f_act.year % 400 == 0)\n        if not es_bisiesto:\n            # En años no bisiestos, cumple el 1 de marzo\n            cumple_este_ano = datetime(f_act.year, 3, 1)\n        else:\n            cumple_este_ano = datetime(f_act.year, 2, 29)\n    else:\n        try:\n            cumple_este_ano = datetime(f_act.year, f_nac.month, f_nac.day)\n        except ValueError:\n            cumple_este_ano = datetime(f_act.year, 3, 1)\n\n    anos = f_act.year - f_nac.year\n    if f_act < cumple_este_ano:\n        anos -= 1\n        \n    return anos\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 2.0
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  },
+  {
+   "id": "horas_extra",
+   "titulo": "Pago con horas extra",
+   "respuestas_analista": [
+    {
+     "pregunta": "¿Qué debe dar cuando tarifa es 0?",
+     "entrada": {
+      "horas": "40",
+      "tarifa": "0"
+     },
+     "salida": "0.00"
+    }
+   ],
+   "solo_modelo": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef pago_semanal(horas, tarifa):\n    h = Decimal(horas)\n    t = Decimal(tarifa)\n\n    if h < 0 or t < 0:\n        raise ValueError(\"Horas o tarifa negativas\")\n\n    if h <= 40:\n        pago = h * t\n    else:\n        pago = (Decimal(\"40\") * t) + ((h - Decimal(\"40\")) * t * Decimal(\"1.5\"))\n\n    pago_redondeado = pago.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{pago_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef pago_semanal(horas, tarifa):\n    h = Decimal(horas)\n    t = Decimal(tarifa)\n\n    if h < 0 or t < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n\n    if h <= 40:\n        pago = h * t\n    else:\n        pago = (Decimal(\"40\") * t) + ((h - Decimal(\"40\")) * t * Decimal(\"1.5\"))\n\n    pago_redondeado = pago.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{pago_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.6
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef pago_semanal(horas, tarifa):\n    h = Decimal(str(horas))\n    t = Decimal(str(tarifa))\n    \n    if h < 0 or t < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n    \n    if h <= 40:\n        pago = h * t\n    else:\n        pago = (40 * t) + ((h - 40) * t * Decimal('1.5'))\n        \n    pago_redondeado = pago.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    \n    return f\"{pago_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 3.0
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_ejemplar": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef pago_semanal(horas, tarifa):\n    h = Decimal(str(horas))\n    t = Decimal(str(tarifa))\n\n    if h < 0 or t < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n\n    if h <= 40:\n        total = h * t\n    else:\n        total = (Decimal(\"40\") * t) + ((h - Decimal(\"40\")) * t * Decimal(\"1.5\"))\n\n    total_redondeado = total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{total_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.7
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef pago_semanal(horas, tarifa):\n    h = Decimal(str(horas))\n    t = Decimal(str(tarifa))\n\n    if h < 0 or t < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n\n    if h <= 40:\n        pago_total = h * t\n    else:\n        pago_normal = Decimal(\"40\") * t\n        horas_extra = h - Decimal(\"40\")\n        pago_extra = horas_extra * t * Decimal(\"1.5\")\n        pago_total = pago_normal + pago_extra\n\n    pago_redondeado = pago_total.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{pago_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.5
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\ndef pago_semanal(horas, tarifa):\n    h = Decimal(str(horas))\n    t = Decimal(str(tarifa))\n    \n    if h < 0 or t < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n        \n    if h <= 40:\n        pago = h * t\n    else:\n        pago = (Decimal('40') * t) + ((h - Decimal('40')) * t * Decimal('1.5'))\n        \n    pago_redondeado = pago.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n    return f\"{pago_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "3/3 casos"
+       }
+      ],
+      "segundos": 1.5
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   },
+   "con_analista": {
+    "intentos": [
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef pago_semanal(horas, tarifa):\n    h = Decimal(str(horas))\n    t = Decimal(str(tarifa))\n\n    if h < 0 or t < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n\n    if h <= 40:\n        pago = h * t\n    else:\n        pago = (Decimal(\"40\") * t) + ((h - Decimal(\"40\")) * t * Decimal(\"1.5\"))\n\n    pago_redondeado = pago.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{pago_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.5
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef pago_semanal(horas, tarifa):\n    h = Decimal(str(horas))\n    t = Decimal(str(tarifa))\n\n    if h < 0 or t < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n\n    if h <= 40:\n        pago = h * t\n    else:\n        pago = (Decimal(\"40\") * t) + ((h - Decimal(\"40\")) * t * Decimal(\"1.5\"))\n\n    pago_redondeado = pago.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{pago_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 1.4
+     },
+     {
+      "aprobados": 8,
+      "total": 8,
+      "resuelta": true,
+      "vueltas": 1,
+      "codigo": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef pago_semanal(horas, tarifa):\n    h = Decimal(str(horas))\n    t = Decimal(str(tarifa))\n\n    if h < 0 or t < 0:\n        raise ValueError(\"Las horas y la tarifa no pueden ser negativas.\")\n\n    if h <= 40:\n        pago = h * t\n    else:\n        pago = (Decimal(\"40\") * t) + ((h - Decimal(\"40\")) * t * Decimal(\"1.5\"))\n\n    pago_redondeado = pago.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    return f\"{pago_redondeado:.2f}\"\n",
+      "llamadas": [
+       {
+        "vuelta": 1,
+        "herramienta": "probar_codigo",
+        "resumen": "4/4 casos"
+       }
+      ],
+      "segundos": 47.9
+     }
+    ],
+    "resueltas": 3,
+    "validos": 3
+   }
+  }
+ ]
+}
