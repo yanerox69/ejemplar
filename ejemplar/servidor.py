@@ -16,13 +16,16 @@ from mcp.server.transport_security import TransportSecuritySettings
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
-from starlette.responses import JSONResponse, PlainTextResponse
+from pathlib import Path
+
+from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from starlette.routing import Route
 
 from . import agente, aislado, certificado, explicar, ficha, huecos
 from . import demo as demo_mod
 
 MAX_TEXTO = 20_000  # caracteres por ficha o código: protege el servidor público
+PAGINA = Path(__file__).with_name("demo.html")
 
 INSTRUCCIONES = """Ejemplar comprueba que el código cumple los ejemplos de un analista.
 Ciclo recomendado: leer_ficha → buscar_huecos (pregunta al humano lo que falte) → escribe el código →
@@ -107,15 +110,66 @@ DEMOS_POR_HORA = 10  # por IP: protege la cuota gratuita de Gemini
 _demos: dict[str, list[float]] = {}
 
 
-def _permitido(ip: str) -> bool:
+PRUEBAS_POR_HORA = 120  # por IP: cada prueba arranca un proceso aislado
+_pruebas: dict[str, list[float]] = {}
+
+
+def _permitido(ip: str, registro: dict[str, list[float]] = _demos, limite: int = DEMOS_POR_HORA) -> bool:
     ahora = time.time()
-    recientes = [t for t in _demos.get(ip, []) if ahora - t < 3600]
-    _demos[ip] = recientes + [ahora] if len(recientes) < DEMOS_POR_HORA else recientes
-    return len(recientes) < DEMOS_POR_HORA
+    recientes = [t for t in registro.get(ip, []) if ahora - t < 3600]
+    registro[ip] = recientes + [ahora] if len(recientes) < limite else recientes
+    return len(recientes) < limite
+
+
+def _ip(request: Request) -> str:
+    return request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0]
+
+
+async def _json(request: Request) -> dict:
+    try:
+        datos = await request.json()
+    except ValueError:
+        datos = None
+    if not isinstance(datos, dict):
+        raise ficha.FichaInvalida("Envía JSON: {\"id_banco\": \"iva\", \"codigo\": \"…\"}.")
+    return datos
+
+
+def _probar_demo(contrato: dict, codigo: str) -> dict:
+    """Contrato público + huecos; si hay código, también el informe explicado y el certificado."""
+    r = {"contrato": contrato, "huecos": huecos.buscar_huecos(contrato)}
+    if codigo.strip():
+        informe = explicar.explicar_fallos(aislado.probar(contrato, codigo), codigo)
+        r["informe"] = informe
+        r["certificado_html"] = certificado.emitir_certificado(contrato, codigo, informe)["html"]
+    return r
+
+
+async def probar(request: Request) -> JSONResponse:
+    """Demo web: prueba código propio contra una ficha del banco o una ficha pegada. Sin modelo."""
+    if not _permitido(_ip(request), _pruebas, PRUEBAS_POR_HORA):
+        return JSONResponse({"error": f"Máximo {PRUEBAS_POR_HORA} pruebas por hora."}, status_code=429)
+    try:
+        datos = await _json(request)
+        if datos.get("id_banco"):
+            contrato = ficha.publico(ficha.ficha_del_banco(str(datos["id_banco"])))
+        else:
+            texto = str(datos.get("ficha", ""))
+            if len(texto) > MAX_FICHA_DEMO:
+                raise ficha.FichaInvalida(f"La ficha de la demo admite como mucho {MAX_FICHA_DEMO} caracteres.")
+            contrato = ficha.publico(ficha.leer_ficha(texto, datos.get("funcion") or None))
+        codigo = _limitar("codigo", str(datos.get("codigo", "")))
+    except ficha.FichaInvalida as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
+    return JSONResponse(await run_in_threadpool(_probar_demo, contrato, codigo))
+
+
+async def pagina(_: Request) -> HTMLResponse:
+    return HTMLResponse(PAGINA.read_text(encoding="utf-8"))
 
 
 async def demo(request: Request) -> JSONResponse:
-    ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0]
+    ip = _ip(request)
     if not _permitido(ip):
         return JSONResponse({"error": f"Máximo {DEMOS_POR_HORA} demos por hora. Mira /api/ejemplos."},
                             status_code=429)
@@ -160,6 +214,8 @@ async def wellknown(_: Request) -> PlainTextResponse:
 def crear_app():
     app = mcp.streamable_http_app()
     app.router.routes.extend([
+        Route("/", pagina),
+        Route("/api/probar", probar, methods=["POST"]),
         Route("/salud", salud),
         Route("/api/banco", banco),
         Route("/api/demo", demo, methods=["POST"]),

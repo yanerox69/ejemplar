@@ -99,3 +99,20 @@ def test_cli_probar_y_huecos(tmp_path, capsys):
     assert main(["huecos", str(ficha)]) == 0
     assert "es 0" in capsys.readouterr().out
     assert main(["probar", "no-existe", str(codigo)]) == 2
+
+
+GEMMA_VUELTA_1 = ('from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n'
+                  '    return str((Decimal(monto) * 0.16).quantize(Decimal("0.01"), ROUND_HALF_UP))\n')
+
+
+def test_pagina_demo_y_api_probar(cliente):
+    assert "Ejemplar" in cliente.get("/").text
+    solo_ficha = cliente.post("/api/probar", json={"id_banco": "iva"}).json()
+    assert solo_ficha["contrato"]["funcion"] == "calcular_iva" and "informe" not in solo_ficha
+    assert "ocultos" not in solo_ficha["contrato"]
+    r = cliente.post("/api/probar", json={"id_banco": "iva", "codigo": GEMMA_VUELTA_1}).json()
+    assert r["informe"]["aprobados"] == 0
+    assert "Decimal('0.16')" in r["informe"]["casos"][0]["explicacion"]
+    assert "NO CUMPLE" in r["certificado_html"]
+    assert cliente.post("/api/probar", json=["no"]).status_code == 400
+    assert cliente.post("/api/probar", json={"ficha": "x" * 3000}).status_code == 400

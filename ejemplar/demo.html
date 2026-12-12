@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplar · build verified code from examples</title>
+<style>
+  :root { --bg:#0b1020; --panel:#121a33; --line:#24305a; --text:#e6ebff; --muted:#8fa3c8; --ok:#06d6a0; --bad:#ff6b6b; --warn:#ffd166; --acc:#3b82f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 "Segoe UI",system-ui,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:44px; margin:0; letter-spacing:-1px; }
+  h2 { font-size:20px; margin:0 0 12px; }
+  .lead { color:var(--muted); font-size:19px; margin:6px 0 4px; }
+  .links a { color:var(--acc); margin-right:16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-top:20px; }
+  .step { color:var(--acc); font:600 13px Consolas,monospace; letter-spacing:2px; text-transform:uppercase; }
+  select, textarea, button { font:inherit; color:var(--text); background:#0d1430; border:1px solid var(--line); border-radius:10px; }
+  select { padding:8px 10px; min-width:320px; }
+  textarea { width:100%; min-height:220px; padding:12px; font:15px/1.5 Consolas,monospace; resize:vertical; }
+  button { padding:10px 16px; cursor:pointer; margin:10px 8px 0 0; }
+  button.main { background:var(--acc); border-color:var(--acc); font-weight:600; }
+  button:disabled { opacity:.5; cursor:wait; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code, .mono { font-family:Consolas,monospace; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); } .muted { color:var(--muted); }
+  .big { font-size:28px; font-weight:700; }
+  ul { margin:6px 0 0; padding-left:20px; }
+  iframe { width:100%; height:640px; border:0; border-radius:10px; background:#fff; margin-top:12px; }
+  .note { color:var(--muted); font-size:14px; margin-top:8px; }
+  .err { color:var(--bad); margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ejemplar</h1>
+  <p class="lead">Build verified code from examples. Free. The analyst's examples become an executable contract: Ejemplar runs any AI's code in a sandbox, explains every failure in plain Spanish and issues a certificate.</p>
+  <p class="links"><a href="https://github.com/yanerox69/ejemplar">GitHub</a><a href="https://wellknown.network/agents/ejemplar">Wellknown</a><span class="muted mono">MCP: https://ejemplar.onrender.com/mcp</span></p>
+
+  <section class="panel">
+    <div class="step">1 · The analyst's ficha</div>
+    <select id="fichas" aria-label="Choose a ficha"></select>
+    <h2 id="titulo" style="margin-top:14px"></h2>
+    <p id="texto" class="muted"></p>
+    <table id="ejemplos"></table>
+    <div id="huecos"></div>
+  </section>
+
+  <section class="panel">
+    <div class="step">2 · Code written by an AI agent</div>
+    <p class="note">This page runs no AI model. Paste the code your agent wrote, or load a typical mistake. Agents can call the same checks through MCP.</p>
+    <textarea id="codigo" spellcheck="false" aria-label="Python code"></textarea>
+    <button id="probar" class="main">Test with Ejemplar</button>
+    <button id="error">Load a typical AI mistake</button>
+    <button id="arreglado">Load the fixed version</button>
+    <div id="fallo" class="err"></div>
+  </section>
+
+  <section class="panel" id="resultado" hidden>
+    <div class="step">3 · Verdict</div>
+    <div id="veredicto" class="big"></div>
+    <table id="casos"></table>
+    <h2 style="margin-top:22px">Certificate</h2>
+    <p class="note">SHA-256 of the code and the contract, with a line for the analyst to sign. <a id="descargar" href="#" download="certificado.html" style="color:var(--acc)">Download</a></p>
+    <iframe id="certificado" sandbox title="Certificate"></iframe>
+  </section>
+</main>
+<script>
+const MUESTRAS = {
+  iva: {
+    // el error real de gemma3:4b en su primera vuelta: Decimal por float
+    error: 'from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n    m = Decimal(monto)\n    if m < 0:\n        raise ValueError("El monto no puede ser negativo.")\n    return str((m * 0.16).quantize(Decimal("0.01"), ROUND_HALF_UP))\n',
+    arreglado: 'from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n    m = Decimal(monto)\n    if m < 0:\n        raise ValueError("El monto no puede ser negativo.")\n    return str((m * Decimal("0.16")).quantize(Decimal("0.01"), ROUND_HALF_UP))\n',
+  },
+};
+const $ = id => document.getElementById(id);
+let contrato = null;
+
+function celda(fila, texto, clase) {
+  const td = document.createElement(fila.parentElement && fila.parentElement.tagName === 'THEAD' ? 'th' : 'td');
+  td.textContent = texto;
+  if (clase) td.className = clase;
+  fila.appendChild(td);
+}
+function cabecera(tabla, columnas) {
+  tabla.replaceChildren();
+  const tr = tabla.createTHead().insertRow();
+  columnas.forEach(c => { const th = document.createElement('th'); th.textContent = c; tr.appendChild(th); });
+  return tabla.createTBody();
+}
+const valor = v => (typeof v === 'string' ? v : JSON.stringify(v));
+
+async function api(cuerpo) {
+  const r = await fetch('/api/probar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
+  const datos = await r.json();
+  if (!r.ok) throw new Error(datos.error || 'Error ' + r.status);
+  return datos;
+}
+
+function pintarFicha(c, huecos) {
+  contrato = c;
+  $('titulo').textContent = c.titulo || c.funcion;
+  $('texto').textContent = c.texto || '';
+  const cuerpo = cabecera($('ejemplos'), [...c.parametros, 'expected']);
+  c.casos.forEach(caso => {
+    const tr = cuerpo.insertRow();
+    c.parametros.forEach(p => celda(tr, valor(caso.entrada[p]), 'mono'));
+    celda(tr, valor(caso.salida), 'mono');
+  });
+  const h = $('huecos');
+  h.replaceChildren();
+  if (huecos.length) {
+    const t = document.createElement('p');
+    t.className = 'warn';
+    t.textContent = 'Ejemplar asks the analyst (gaps the examples do not cover):';
+    const ul = document.createElement('ul');
+    huecos.forEach(x => { const li = document.createElement('li'); li.textContent = x.pregunta; ul.appendChild(li); });
+    h.append(t, ul);
+  }
+  const m = MUESTRAS[c.id];
+  $('error').hidden = $('arreglado').hidden = !m;
+  $('codigo').value = m ? m.error : `def ${c.funcion}(${c.parametros.join(', ')}):\n    # paste the code your AI agent wrote\n    ...\n`;
+  $('resultado').hidden = true;
+}
+
+function pintarInforme(d) {
+  const inf = d.informe;
+  const todo = inf.aprobados === inf.total && !(inf.problemas || []).length;
+  $('veredicto').textContent = `${todo ? 'PASSES' : 'FAILS'}: ${inf.aprobados} of ${inf.total} cases`;
+  $('veredicto').className = 'big ' + (todo ? 'ok' : 'bad');
+  const cuerpo = cabecera($('casos'), ['', 'input', 'expected', 'got', 'Ejemplar explains']);
+  inf.casos.forEach(c => {
+    const tr = cuerpo.insertRow();
+    celda(tr, c.ok ? '✓' : '✗', c.ok ? 'ok' : 'bad');
+    celda(tr, JSON.stringify(c.entrada), 'mono');
+    celda(tr, valor(c.esperado), 'mono');
+    celda(tr, c.excepcion ? c.excepcion : valor(c.obtenido), 'mono');
+    celda(tr, c.explicacion || '');
+  });
+  (inf.problemas || []).forEach(p => { const tr = cuerpo.insertRow(); celda(tr, '✗', 'bad'); celda(tr, String(p)); });
+  $('certificado').srcdoc = d.certificado_html;
+  $('descargar').href = URL.createObjectURL(new Blob([d.certificado_html], { type: 'text/html' }));
+  $('resultado').hidden = false;
+  $('resultado').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function cargar(id) {
+  $('fallo').textContent = '';
+  try { const d = await api({ id_banco: id }); pintarFicha(d.contrato, d.huecos); }
+  catch (e) { $('fallo').textContent = e.message; }
+}
+
+$('probar').onclick = async () => {
+  $('probar').disabled = true; $('fallo').textContent = '';
+  try { pintarInforme(await api({ id_banco: contrato.id, codigo: $('codigo').value })); }
+  catch (e) { $('fallo').textContent = e.message; }
+  finally { $('probar').disabled = false; }
+};
+$('error').onclick = () => { $('codigo').value = MUESTRAS[contrato.id].error; };
+$('arreglado').onclick = () => { $('codigo').value = MUESTRAS[contrato.id].arreglado; };
+$('fichas').onchange = e => cargar(e.target.value);
+
+(async () => {
+  const lista = await (await fetch('/api/banco')).json();
+  lista.forEach(f => { const o = document.createElement('option'); o.value = f.id; o.textContent = f.titulo; $('fichas').appendChild(o); });
+  cargar('iva');
+})();
+</script>
+</body>
+</html>
