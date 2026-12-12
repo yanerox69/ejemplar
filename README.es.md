@@ -3,7 +3,7 @@
 **Programa con ejemplos, gratis y comprobado.**
 Describe una función con texto llano y una tabla de ejemplos. Cualquier agente de IA, incluso un modelo gratuito y local, escribe el código. Ejemplar demuestra que funciona, explica cada fallo en español llano y emite un certificado de prueba.
 
-[Demo](https://ejemplar.onrender.com/) · [MCP](https://ejemplar.onrender.com/mcp) · [Wellknown](https://wellknown.network/agents/ejemplar) · [English](README.md)
+[Demo](https://dsivut3ep7opbx673kmozubdu.nativelyai.app) · [MCP](https://ejemplar.onrender.com/mcp) · [Wellknown](https://wellknown.network/agents/ejemplar) · [English](README.md)
 
 ## Por qué
 Los modelos de IA gratuitos escriben código que parece correcto y falla en silencio. Dos ejemplos:
@@ -64,7 +64,7 @@ Está pensado para una demo, no para código hostil. Ver [ejemplar/aislado.py](e
 - Todo el código se escribió durante Agent Stack 48 (11–13 de diciembre de 2026).
 - Los datos del banco en `banco/` (solo datos, sin código) se prepararon antes del evento.
 - Se usaron asistentes de programación con IA (Claude Code). La voz del vídeo es sintética (Microsoft Edge TTS); las escenas de terminal son imágenes fijas dibujadas con la salida de una ejecución real.
-- La [demo web](ejemplar/demo.html) es una página estática que sirve el mismo servidor; no ejecuta ningún modelo de IA.
+- La [app de demostración](https://dsivut3ep7opbx673kmozubdu.nativelyai.app) se hizo con Native.Builder a partir de nuestra especificación. Llama a `/api/probar` de este servidor y no ejecuta ningún modelo de IA. El servidor también ofrece una [página sencilla](https://ejemplar.onrender.com/) ([código](ejemplar/demo.html)) con las mismas pruebas.
 - No hay claves en el repositorio (`.env` está en `.gitignore`).
 
 ## Licencia

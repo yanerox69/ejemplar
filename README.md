@@ -3,7 +3,7 @@
 **Build verified code from examples. Free.**
 Describe a function with plain words and a table of examples. Any AI agent, even a free local model, writes the code. Ejemplar proves it works, explains every bug in plain Spanish and issues a test certificate.
 
-[Demo](https://ejemplar.onrender.com/) · [MCP endpoint](https://ejemplar.onrender.com/mcp) · [Wellknown](https://wellknown.network/agents/ejemplar) · [Español](README.es.md)
+[Demo](https://dsivut3ep7opbx673kmozubdu.nativelyai.app) · [MCP endpoint](https://ejemplar.onrender.com/mcp) · [Wellknown](https://wellknown.network/agents/ejemplar) · [Español](README.es.md)
 
 ## Why
 Free AI models write code that looks right and fails silently. Two examples:
@@ -82,7 +82,7 @@ It is built for a demo, not for hostile code. See [ejemplar/aislado.py](ejemplar
 - All code in this repository was written during Agent Stack 48 (Dec 11–13, 2026).
 - The benchmark data in `banco/` (data only, no code) was prepared before the event.
 - AI coding assistants (Claude Code) were used. The video narration is a synthetic voice (Microsoft Edge TTS); its terminal scenes are still images drawn from the output of a real run.
-- The [web demo](ejemplar/demo.html) is a static page served by the same server; it runs no AI model.
+- The [demo app](https://dsivut3ep7opbx673kmozubdu.nativelyai.app) was built with Native.Builder from our spec. It calls this server's `/api/probar` and runs no AI model. The server also hosts a [plain page](https://ejemplar.onrender.com/) ([source](ejemplar/demo.html)) with the same checks.
 - No API keys are stored in the repo (`.env` is in `.gitignore`).
 
 ## License
