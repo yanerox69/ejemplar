@@ -81,7 +81,7 @@ It is built for a demo, not for hostile code. See [ARCHITECTURE](docs/ARCHITECTU
 ## Transparency
 - All code in this repository was written during Agent Stack 48 (Dec 11–13, 2026).
 - The benchmark data in `banco/` (data only, no code) was prepared before the event.
-- AI coding assistants (Claude Code) were used.
+- AI coding assistants (Claude Code) were used. The video narration is a synthetic voice (Microsoft Edge TTS); the demo output shown is the real CLI output.
 - The demo UI was generated with Native.Builder from our PRD.
 - No API keys are stored in the repo (`.env` is in `.gitignore`).
 

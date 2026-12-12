@@ -63,7 +63,7 @@ Está pensado para una demo, no para código hostil. Ver [ARQUITECTURA](docs/ARQ
 ## Transparencia
 - Todo el código se escribió durante Agent Stack 48 (11–13 de diciembre de 2026).
 - Los datos del banco en `banco/` (solo datos, sin código) se prepararon antes del evento.
-- Se usaron asistentes de programación con IA (Claude Code).
+- Se usaron asistentes de programación con IA (Claude Code). La voz del vídeo es sintética (Microsoft Edge TTS); la salida de la demo que se ve es la salida real del CLI.
 - La interfaz de la demo la generó Native.Builder a partir de nuestro PRD.
 - No hay claves en el repositorio (`.env` está en `.gitignore`).
 
