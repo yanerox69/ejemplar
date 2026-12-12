@@ -116,3 +116,23 @@ def test_pagina_demo_y_api_probar(cliente):
     assert "NO CUMPLE" in r["certificado_html"]
     assert cliente.post("/api/probar", json=["no"]).status_code == 400
     assert cliente.post("/api/probar", json={"ficha": "x" * 3000}).status_code == 400
+
+
+def test_respuesta_del_analista_entra_como_ejemplo(cliente):
+    # la app web reenvía el contrato en JSON con la respuesta del analista como un caso más
+    contrato = cliente.post("/api/probar", json={"id_banco": "descuento"}).json()["contrato"]
+    casos = contrato["casos"] + [{"entrada": {"cantidad": 9, "precio": "10"}, "salida": "90.00"},
+                                 {"entrada": {"cantidad": 0, "precio": "10"}, "salida": {"error": True}}]
+    r = cliente.post("/api/probar", json={"contrato": {**contrato, "casos": casos},
+                                          "codigo": SOLUCIONES["descuento"]}).json()
+    assert r["informe"]["aprobados"] == r["informe"]["total"] == 5
+    assert cliente.post("/api/probar", json={"contrato": {"funcion": "x y"}}).status_code == 400
+    assert cliente.post("/api/probar", json={"contrato": "hola"}).status_code == 400
+
+
+@pytest.mark.parametrize("origen, vale", [
+    ("https://ejemplar.nativelyai.app", True), ("https://preview.abc.native.builder", True),
+    ("https://native.builder.malo.com", False), ("https://malonative.builder", False)])
+def test_cors_solo_native_builder(cliente, origen, vale):
+    r = cliente.get("/api/banco", headers={"Origin": origen})
+    assert (r.headers.get("access-control-allow-origin") == origen) is vale

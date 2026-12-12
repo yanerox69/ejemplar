@@ -50,11 +50,11 @@
 
   <section class="panel">
     <div class="step">2 · Code written by an AI agent</div>
-    <p class="note">This page runs no AI model. Paste the code your agent wrote, or load a typical mistake. Agents can call the same checks through MCP.</p>
+    <p class="note">This page runs no AI model. Paste the code your agent wrote, or load what Gemma 3 4B really wrote. Agents can call the same checks through MCP.</p>
     <textarea id="codigo" spellcheck="false" aria-label="Python code"></textarea>
     <button id="probar" class="main">Test with Ejemplar</button>
-    <button id="error">Load a typical AI mistake</button>
-    <button id="arreglado">Load the fixed version</button>
+    <button id="error">Load Gemma's code, working alone</button>
+    <button id="arreglado">Load Gemma's code, corrected by Ejemplar</button>
     <div id="fallo" class="err"></div>
   </section>
 
@@ -70,9 +70,9 @@
 <script>
 const MUESTRAS = {
   iva: {
-    // el error real de gemma3:4b en su primera vuelta: Decimal por float
-    error: 'from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n    m = Decimal(monto)\n    if m < 0:\n        raise ValueError("El monto no puede ser negativo.")\n    return str((m * 0.16).quantize(Decimal("0.01"), ROUND_HALF_UP))\n',
-    arreglado: 'from decimal import Decimal, ROUND_HALF_UP\n\n\ndef calcular_iva(monto):\n    m = Decimal(monto)\n    if m < 0:\n        raise ValueError("El monto no puede ser negativo.")\n    return str((m * Decimal("0.16")).quantize(Decimal("0.01"), ROUND_HALF_UP))\n',
+    // código literal de gemma3:4b en resultados/medicion-gemma3-4b.json
+    error: "import decimal\nimport json\n\ndef calcular_iva(monto):\n    \"\"\"Calcula el IVA del 16% de un monto en bolívares, redondeando a 2 decimales.\n\n    Args:\n        monto (str): El monto en bolívares.\n\n    Returns:\n        str: El monto con IVA, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto es negativo.\n    \"\"\"\n    try:\n        monto_decimal = decimal.Decimal(monto)\n        if monto_decimal < 0:\n            raise ValueError(\"El monto no puede ser negativo.\")\n        iva = monto_decimal * 0.16\n        return str(iva.quantize(decimal.Decimal(\"0.00\")))\n    except ValueError as e:\n        raise ValueError(str(e))\n",
+    arreglado: "import decimal\nimport json\n\ndef calcular_iva(monto):\n    \"\"\"Calcula el IVA del 16% de un monto en bolívares, redondeando a 2 decimales.\n\n    Args:\n        monto (str): El monto en bolívares.\n\n    Returns:\n        str: El monto con IVA, redondeado a 2 decimales.\n\n    Raises:\n        ValueError: Si el monto es negativo.\n    \"\"\"\n    try:\n        monto_decimal = decimal.Decimal(monto)\n        if monto_decimal < 0:\n            raise ValueError(\"El monto no puede ser negativo.\")\n        iva = monto_decimal * decimal.Decimal(\"0.16\")\n        return str(iva.quantize(decimal.Decimal(\"0.00\")))\n    except decimal.InvalidOperation:\n        raise ValueError(\"Monto inválido. Asegúrate de que sea un número válido.\")\n",
   },
 };
 const $ = id => document.getElementById(id);

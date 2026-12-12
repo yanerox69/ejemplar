@@ -26,7 +26,7 @@ Qué significa, sin adornos:
 - Un modelo fuerte ya resuelve este banco; ahí Ejemplar no sube la nota. Su valor es la prueba: una ejecución independiente, una explicación en español y un certificado para firmar, en vez de "confía en el modelo".
 - En la tercera fila las respuestas del analista pasan a ser ejemplos. Los casos ocultos que ya cubren no se puntúan, por eso baja el total.
 
-Para reproducirlo: `python -m ejemplar.medir --modelo gemma3` y `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Datos: [resultados/](resultados/). Pruebas propias de Ejemplar: 46 en verde.
+Para reproducirlo: `python -m ejemplar.medir --modelo gemma3` y `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Datos: [resultados/](resultados/). Pruebas propias de Ejemplar: 51 en verde.
 
 ## Herramientas (MCP)
 | Herramienta | Qué hace |

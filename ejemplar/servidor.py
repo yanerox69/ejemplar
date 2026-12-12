@@ -6,6 +6,7 @@ y /.well-known/wellknown-verify.txt.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
@@ -153,6 +154,9 @@ async def probar(request: Request) -> JSONResponse:
         datos = await _json(request)
         if datos.get("id_banco"):
             contrato = ficha.publico(ficha.ficha_del_banco(str(datos["id_banco"])))
+        elif datos.get("contrato"):  # contrato ampliado con las respuestas del analista
+            _limitar("contrato", json.dumps(datos["contrato"]))
+            contrato = ficha.validar(datos["contrato"])
         else:
             texto = str(datos.get("ficha", ""))
             if len(texto) > MAX_FICHA_DEMO:
@@ -222,7 +226,7 @@ def crear_app():
         Route("/api/ejemplos", ejemplos),
         Route("/.well-known/wellknown-verify.txt", wellknown),
     ])
-    app.add_middleware(CORSMiddleware, allow_origin_regex=r"https://[\w-]+\.nativelyai\.app",
+    app.add_middleware(CORSMiddleware, allow_origin_regex=r"https://([\w-]+\.)*(nativelyai\.app|native\.builder)",
                        allow_methods=["GET", "POST"], allow_headers=["*"])
     return app
 

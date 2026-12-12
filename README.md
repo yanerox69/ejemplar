@@ -26,7 +26,7 @@ What this means, honestly:
 - A strong model already solves this benchmark; there Ejemplar adds no score. Its value is the proof: an independent test run, a plain-Spanish explanation and a certificate for the analyst to sign, instead of "trust the model".
 - In the third row the analyst's answers become examples. Hidden cases they already cover are not scored, so the total drops.
 
-Reproduce it with `python -m ejemplar.medir --modelo gemma3` and `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Raw data: [resultados/](resultados/). Ejemplar's own test suite: 46 tests passing.
+Reproduce it with `python -m ejemplar.medir --modelo gemma3` and `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Raw data: [resultados/](resultados/). Ejemplar's own test suite: 51 tests passing.
 
 ## Tools (MCP)
 | Tool | What it does |
