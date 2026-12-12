@@ -3,7 +3,7 @@
 **Programa con ejemplos, gratis y comprobado.**
 Describe una función con texto llano y una tabla de ejemplos. Cualquier agente de IA, incluso un modelo gratuito y local, escribe el código. Ejemplar demuestra que funciona, explica cada fallo en español llano y emite un certificado de prueba.
 
-[Demo]([URL demo]) · [MCP](https://ejemplar.onrender.com/mcp) · [Vídeo]([URL video]) · [Wellknown](https://wellknown.network/agents/ejemplar) · [English](README.md)
+[Demo](https://ejemplar.onrender.com/) · [MCP](https://ejemplar.onrender.com/mcp) · [Wellknown](https://wellknown.network/agents/ejemplar) · [English](README.md)
 
 ## Por qué
 Los modelos de IA gratuitos escriben código que parece correcto y falla en silencio. Dos ejemplos:
@@ -26,7 +26,7 @@ Qué significa, sin adornos:
 - Un modelo fuerte ya resuelve este banco; ahí Ejemplar no sube la nota. Su valor es la prueba: una ejecución independiente, una explicación en español y un certificado para firmar, en vez de "confía en el modelo".
 - En la tercera fila las respuestas del analista pasan a ser ejemplos. Los casos ocultos que ya cubren no se puntúan, por eso baja el total.
 
-Para reproducirlo: `python -m ejemplar.medir --modelo gemma3` y `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Datos: [resultados/](resultados/). Pruebas propias de Ejemplar: 45 en verde.
+Para reproducirlo: `python -m ejemplar.medir --modelo gemma3` y `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Datos: [resultados/](resultados/). Pruebas propias de Ejemplar: 46 en verde.
 
 ## Herramientas (MCP)
 | Herramienta | Qué hace |
@@ -55,16 +55,16 @@ ejemplar probar ficha.md mi_codigo.py                      # prueba tu propio c�
 El código generado se ejecuta en un entorno aislado:
 - lista blanca de módulos, comprobada sobre el AST;
 - entorno vacío, así que el código no ve ninguna clave;
-- límites de 5 s y 256 MB;
+- límite de 5 s y, en Linux, de 256 MB de memoria;
 - salida limitada.
 
-Está pensado para una demo, no para código hostil. Ver [ARQUITECTURA](docs/ARQUITECTURA.md).
+Está pensado para una demo, no para código hostil. Ver [ejemplar/aislado.py](ejemplar/aislado.py).
 
 ## Transparencia
 - Todo el código se escribió durante Agent Stack 48 (11–13 de diciembre de 2026).
 - Los datos del banco en `banco/` (solo datos, sin código) se prepararon antes del evento.
-- Se usaron asistentes de programación con IA (Claude Code). La voz del vídeo es sintética (Microsoft Edge TTS); la salida de la demo que se ve es la salida real del CLI.
-- La interfaz de la demo la generó Native.Builder a partir de nuestro PRD.
+- Se usaron asistentes de programación con IA (Claude Code). La voz del vídeo es sintética (Microsoft Edge TTS); las escenas de terminal son imágenes fijas dibujadas con la salida de una ejecución real.
+- La [demo web](ejemplar/demo.html) es una página estática que sirve el mismo servidor; no ejecuta ningún modelo de IA.
 - No hay claves en el repositorio (`.env` está en `.gitignore`).
 
 ## Licencia

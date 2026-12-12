@@ -3,7 +3,7 @@
 **Build verified code from examples. Free.**
 Describe a function with plain words and a table of examples. Any AI agent, even a free local model, writes the code. Ejemplar proves it works, explains every bug in plain Spanish and issues a test certificate.
 
-[Demo]([URL demo]) · [MCP endpoint](https://ejemplar.onrender.com/mcp) · [Video]([URL video]) · [Wellknown](https://wellknown.network/agents/ejemplar) · [Español](README.es.md)
+[Demo](https://ejemplar.onrender.com/) · [MCP endpoint](https://ejemplar.onrender.com/mcp) · [Wellknown](https://wellknown.network/agents/ejemplar) · [Español](README.es.md)
 
 ## Why
 Free AI models write code that looks right and fails silently. Two examples:
@@ -23,10 +23,10 @@ Scored on **hidden cases** that neither the agent nor Ejemplar sees, across [12 
 
 What this means, honestly:
 - A small local model gets better with Ejemplar's feedback (46 % → 54 % of hidden cases), but it still fails most rules.
-- A strong model already solves this benchmark; there Ejemplar adds no score. Its value is the proof: an independent test run, a plain-Spanish explanation and a signed-off certificate instead of "trust the model".
+- A strong model already solves this benchmark; there Ejemplar adds no score. Its value is the proof: an independent test run, a plain-Spanish explanation and a certificate for the analyst to sign, instead of "trust the model".
 - In the third row the analyst's answers become examples. Hidden cases they already cover are not scored, so the total drops.
 
-Reproduce it with `python -m ejemplar.medir --modelo gemma3` and `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Raw data: [resultados/](resultados/). Ejemplar's own test suite: 45 tests passing.
+Reproduce it with `python -m ejemplar.medir --modelo gemma3` and `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Raw data: [resultados/](resultados/). Ejemplar's own test suite: 46 tests passing.
 
 ## Tools (MCP)
 | Tool | What it does |
@@ -73,16 +73,16 @@ ejemplar probar ficha.md mi_codigo.py                      # test your own code
 Generated code runs in a sandbox:
 - an AST allow-list of modules;
 - an empty environment, so no API keys are visible to the code;
-- a 5 s time limit and a 256 MB memory limit;
+- a 5 s time limit, plus a 256 MB memory limit on Linux;
 - capped output.
 
-It is built for a demo, not for hostile code. See [ARCHITECTURE](docs/ARCHITECTURE.md).
+It is built for a demo, not for hostile code. See [ejemplar/aislado.py](ejemplar/aislado.py).
 
 ## Transparency
 - All code in this repository was written during Agent Stack 48 (Dec 11–13, 2026).
 - The benchmark data in `banco/` (data only, no code) was prepared before the event.
-- AI coding assistants (Claude Code) were used. The video narration is a synthetic voice (Microsoft Edge TTS); the demo output shown is the real CLI output.
-- The demo UI was generated with Native.Builder from our PRD.
+- AI coding assistants (Claude Code) were used. The video narration is a synthetic voice (Microsoft Edge TTS); its terminal scenes are still images drawn from the output of a real run.
+- The [web demo](ejemplar/demo.html) is a static page served by the same server; it runs no AI model.
 - No API keys are stored in the repo (`.env` is in `.gitignore`).
 
 ## License
