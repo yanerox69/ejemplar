@@ -104,8 +104,10 @@ def construir(contrato: dict, responder: Modelo, con_ejemplar: bool = True,
         respuesta = responder(mensajes)
         anterior, codigo = codigo, extraer_codigo(respuesta)
         informe = explicar_fallos(probar(contrato, codigo), codigo)
+        fallo = next((c["explicacion"] for c in informe["casos"] if c["explicacion"]), None)
         llamadas.append({"vuelta": vuelta, "herramienta": "probar_codigo",
-                         "resumen": f"{informe['aprobados']}/{informe['total']} casos"})
+                         "resumen": f"{informe['aprobados']}/{informe['total']} casos",
+                         "explicacion": fallo})
         if not con_ejemplar or _todo_bien(informe):
             break
         mensajes += [{"role": "assistant", "content": respuesta},

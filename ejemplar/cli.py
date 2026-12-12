@@ -68,6 +68,8 @@ def construir(args) -> int:
     r = agente.construir(contrato, responder)
     for ll in r["llamadas"]:
         print(f"  vuelta {ll['vuelta']}: {ll['resumen']}")
+        if ll.get("explicacion"):
+            print(f"    Ejemplar explica: {ll['explicacion']}")
     salida = Path(args.salida or f"{contrato['funcion']}.py")
     salida.write_text(r["codigo"], encoding="utf-8")
     informe = r["informe"]
