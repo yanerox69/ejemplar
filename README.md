@@ -81,7 +81,7 @@ It is built for a demo, not for hostile code. See [ejemplar/aislado.py](ejemplar
 ## Transparency
 - All code in this repository was written during Agent Stack 48 (Dec 11–13, 2026).
 - The benchmark data in `banco/` (data only, no code) was prepared before the event.
-- AI coding assistants (Claude Code) were used. The video narration is a synthetic voice (Microsoft Edge TTS); its terminal scenes are still images drawn from the output of a real run.
+- AI coding assistants (Claude Code) were used. The video narration is a synthetic voice (Microsoft Edge TTS); its terminal scenes are still images drawn from the output of a real run, and its app scenes are screenshots of the published demo app.
 - The [demo app](https://dsivut3ep7opbx673kmozubdu.nativelyai.app) was built with Native.Builder from our spec. It calls this server's `/api/probar` and runs no AI model. The server also hosts a [plain page](https://ejemplar.onrender.com/) ([source](ejemplar/demo.html)) with the same checks.
 - No API keys are stored in the repo (`.env` is in `.gitignore`).
 

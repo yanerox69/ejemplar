@@ -63,7 +63,7 @@ Está pensado para una demo, no para código hostil. Ver [ejemplar/aislado.py](e
 ## Transparencia
 - Todo el código se escribió durante Agent Stack 48 (11–13 de diciembre de 2026).
 - Los datos del banco en `banco/` (solo datos, sin código) se prepararon antes del evento.
-- Se usaron asistentes de programación con IA (Claude Code). La voz del vídeo es sintética (Microsoft Edge TTS); las escenas de terminal son imágenes fijas dibujadas con la salida de una ejecución real.
+- Se usaron asistentes de programación con IA (Claude Code). La voz del vídeo es sintética (Microsoft Edge TTS); las escenas de terminal son imágenes fijas dibujadas con la salida de una ejecución real, y las de la app son capturas de la app publicada.
 - La [app de demostración](https://dsivut3ep7opbx673kmozubdu.nativelyai.app) se hizo con Native.Builder a partir de nuestra especificación. Llama a `/api/probar` de este servidor y no ejecuta ningún modelo de IA. El servidor también ofrece una [página sencilla](https://ejemplar.onrender.com/) ([código](ejemplar/demo.html)) con las mismas pruebas.
 - No hay claves en el repositorio (`.env` está en `.gitignore`).
 
