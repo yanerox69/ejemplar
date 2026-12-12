@@ -3,7 +3,7 @@
 **Programa con ejemplos, gratis y comprobado.**
 Describe una función con texto llano y una tabla de ejemplos. Cualquier agente de IA, incluso un modelo gratuito y local, escribe el código. Ejemplar demuestra que funciona, explica cada fallo en español llano y emite un certificado de prueba.
 
-[Demo]([URL demo]) · [MCP]([URL MCP]/mcp) · [Vídeo]([URL video]) · [English](README.md)
+[Demo]([URL demo]) · [MCP](https://ejemplar.onrender.com/mcp) · [Vídeo]([URL video]) · [Wellknown](https://wellknown.network/agents/ejemplar) · [English](README.md)
 
 ## Por qué
 Los modelos de IA gratuitos escriben código que parece correcto y falla en silencio. Dos ejemplos:
@@ -15,12 +15,18 @@ Ni los analistas ni los principiantes lo notan, y el modelo tampoco, porque se c
 ## Resultados
 Puntuados con **casos ocultos** que ni el agente ni Ejemplar ven, sobre [12 reglas de negocio venezolanas reales](banco/fichas.json) (112 casos):
 
-| Configuración | Gemma (local, Ollama) | Gemini Flash (gratis) |
+| Configuración | Gemma 3 4B (local, Ollama; 1 intento por regla) | Gemini Flash-Lite (gratis; 3 intentos por regla) |
 |---|---|---|
-| Modelo solo | [X] / 12 | [X'] / 12 |
-| Mismo modelo + Ejemplar | [Y] / 12 | [Y'] / 12 |
+| Modelo solo | 1/12 reglas · 52/112 casos (46 %) | 35/36 intentos · 335/336 casos |
+| Mismo modelo + Ejemplar | 2/12 reglas · 60/112 casos (54 %) | 34/36 intentos · 333/336 casos |
+| + el analista responde las preguntas de Ejemplar | 2/12 reglas · 56/103 casos (54 %) | 34/36 intentos · 307/309 casos |
 
-Para reproducirlo: `python -m ejemplar.medir --modelo gemma3:4b`. Pruebas propias de Ejemplar: [Z] en verde.
+Qué significa, sin adornos:
+- Un modelo local pequeño mejora con las correcciones de Ejemplar (del 46 % al 54 % de los casos ocultos), pero sigue fallando la mayoría de las reglas.
+- Un modelo fuerte ya resuelve este banco; ahí Ejemplar no sube la nota. Su valor es la prueba: una ejecución independiente, una explicación en español y un certificado para firmar, en vez de "confía en el modelo".
+- En la tercera fila las respuestas del analista pasan a ser ejemplos. Los casos ocultos que ya cubren no se puntúan, por eso baja el total.
+
+Para reproducirlo: `python -m ejemplar.medir --modelo gemma3` y `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Datos: [resultados/](resultados/). Pruebas propias de Ejemplar: 45 en verde.
 
 ## Herramientas (MCP)
 | Herramienta | Qué hace |
@@ -34,14 +40,14 @@ Para reproducirlo: `python -m ejemplar.medir --modelo gemma3:4b`. Pruebas propia
 ## Cómo usarlo
 **MCP remoto** (Claude Desktop, Cursor o cualquier cliente MCP):
 ```json
-{ "mcpServers": { "ejemplar": { "url": "[URL MCP]/mcp" } } }
+{ "mcpServers": { "ejemplar": { "url": "https://ejemplar.onrender.com/mcp" } } }
 ```
 
 **Local y gratis** (sin cuenta, sin clave y sin conexión):
 ```bash
 pip install -e .
 ollama pull gemma3:4b
-ejemplar construir banco/descuento.md --modelo gemma3:4b   # el agente escribe y Ejemplar lo demuestra
+ejemplar construir descuento --modelo gemma3              # el agente escribe y Ejemplar lo demuestra
 ejemplar probar ficha.md mi_codigo.py                      # prueba tu propio código
 ```
 
@@ -56,7 +62,7 @@ Está pensado para una demo, no para código hostil. Ver [ARQUITECTURA](docs/ARQ
 
 ## Transparencia
 - Todo el código se escribió durante Agent Stack 48 (11–13 de diciembre de 2026).
-- Los datos del banco en `banco/` (solo datos, sin código) se prepararon antes del evento, como se consultó en Discord.
+- Los datos del banco en `banco/` (solo datos, sin código) se prepararon antes del evento.
 - Se usaron asistentes de programación con IA (Claude Code).
 - La interfaz de la demo la generó Native.Builder a partir de nuestro PRD.
 - No hay claves en el repositorio (`.env` está en `.gitignore`).

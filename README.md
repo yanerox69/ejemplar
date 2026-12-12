@@ -3,7 +3,7 @@
 **Build verified code from examples. Free.**
 Describe a function with plain words and a table of examples. Any AI agent, even a free local model, writes the code. Ejemplar proves it works, explains every bug in plain Spanish and issues a test certificate.
 
-[Demo]([URL demo]) · [MCP endpoint]([URL MCP]/mcp) · [Video]([URL video]) · [Español](README.es.md)
+[Demo]([URL demo]) · [MCP endpoint](https://ejemplar.onrender.com/mcp) · [Video]([URL video]) · [Wellknown](https://wellknown.network/agents/ejemplar) · [Español](README.es.md)
 
 ## Why
 Free AI models write code that looks right and fails silently. Two examples:
@@ -15,12 +15,18 @@ Analysts and beginners can't spot this, and the model can't either, because it g
 ## Results
 Scored on **hidden cases** that neither the agent nor Ejemplar sees, across [12 real Venezuelan business rules](banco/fichas.json) (112 cases):
 
-| Setup | Gemma (local, Ollama) | Gemini Flash (free tier) |
+| Setup | Gemma 3 4B (local, Ollama; 1 run per rule) | Gemini Flash-Lite (free tier; 3 runs per rule) |
 |---|---|---|
-| Model alone | [X] / 12 | [X'] / 12 |
-| Same model + Ejemplar | [Y] / 12 | [Y'] / 12 |
+| Model alone | 1/12 rules · 52/112 cases (46 %) | 35/36 runs · 335/336 cases |
+| Same model + Ejemplar | 2/12 rules · 60/112 cases (54 %) | 34/36 runs · 333/336 cases |
+| + analyst answers Ejemplar's questions | 2/12 rules · 56/103 cases (54 %) | 34/36 runs · 307/309 cases |
 
-Reproduce it with `python -m ejemplar.medir --modelo gemma3:4b`. Ejemplar's own test suite: [Z] tests passing.
+What this means, honestly:
+- A small local model gets better with Ejemplar's feedback (46 % → 54 % of hidden cases), but it still fails most rules.
+- A strong model already solves this benchmark; there Ejemplar adds no score. Its value is the proof: an independent test run, a plain-Spanish explanation and a signed-off certificate instead of "trust the model".
+- In the third row the analyst's answers become examples. Hidden cases they already cover are not scored, so the total drops.
+
+Reproduce it with `python -m ejemplar.medir --modelo gemma3` and `python -m ejemplar.medir --modelo gemini-flash-lite-latest --repeticiones 3`. Raw data: [resultados/](resultados/). Ejemplar's own test suite: 45 tests passing.
 
 ## Tools (MCP)
 | Tool | What it does |
@@ -47,7 +53,7 @@ De 1 a 9 sin descuento; de 10 a 49, 5 %; de 50 en adelante, 10 %. Redondeo comer
 ## Use it
 **Remote MCP** (Claude Desktop, Cursor, any MCP client):
 ```json
-{ "mcpServers": { "ejemplar": { "url": "[URL MCP]/mcp" } } }
+{ "mcpServers": { "ejemplar": { "url": "https://ejemplar.onrender.com/mcp" } } }
 ```
 
 **Local MCP over stdio** (after `pip install -e .`):
@@ -59,7 +65,7 @@ De 1 a 9 sin descuento; de 10 a 49, 5 %; de 50 en adelante, 10 %. Redondeo comer
 ```bash
 pip install -e .
 ollama pull gemma3:4b
-ejemplar construir banco/descuento.md --modelo gemma3:4b   # agent writes, Ejemplar proves
+ejemplar construir descuento --modelo gemma3              # agent writes, Ejemplar proves
 ejemplar probar ficha.md mi_codigo.py                      # test your own code
 ```
 
@@ -74,7 +80,7 @@ It is built for a demo, not for hostile code. See [ARCHITECTURE](docs/ARCHITECTU
 
 ## Transparency
 - All code in this repository was written during Agent Stack 48 (Dec 11–13, 2026).
-- The benchmark data in `banco/` (data only, no code) was prepared before the event, as asked on Discord.
+- The benchmark data in `banco/` (data only, no code) was prepared before the event.
 - AI coding assistants (Claude Code) were used.
 - The demo UI was generated with Native.Builder from our PRD.
 - No API keys are stored in the repo (`.env` is in `.gitignore`).
